@@ -1309,7 +1309,7 @@ html[lang=en] #home.drop::after{content:"Drop here to import a drawing (PDF·DWG
 
 <script>
 "use strict";
-const APP_VER = "4.69";
+const APP_VER = "4.70";
 /* 3.97 체험판(/try/): 서버 없이 이 휴대폰에만 저장. 진짜 핀톡과 같은 주소(github.io)라서
    저장 공간이 섞이지 않게 도면 DB 이름을 따로 쓰고, localStorage 이름 앞에 "try:"를 붙인다 */
 const TRY=!!window.PINTALK_TRY;
@@ -5366,9 +5366,11 @@ $("#pushAdmBtn").addEventListener("click",()=>{
     catch(e){ toast("보내지 못했습니다: "+OLD_SRV(e.message),5000); } b.disabled=false; };
 });
 /* 휴대폰 알림을 눌렀을 때: 열려 있던 앱은 서비스워커가 메시지로, 새로 열린 앱은 주소(?go=)로 알려 준다 */
-function pushGo(go,pin){
-  if(!$("#gate").hidden) return;
-  if(go){ closeSheets(); goNote(go,pin||""); } else $("#noteBtn").click();
+/* 4.70 휴대폰 알림을 누르면 (도면으로 바로 가지 않고) 알림 창을 연다. 로그인 화면이면 로그인 뒤에 연다 */
+function pushGo(go,pin,k){
+  k=k||0;
+  if(!$("#gate").hidden||!cloudOn()){ if(k<300) setTimeout(()=>pushGo(go,pin,k+1),1000); return; }
+  closeSheets(); $("#noteBtn").click();
 }
 if("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message",e=>{ const d=e.data||{};
   if(d.type==="push"&&cloudOn()) api({action:"notes"}).then(j=>setNotes(j.notes)).catch(()=>{});
