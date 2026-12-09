@@ -1309,7 +1309,7 @@ html[lang=en] #home.drop::after{content:"Drop here to import a drawing (PDF·DWG
 
 <script>
 "use strict";
-const APP_VER = "4.70";
+const APP_VER = "4.71";
 /* 3.97 체험판(/try/): 서버 없이 이 휴대폰에만 저장. 진짜 핀톡과 같은 주소(github.io)라서
    저장 공간이 섞이지 않게 도면 DB 이름을 따로 쓰고, localStorage 이름 앞에 "try:"를 붙인다 */
 const TRY=!!window.PINTALK_TRY;
@@ -5107,7 +5107,7 @@ $("#pCall").addEventListener("click",async()=>{
   catch(err){ $("#sdBody").innerHTML=`<p class="sdnote">사용자 목록을 받지 못했습니다: ${esc(err.message)}</p>`; return; }
   const sel=new Set(), lb=pinLabel(p);
   $("#sdBody").innerHTML=`<p class="sdnote"><b>${esc(lb)}</b> 핀을 봐 달라고 알림을 보내요. 받은 사람이 알림을 누르면 이 핀이 바로 열려요.</p>
-    <div class="hsearch inv"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="callQ" type="search" placeholder="이름 검색 (예: 신상우)" autocomplete="off" enterkeyhint="search"></div>
+    <div class="hsearch inv"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="callQ" type="search" placeholder="이름 검색" autocomplete="off" enterkeyhint="search"></div>
     <div class="invsel" id="callSel"></div><div class="ulist" id="callList"></div>
     <div class="lbl">전할 말</div>
     <textarea class="inp" id="callMsg" rows="2" maxlength="300">이 핀 확인 부탁드려요</textarea>
@@ -5212,7 +5212,7 @@ async function inviteMenu(d){
   $("#actTitle").textContent="협업 요청 보내기";
   // 이름을 직접 검색해서 고른다 (목록을 한꺼번에 보여 주지 않음)
   $("#actBody").innerHTML=`<div class="actsub">「${esc(d.name)}」을(를) 함께 쓸 사람의 이름을 검색해 고르세요. 상대가 알림에서 수락하면${d.locked?" 비밀번호 없이":""} 이 도면을 열 수 있어요.</div>
-    <div class="hsearch inv"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="invQ" type="search" placeholder="이름 검색 (예: 신상우)" autocomplete="off" enterkeyhint="search"></div>
+    <div class="hsearch inv"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="invQ" type="search" placeholder="이름 검색" autocomplete="off" enterkeyhint="search"></div>
     <div class="invsel" id="invSel"></div>
     <div class="ulist" id="invList"></div>
     <button id="invSend" disabled>요청 보내기</button>`;
