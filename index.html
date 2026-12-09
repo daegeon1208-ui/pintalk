@@ -1309,7 +1309,7 @@ html[lang=en] #home.drop::after{content:"Drop here to import a drawing (PDF·DWG
 
 <script>
 "use strict";
-const APP_VER = "4.68";
+const APP_VER = "4.69";
 /* 3.97 체험판(/try/): 서버 없이 이 휴대폰에만 저장. 진짜 핀톡과 같은 주소(github.io)라서
    저장 공간이 섞이지 않게 도면 DB 이름을 따로 쓰고, localStorage 이름 앞에 "try:"를 붙인다 */
 const TRY=!!window.PINTALK_TRY;
@@ -5029,6 +5029,9 @@ function noteHtml(n){ {
       return `<div class="nt${n.read?"":" unread"}"${n.gone?"":` data-go="${n.drawingId}" data-pin="${esc(n.pinId)}"`}><div class="ni invite">💬</div><div class="nx"><b>${esc(n.from)}</b>님이 ${dn} <b>${esc(lb)}</b> 핀에 댓글을 남겼어요.<br><span style="color:var(--sub)">“${esc(rest.join(" "))}”</span>${t}</div></div>`; }
     if(n.type==="call"){ const [lb,...rest]=String(n.text||"").split("\n");
       return `<div class="nt${n.read?"":" unread"}"${n.gone?"":` data-go="${n.drawingId}" data-pin="${esc(n.pinId)}"`}><div class="ni invite">📣</div><div class="nx"><b>${esc(n.from)}</b>님이 ${dn} <b>${esc(lb)}</b> 핀을 봐 달라고 호출했어요.${rest.join("").trim()?`<br><span style="color:var(--sub)">“${esc(rest.join(" "))}”</span>`:""}${t}</div></div>`; }
+    if(n.type==="suggest"){ const [nm,lb]=String(n.text||"").split("\n"); let dn3=false; try{ dn3=localStorage.getItem("sug_"+n.id)==="1"; }catch(e){}
+      return `<div class="nt${n.read?"":" unread"}"><div class="ni invite">${ICON.people}</div><div class="nx"><b>${esc(n.from)}</b>님이 ${dn} 도면 협업에 <b>${esc(String(nm||"").split(",").join(", "))}</b>님을 넣자고 제안했어요.${lb?`<br><span style="color:var(--sub)">${esc(lb)} 핀 호출</span>`:""}${t}
+      ${n.gone?'<span class="nst">삭제된 도면</span>':dn3?'<span class="nst">✓ 협업 요청 보냄</span>':`<div class="nbt"><button class="yes" data-sug="${n.id}">협업 요청 보내기</button></div>`}</div></div>`; }
     if(n.type==="feedback"){ const [k,...rest]=String(n.text||"").split("\n");
       return `<div class="nt${n.read?"":" unread"}" data-fbadm="1"><div class="ni invite">✉️</div><div class="nx"><b>${esc(n.from)}</b>님이 ${esc(k)} 사항을 보냈어요. 눌러서 읽고 답장하세요.<br><span style="color:var(--sub)">“${esc(rest.join(" "))}”</span>${t}</div></div>`; }
     if(n.type==="reply"){ const [q,...rest]=String(n.text||"").split("\n");
@@ -5054,6 +5057,13 @@ $("#noteBody").addEventListener("click",async e=>{
   const w=e.target.closest("[data-wel]");
   if(w){ try{ localStorage.setItem("welcome_"+w.dataset.id,"1"); }catch(err){}
     if(w.dataset.wel==="1"){ closeSheets(); startTour(); } else { renderNotes(); toast("설정 › 어플 사용법에서 언제든 시작할 수 있어요",3000); }
+    return; }
+  const sg=e.target.closest("[data-sug]");
+  if(sg){ const n=notes.find(x=>x.id===sg.dataset.sug); if(!n) return; sg.disabled=true;
+    try{ const j=await api({action:"invite",id:n.drawingId,to:String(n.text||"").split("\n")[0].split(",").filter(Boolean)});
+      try{ localStorage.setItem("sug_"+n.id,"1"); }catch(err){}
+      renderNotes(); toast(j.sent?`${j.sent}명에게 협업 요청을 보냈어요`:"이미 요청을 보냈거나 참여 중인 사람이에요",3500); }
+    catch(err){ sg.disabled=false; toast("보내지 못했습니다: "+err.message,4000); }
     return; }
   const a=e.target.closest("[data-ans]");
   if(a){
@@ -5118,10 +5128,35 @@ $("#pCall").addEventListener("click",async()=>{
     if(e.target.id!=="callGo") return;
     e.target.disabled=true; e.target.textContent="보내는 중…";
     try{ const j=await api({action:"callPin",drawingId:V.drawing.id,pinId:p.id,label:lb,text:$("#callMsg").value.trim(),to:[...sel]});
-      $("#setDlg").hidden=true; toast(`${j.sent||sel.size}명에게 호출을 보냈어요`,3000); }
+      const out=j.outside||[];
+      if(!out.length){ $("#setDlg").hidden=true; toast(`${j.sent||sel.size}명에게 호출을 보냈어요`,3000); return; }
+      callOutside(p,lb,out,j.sent||0); }
     catch(err){ toast("보내지 못했습니다: "+OLD_SRV(err.message),4000); draw(); }
   };
 });
+/* 4.69 호출한 사람이 이 협업 도면에 없으면(초대받지 않아 도면을 못 봄) 알리고, 협업을 권한다
+   올린 사람·관리자 → 바로 협업 요청 / 그 밖의 사람 → 올린 사람(없으면 관리자)에게 협업 제안 알림 */
+function callOutside(p,lb,out,sent){
+  const d=V.drawing, nm=out.map(esc).join(", "), mine=lockMine(d), owner=d.by||"관리자";
+  sdOpen("협업에 없는 사람",`<p class="sdnote"><b>${nm}</b>님은 이 도면 협업에 없어서 호출을 받지 못했어요. 협업에 들어와야 이 도면과 핀을 볼 수 있어요.${sent?`<br>나머지 ${sent}명에게는 호출을 보냈어요.`:""}</p>
+    ${mine?`<p class="sdnote">협업 요청을 보내면 상대가 수락한 뒤에 도면이 보여요. 수락하면 다시 호출해 주세요.</p>
+    <button class="pwbtn" id="coGo">${nm}님에게 협업 요청 보내기</button>`
+    :`<p class="sdnote">협업 요청은 도면을 올린 사람과 관리자만 보낼 수 있어요. <b>${esc(owner)}</b>님에게 ${nm}님을 협업에 넣어 달라고 제안할 수 있어요.</p>
+    <button class="pwbtn" id="coGo">${esc(owner)}님에게 협업 제안하기</button>`}
+    <button class="pwbtn sec2" id="coNo">닫기</button>`);
+  $("#sdBody").onclick=async e=>{
+    if(e.target.id==="coNo"){ $("#setDlg").hidden=true; return; }
+    if(e.target.id!=="coGo") return;
+    e.target.disabled=true; e.target.textContent="보내는 중…";
+    try{
+      if(mine){ const j=await api({action:"invite",id:d.id,to:out});
+        toast(j.sent?`${j.sent}명에게 협업 요청을 보냈어요`:"이미 협업 요청을 보낸 사람이에요",3500); }
+      else { const j=await api({action:"suggestInvite",drawingId:d.id,pinId:p.id,label:lb,names:out});
+        toast(j.sent?`${(j.to||[]).join(", ")}님에게 협업 제안을 보냈어요`:"이미 제안을 보냈어요",3500); }
+      $("#setDlg").hidden=true;
+    }catch(err){ toast("보내지 못했습니다: "+OLD_SRV(err.message),4000); e.target.disabled=false; e.target.textContent="다시 보내기"; }
+  };
+}
 
 /* ---------- 문의·개선사항 (누구나 보내고, 관리자는 읽고 답장) ---------- */
 const FB_K={문의:"❓ 문의",개선:"💡 개선",오류:"⚠️ 오류"};
