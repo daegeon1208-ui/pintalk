@@ -7,11 +7,13 @@
    내보내기 PDF·엑셀 양식은 현장 제출용이라 한국어 그대로 둔다. */
 (function(){
   "use strict";
-  const KEY="ptLang";
-  let L="ko"; try{ L=localStorage.getItem(KEY)||"ko"; }catch(e){}
+  /* 4.73 체험판(/try/)은 앱이 localStorage 이름 앞에 "try:"를 붙이므로(getItem·setItem을 바꿔 씀),
+     여기서는 원래 함수로 "try:ptLang"을 직접 읽고 쓴다. 그래서 체험판 언어도 저장되고 진짜 핀톡과 섞이지 않는다 */
+  const KEY=(window.PINTALK_TRY?"try:":"")+"ptLang", GI=Storage.prototype.getItem, SI=Storage.prototype.setItem;
+  let L="ko"; try{ L=GI.call(localStorage,KEY)||"ko"; }catch(e){}
   if(!["ko","en","zh"].includes(L)) L="ko";
   window.PT_LANG=L;
-  window.ptSetLang=function(l){ try{ localStorage.setItem(KEY,l); }catch(e){} location.reload(); };
+  window.ptSetLang=function(l){ try{ SI.call(localStorage,KEY,l); }catch(e){} location.reload(); };
   window.ptT=function(s){ return s; };
   if(L==="ko"||!window.PT_DICT) return;
   document.documentElement.lang= L==="en"?"en":"zh-CN";
