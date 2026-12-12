@@ -1309,7 +1309,7 @@ html[lang=en] #home.drop::after{content:"Drop here to import a drawing (PDF·DWG
 
 <script>
 "use strict";
-const APP_VER = "4.71";
+const APP_VER = "4.72";
 /* 3.97 체험판(/try/): 서버 없이 이 휴대폰에만 저장. 진짜 핀톡과 같은 주소(github.io)라서
    저장 공간이 섞이지 않게 도면 DB 이름을 따로 쓰고, localStorage 이름 앞에 "try:"를 붙인다 */
 const TRY=!!window.PINTALK_TRY;
@@ -1554,14 +1554,14 @@ async function qEncode(src,q){ const [mx,qq]=QSET[q], s=Math.min(1,mx/Math.max(s
   const c=document.createElement("canvas"); c.width=Math.round(src.width*s); c.height=Math.round(src.height*s); c.getContext("2d").drawImage(src,0,0,c.width,c.height);
   const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",qq)); const im=await loadImage(blob); return {im,blob,w:c.width,h:c.height}; }
 async function openQualCmp(file){
-  const ov=$("#qCmp"), box=$("#qList"); ov.hidden=false; box.innerHTML=`<p class="qnote">예시 사진을 만드는 중…</p>`;
-  let src;
+  const ov=$("#qCmp"), box=$("#qList"); ov.hidden=false; box.innerHTML=`<p class="qnote">예시 사진을 준비하는 중…</p>`;
+  let src, qPhoto=false;
   try{ if(file){ const f=isHeic(file)?await heicToJpeg(file):file; const im=await loadImage(f); src=document.createElement("canvas"); src.width=im.naturalWidth; src.height=im.naturalHeight; src.getContext("2d").drawImage(im,0,0); }
-    else src=qSample(); }catch(e){ box.innerHTML=`<p class="qnote">사진을 읽지 못했어요: ${esc(e.message)}</p>`; return; }
+    else { try{ const r=await fetch("qsample.jpg"); if(!r.ok) throw 0; const im=await loadImage(await r.blob()); src=document.createElement("canvas"); src.width=im.naturalWidth; src.height=im.naturalHeight; src.getContext("2d").drawImage(im,0,0); qPhoto=true; }catch(_){ src=qSample(); } } }catch(e){ box.innerHTML=`<p class="qnote">사진을 읽지 못했어요: ${esc(e.message)}</p>`; return; }
   const cur=myPref("photoQ","normal"), rows=[];
   for(const q of ["low","normal","high"]){ if(ov.hidden) return; rows.push([q,await qEncode(src,q)]); }
-  // 확대할 부분: 예시는 균열 게이지, 내 사진은 가운데
-  const fx=file?0.42:1450/3200, fy=file?0.42:1060/2400, fw=file?0.16:0.24;
+  // 확대할 부분: 예시 사진(4.72)은 가운데 다리 위 지붕·창, 그림 예시는 균열 게이지, 내 사진은 가운데
+  const fx=file?0.42:qPhoto?0.53:1450/3200, fy=file?0.42:qPhoto?0.5:1060/2400, fw=file?0.16:qPhoto?0.12:0.24;
   box.innerHTML=rows.map(([q,r])=>`<div class="qrow${q===cur?" on":""}" data-q="${q}"><div class="qh"><b>${QSET[q][2]}</b><span>${r.w}×${r.h} · ${(r.blob.size/1048576).toFixed(r.blob.size<1048576?2:1)}MB</span>${q===cur?"<em>지금 설정</em>":""}</div><div class="qi"><canvas class="qa"></canvas><canvas class="qb"></canvas></div></div>`).join("");
   [...box.querySelectorAll(".qrow")].forEach((el,i)=>{ const {im}=rows[i][1], a=el.querySelector(".qa"), b=el.querySelector(".qb"), dpr=Math.min(2,devicePixelRatio||1);
     const aw=a.clientWidth*dpr; a.width=aw; a.height=aw*im.naturalHeight/im.naturalWidth; a.getContext("2d").drawImage(im,0,0,a.width,a.height);
