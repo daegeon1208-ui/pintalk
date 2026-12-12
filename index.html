@@ -1219,8 +1219,6 @@ html[lang=en] #home.drop::after{content:"Drop here to import a drawing (PDF·DWG
     <div id="helpGo"><button class="tourGo" data-tour style="margin:0 0 4px">▶ 연습 도면으로 따라하기</button>
     <a class="guideGo" href="guide/" target="_blank" rel="noopener">사진으로 보는 사용 가이드 열기</a></div>
     <div class="setrow"><span>앱 버전</span><b id="verTxt"></b></div>
-    <div class="setsub" data-noi18n>언어 · Language · 语言</div>
-    <div class="seg" id="setLang" data-noi18n><button data-v="ko">한국어</button><button data-v="en">English</button><button data-v="zh">中文</button></div>
     <div class="lbl">내 설정 <small style="font-weight:500;color:var(--sub)">· 이 휴대폰에만 적용</small></div>
     <div class="setsub">내 기본 팀 <small>새 핀을 찍을 때 먼저 골라져요</small></div>
     <div class="vchips" id="setTeam"></div>
@@ -1257,6 +1255,8 @@ html[lang=en] #home.drop::after{content:"Drop here to import a drawing (PDF·DWG
       <button id="lbList" class="sec">화면 분류표 보기</button>
       <button id="fbAdm" class="sec">받은 문의·개선사항</button>
     </div>
+    <div class="lbl" data-noi18n>언어 · Language · 语言</div>
+    <div class="seg" id="setLang" data-noi18n><button data-v="ko">한국어</button><button data-v="en">English</button><button data-v="zh">中文</button></div>
   </div>
 </div>
 
@@ -1309,7 +1309,7 @@ html[lang=en] #home.drop::after{content:"Drop here to import a drawing (PDF·DWG
 
 <script>
 "use strict";
-const APP_VER = "4.72";
+const APP_VER = "4.73";
 /* 3.97 체험판(/try/): 서버 없이 이 휴대폰에만 저장. 진짜 핀톡과 같은 주소(github.io)라서
    저장 공간이 섞이지 않게 도면 DB 이름을 따로 쓰고, localStorage 이름 앞에 "try:"를 붙인다 */
 const TRY=!!window.PINTALK_TRY;
