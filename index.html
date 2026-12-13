@@ -1000,6 +1000,8 @@ html[lang=en] #home.drop::after{content:"Drop here to import a drawing (PDF·DWG
 .trbtn[disabled]{opacity:.6}
 .trout{margin-top:6px;padding:8px 10px;border-radius:10px;background:#EEF4FF;color:#1F3A68;font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
 .trout small{display:block;color:#6B7A99;font-size:11px;font-weight:700;margin-bottom:2px}
+#pinSheet .prow>.trout{grid-column:2;margin-top:-2px}
+html[lang="en"] #pinSheet .prow{grid-template-columns:86px minmax(0,1fr)}   /* 4.77 영어 이름표(Description 등)가 잘리지 않게 */   /* 4.77 이름표 칸이 아니라 입력칸 아래에 */
 </style>
 </head>
 <body>
@@ -1332,7 +1334,7 @@ html[lang=en] #home.drop::after{content:"Drop here to import a drawing (PDF·DWG
 
 <script>
 "use strict";
-const APP_VER = "4.76";
+const APP_VER = "4.77";
 /* 3.97 체험판(/try/): 서버 없이 이 휴대폰에만 저장. 진짜 핀톡과 같은 주소(github.io)라서
    저장 공간이 섞이지 않게 도면 DB 이름을 따로 쓰고, localStorage 이름 앞에 "try:"를 붙인다 */
 const TRY=!!window.PINTALK_TRY;
@@ -3505,7 +3507,7 @@ const trOn=()=>!TRY&&cloudOn()&&!!TR_TO[window.PT_LANG];
 let trCache=new Map(); try{ trCache=new Map(JSON.parse(localStorage.getItem("ptTrCache")||"[]")); }catch(e){}
 var trPin=null;
 const trKey=t=>window.PT_LANG+"|"+t;
-function trTexts(p){ return [p.text||"",$("#pDoneBox").hidden?"":(p.doneText||""),...cmOf(p.id).map(c=>c.text||"")].filter(t=>t.trim()&&HANGUL.test(t)); }
+function trTexts(p){ return [$("#pWorkRow").hidden?"":($("#pWork").value||""),p.text||"",$("#pDoneBox").hidden?"":(p.doneText||""),...cmOf(p.id).map(c=>c.text||"")].filter(t=>t.trim()&&HANGUL.test(t)); }
 function trApply(){
   document.querySelectorAll("#pinSheet .trout").forEach(e=>e.remove());
   const p=selPin(), b=$("#pTrBtn");
@@ -3515,6 +3517,7 @@ function trApply(){
   if(!on) return;
   const lab=window.PT_LANG==="en"?"Machine translation":"机器翻译";
   const add=(el,t)=>{ const v=t&&trCache.get(trKey(t)); if(el&&v) el.insertAdjacentHTML("afterend",`<div class="trout" data-noi18n><small>${lab}</small>${esc(v)}</div>`); };
+  if(!$("#pWorkRow").hidden) add($("#pWork"),$("#pWork").value);   // 4.77 공종도
   add($("#pText"),p.text); if(!$("#pDoneBox").hidden) add($("#pDoneText"),p.doneText);
   const cms=cmOf(p.id); document.querySelectorAll("#pCmList .cm[data-cid]").forEach(box=>{ const c=cms.find(x=>x.id===box.dataset.cid); add(box.querySelector("p"),c&&c.text); });
 }
