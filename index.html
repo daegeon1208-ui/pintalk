@@ -1002,6 +1002,13 @@ html[lang=en] #home.drop::after{content:"Drop here to import a drawing (PDF·DWG
 .trout small{display:block;color:#6B7A99;font-size:11px;font-weight:700;margin-bottom:2px}
 #pinSheet .prow>.trout{grid-column:2;margin-top:-2px}
 html[lang="en"] #pinSheet .prow{grid-template-columns:86px minmax(0,1fr)}   /* 4.77 영어 이름표(Description 등)가 잘리지 않게 */   /* 4.77 이름표 칸이 아니라 입력칸 아래에 */
+/* 4.79 핀 사진을 받는 동안 스켈레톤 (핀 창 사진 칸 · 간단 카드 · 핀 목록 사진 · 크게 보기) */
+.photos .phw.sk,#pinTip img.sk,.li.lc .lth[data-lazy],#imgView.ld::after{background:linear-gradient(100deg,#E3E3DF 20%,#F6F6F4 40%,#E3E3DF 60%) #E3E3DF;background-size:250% 100%;animation:skw 1.4s linear infinite}
+.photos .phw.sk{border-radius:0}
+.photos .phw.sk svg{width:30%;max-width:34px;fill:#CFCFCA}
+#imgView.ld #imgViewImg{visibility:hidden}
+#imgView.ld::after{content:"";position:absolute;left:50%;top:50%;width:min(80vw,440px);aspect-ratio:4/3;transform:translate(-50%,-50%);border-radius:12px;pointer-events:none;background-color:#3A3A38;background-image:linear-gradient(100deg,#3A3A38 20%,#55554F 40%,#3A3A38 60%)}
+@media (prefers-reduced-motion:reduce){.photos .phw.sk,#pinTip img.sk,.li.lc .lth[data-lazy],#imgView.ld::after{animation:none}}
 </style>
 </head>
 <body>
@@ -1334,7 +1341,7 @@ html[lang="en"] #pinSheet .prow{grid-template-columns:86px minmax(0,1fr)}   /* 4
 
 <script>
 "use strict";
-const APP_VER = "4.78";
+const APP_VER = "4.79";
 /* 3.97 체험판(/try/): 서버 없이 이 휴대폰에만 저장. 진짜 핀톡과 같은 주소(github.io)라서
    저장 공간이 섞이지 않게 도면 DB 이름을 따로 쓰고, localStorage 이름 앞에 "try:"를 붙인다 */
 const TRY=!!window.PINTALK_TRY;
@@ -3010,13 +3017,13 @@ function setHov(p){
   const list=done&&(p.donePhotos||[]).length?p.donePhotos:(p.photos||[]);
   const ph=list.find(x=>x.rep)||list[0];
   pinTip.style.setProperty("--pc",colorOf(p));
-  pinTip.innerHTML=`${ph?'<img alt="">':""}<b>${esc(`${p.team?teamName(p.team)+" ":""}${memo?"기록 ":""}${p.no}번 ${kindLabel(p)}`)}</b><div class="tst"><i>${st}</i>${who?" · "+esc(who):""}</div>`+
+  pinTip.innerHTML=`${ph?`<img alt=""${ph.data?"":` class="sk"`}>`:""}<b>${esc(`${p.team?teamName(p.team)+" ":""}${memo?"기록 ":""}${p.no}번 ${kindLabel(p)}`)}</b><div class="tst"><i>${st}</i>${who?" · "+esc(who):""}</div>`+
     (tx?`<p>${esc(tx)}</p>`:`<p class="tno">내용 없음</p>`)+(dt?`<p class="tdn">조치: ${esc(dt)}</p>`:"")+
     (nc||list.length>1?`<small>${[list.length>1?`사진 ${list.length}장`:"",nc?`댓글 ${nc}개`:""].filter(Boolean).join(" · ")}</small>`:"")+
     (V.tapTip?`<div class="tbt"><button data-x>닫기</button><button class="pri">수정 · 댓글 · 호출</button></div>`:"");
   pinTip.classList.toggle("tap",!!V.tapTip);
   pinTip.hidden=false; placeTip();
-  if(ph){ const show=()=>{ const im=pinTip.querySelector("img"); if(im&&V.hov===id&&ph.data){ im.onload=placeTip; im.src=tipUrl(ph); } };
+  if(ph){ const show=()=>{ const im=pinTip.querySelector("img"); if(im&&V.hov===id&&ph.data){ im.onload=()=>{ im.classList.remove("sk"); placeTip(); }; im.src=tipUrl(ph); } };
     if(ph.data) show(); else ensurePhoto(p,ph,false).then(ok=>{ if(ok) show(); }); }
 }
 vp.appendChild(pinTip);
@@ -3489,7 +3496,7 @@ function renderPhotos(p){
     const groups=[]; p[list].forEach((ph,i)=>{ const k=day(ph); let g=groups.find(x=>x.k===k); if(!g){ g={k,t:ph.at||(list==="donePhotos"?p.doneAt:p.created)||0,items:[]}; groups.push(g); } g.items.push([ph,i]); });
     groups.sort((a,b)=>a.t-b.t);
     const dated=groups.length>1||p[list].some(ph=>ph.at);   // 날짜가 둘 이상이거나 날짜가 있는 사진이면 날짜별로 나눠 보여 준다
-    $(box).innerHTML=groups.map(g=>(dated&&g.k?`<div class="phd">${g.k} · ${g.items.length}장</div>`:"")+g.items.map(([ph,i])=>`<div class="ph" data-i="${i}">${ph.data?`<img src="${photoUrl(ph)}" alt="">`:`<div class="phw">받는 중…</div>`}${ph===rep?'<span class="star">★ 대표</span>':""}</div>`).join("")).join("")
+    $(box).innerHTML=groups.map(g=>(dated&&g.k?`<div class="phd">${g.k} · ${g.items.length}장</div>`:"")+g.items.map(([ph,i])=>`<div class="ph" data-i="${i}">${ph.data?`<img src="${photoUrl(ph)}" alt="">`:`<div class="phw sk" role="img" aria-label="사진 받는 중"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5l3.5-4.5z"/></svg></div>`}${ph===rep?'<span class="star">★ 대표</span>':""}</div>`).join("")).join("")
       +(canAdd?(TOUCH?`<button class="add" id="${addId}" data-src="cam"><b>${ICO_CAM}</b>촬영</button><button class="add" id="${addId}A" data-src="album"><b>${ICO_ALB}</b>앨범</button>`:`<button class="add" id="${addId}"><b>＋</b>${label}<small>또는 끌어 놓기</small></button>`):"");
     p[list].forEach((ph,i)=>{ if(ph.data) return;
       ensurePhoto(p,ph).then(ok=>{ const el=document.querySelector(`${box} .ph[data-i="${i}"]`);
@@ -3693,7 +3700,11 @@ function photoBoxClick(list,addId){ return e=>{
 const imgSeq=p=>[...(p.photos||[]).map((x,i)=>["photos",i]),...(p.donePhotos||[]).map((x,i)=>["donePhotos",i])];
 async function showImg(list,i){
   const p=selPin(), x=p&&p[list]&&p[list][i]; if(!x) return;
-  if(!x.data&&!(await ensurePhoto(p,x))){ toast("사진을 받지 못했습니다"); return; }
+  if(!x.data){   // 4.79 받는 동안 크게 보기 창에 스켈레톤
+    const v=$("#imgView"); $("#imgViewImg").removeAttribute("src"); v.classList.add("ld"); v.hidden=false;
+    const ok=await ensurePhoto(p,x); v.classList.remove("ld");
+    if(!ok){ v.hidden=true; toast("사진을 받지 못했습니다"); return; }
+    if(selPin()!==p) { v.hidden=true; return; } }
   $("#imgView").dataset.mode=""; pgBig=null;
   resetImgZoom(); $("#imgViewImg").src=photoUrl(x); $("#imgView").hidden=false; $("#imgView").dataset.i=i; $("#imgView").dataset.list=list;
   const can=list==="photos"?canEdit(p):canDonePhoto(p), isRep=(p[list].find(y=>y.rep)||p[list][0])===x;
