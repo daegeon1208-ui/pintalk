@@ -324,6 +324,11 @@ header .cloud[data-state="err"] i{background:#E31937}
 #tour .card.sm .bt{margin-top:6px}
 #tour .card.sm .bt button{padding:7px 12px}
 #tour .card .do{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:#B45309}
+/* 4.80 따라하기 손가락 동작 (회색: 핀과 헷갈리지 않게) */
+#tour .fg{position:fixed;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.6);border:2.5px solid rgba(40,40,38,.75);box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none;z-index:3}
+#tour .fg::after{content:"";position:absolute;inset:14px;border-radius:50%;background:rgba(40,40,38,.55)}
+#tour .fr{position:fixed;left:0;top:0;border-radius:50%;border:2.5px solid rgba(40,40,38,.55);pointer-events:none;z-index:2}
+#tour .fl{position:fixed;left:0;top:0;pointer-events:none;z-index:3;font-weight:700;font-size:15px;color:#262624;background:rgba(255,255,255,.92);padding:4px 10px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.15);white-space:nowrap}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 100px);transform:translateX(-50%);background:rgba(31,41,55,.95);color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:30;max-width:90%;text-align:center}
 .exp a,.exp button{display:block;width:100%;text-align:center;padding:14px;border-radius:12px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none;margin-top:10px}
 .exp .sec{background:var(--chip);color:var(--ink)}
@@ -1106,7 +1111,7 @@ html[lang="en"] #pinSheet .prow{grid-template-columns:86px minmax(0,1fr)}   /* 4
 </section>
 
 <div class="sheet-bg" id="sheetBg" hidden></div>
-<div id="tour" data-lb="E4 따라하기" hidden><div class="spot"><div class="ring"></div></div><div class="card"><div class="st"></div><div class="tx"></div><div class="bt"></div></div></div>
+<div id="tour" data-lb="E4 따라하기" hidden><div class="spot"><div class="ring"></div></div><div class="card"><div class="st"></div><div class="tx"></div><div class="bt"></div></div><div class="fr" hidden></div><div class="fg fgA" hidden></div><div class="fg fgB" hidden></div><div class="fl" hidden></div></div>
 
 <!-- 핀 메모 -->
 <div class="sheet" id="pinSheet" data-lb="C2 핀 창" hidden>
@@ -1341,7 +1346,7 @@ html[lang="en"] #pinSheet .prow{grid-template-columns:86px minmax(0,1fr)}   /* 4
 
 <script>
 "use strict";
-const APP_VER = "4.79";
+const APP_VER = "4.80";
 /* 3.97 체험판(/try/): 서버 없이 이 휴대폰에만 저장. 진짜 핀톡과 같은 주소(github.io)라서
    저장 공간이 섞이지 않게 도면 DB 이름을 따로 쓰고, localStorage 이름 앞에 "try:"를 붙인다 */
 const TRY=!!window.PINTALK_TRY;
@@ -4904,10 +4909,11 @@ async function startTour(){
   tourHome();
   await renderHome(); $("#home").scrollTop=0; window.scrollTo(0,0);
   $("#tour").hidden=false; tourStep(0);
+  fgStart();
   clearInterval(T.timer); T.timer=setInterval(tourTick,60);
 }
 function endTour(delSample){
-  clearInterval(T.timer); T.i=-1; $("#tour").hidden=true; $("#tour").style.visibility="";
+  clearInterval(T.timer); fgStop(); T.i=-1; $("#tour").hidden=true; $("#tour").style.visibility="";
   try{ localStorage.setItem("tourDone","1"); }catch(e){}
   if(delSample){ (async()=>{ if(!$("#viewer").hidden&&V.drawing&&V.drawing.id===TOUR_ID) $("#backBtn").click(); await removeLocalDrawing(TOUR_ID); renderHome(); toast("견본 도면을 지웠습니다"); })(); }
 }
@@ -5031,6 +5037,94 @@ function tourBlocks(e){
   e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
 }
 ["pointerdown","pointerup","touchstart","touchend","mousedown","mouseup","click","dblclick","wheel","contextmenu"].forEach(ev=>window.addEventListener(ev,tourBlocks,{capture:true,passive:false}));
+
+/* ---------- 4.80 따라하기 손가락 동작: 단계마다 회색 손가락이 누르기·두 손가락 확대/축소·끌기·밀기를 보여 준다 ----------
+   손가락은 화면 터치를 막지 않는다(pointer-events:none). 2단계는 도면도 함께 움직이고, 직접 도면을 만지면 멈춘다 */
+const FG={raf:0,i:-1,seq:null,t0:0,base:null,user:false,ph:null};
+const fgEase=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const fgSeg=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+function fgCenter(el,fx,fy){ const e=typeof el==="string"?vis(el):el; if(!e||!e.getClientRects().length) return null; const r=e.getBoundingClientRect(); return {x:r.left+r.width*(fx==null?.5:fx),y:r.top+r.height*(fy==null?.5:fy)}; }
+// 누르기: 오른쪽 아래에서 다가와 톡 누르고(동그라미 퍼짐) 빠진다
+function fgTap(pt,label,noPress){ return {dur:2000,at:t=>{ const c=pt(); if(!c) return {};
+  const o={lab:label?[label,c.x,Math.max(64,c.y-70)]:null};
+  if(t<450){ const k=fgEase(t/450); o.a=[c.x+70*(1-k),c.y+110*(1-k),1]; }
+  else if(t<800){ const k=(t-450)/350; o.a=[c.x,c.y,noPress?1:1-.15*Math.sin(Math.PI*k)]; if(!noPress) o.ring=[c.x,c.y,k]; }
+  else if(t<1150) o.a=[c.x,c.y,1];
+  else if(t<1400){ const k=(t-1150)/250; o.a=[c.x+30*k,c.y+50*k,1,1-k]; }
+  return o; }}; }
+// 밀기: 꾹 누른 뒤 dx·dy만큼 쓸어 간다
+function fgSwipe(pt,dx,dy,label){ return {dur:2500,at:t=>{ const c=pt(); if(!c) return {};
+  const o={lab:label?[label,c.x,Math.max(64,c.y-70)]:null};
+  if(t<400){ o.a=[c.x,c.y,1]; o.ring=[c.x,c.y,t/400]; }
+  else if(t<1300){ const k=fgEase((t-400)/900); o.a=[c.x+dx*k,c.y+dy*k,.9]; }
+  else if(t<1600) o.a=[c.x+dx,c.y+dy,.9];
+  return o; }}; }
+function fgChain(...g){ const dur=g.reduce((a,b)=>a+b.dur,0); return {dur,at:t=>{ for(const x of g){ if(t<x.dur) return x.at(t); t-=x.dur; } return {}; }}; }
+// 2단계: 벌려 확대 → 한 손가락으로 끌어 이동 → 오므려 축소 (도면도 실제로 함께 움직임)
+function fgPinchPan(){
+  const D0=60,D1=150, h=Math.SQRT1_2/2;
+  const two=(c,d)=>({a:[c.x-d*h,c.y+d*h,1],b:[c.x+d*h,c.y-d*h,1]});
+  const pan=[[0,0],[-110,-40],[90,50],[0,0]], segs=[[300,1200,0],[1400,2300,1],[2500,3400,2]];
+  return {dur:8600,view:1,at:t=>{
+    const r=$("#vp").getBoundingClientRect(), c={x:r.left+r.width/2,y:r.top+r.height*.4}; let o={}, zoom=1, off=[0,0];
+    if(t<300){ o=two(c,D0); }
+    else if(t<1400){ const d=D0+(D1-D0)*fgEase((t-300)/1100); o=two(c,d); zoom=d/D0; o.lab=["벌리면 확대",c.x,c.y+110]; }
+    else if(t<1700){ zoom=D1/D0; }
+    else if(t<5500){ zoom=D1/D0; const u=t-1700; let p=[0,0];
+      if(u<300) o.ring=[c.x,c.y,u/300];
+      else for(const [a,b,j] of segs){ if(u>=a){ const k=fgEase(fgSeg(u,a,b)); p=[pan[j][0]+(pan[j+1][0]-pan[j][0])*k,pan[j][1]+(pan[j+1][1]-pan[j][1])*k]; } }
+      off=p; if(u<3600){ o.a=[c.x+p[0],c.y+p[1],u<300?1:.9]; o.lab=["한 손가락으로 끌면 이동",c.x,c.y+110]; } }
+    else if(t<5800){ zoom=D1/D0; o=two(c,D1); }
+    else if(t<6900){ const d=D1-(D1-D0)*fgEase((t-5800)/1100); o=two(c,d); zoom=d/D0; o.lab=["오므리면 축소",c.x,c.y+110]; }
+    o.zoom=zoom; o.off=off; o.c=c; return o; }};
+}
+function fgFor(s){
+  if(!s||s.end) return null;
+  const L=s.go?"눌러 보세요":null, tap=(sel,lab,fx,fy)=>fgTap(()=>fgCenter(typeof sel==="function"?sel():sel,fx,fy),lab===undefined?L:lab);
+  if(s.t==="#vp") return s.go?tap("#vp","하자 위치를 톡",.42,.38):fgPinchPan();
+  if(s.t==="#modeBar") return tap(()=>$("#modeBar button"),"점 고르기");
+  if(s.t==="#pTeam") return tap(()=>$("#pTeam button"),"팀 고르기");
+  if(s.t==="#pText") return Object.assign(tap("#pText","내용 적기"),{type:"거실 벽 균열"});
+  if(s.t==="#pPhotos") return tap(()=>$("#pPhotos .add")||$("#pPhotos"),"사진 찍기·고르기");
+  if(s.t==="#pStatus") return tap(()=>$('#pStatus [data-v="done"]')||$("#pStatus"),"끝나면 조치완료");
+  if(s.t==="#teamBar") return fgChain(tap(()=>$("#teamBar button"),"보고 싶은 팀만"),fgSwipe(()=>fgCenter("#fTab"),0,-40,"▲ 위로 밀면 접기"));
+  if(["#listSheet","#expSheet","#actSheet"].includes(s.t)) return fgSwipe(()=>{ const c=fgCenter(s.t); return c&&{x:c.x+40,y:Math.min(c.y+120,innerHeight-150)}; },0,-160,"밀어서 더 보기");
+  if(s.t==="#hTabs") return tap(()=>$("#hTabs button:last-child")||$("#hTabs"),"탭으로 바꿔 보기");
+  if(s.t==="#helpGo") return fgTap(()=>fgCenter("#helpGo"),"언제든 다시 보기",true);
+  return tap(()=>vis(s.t));
+}
+function fgHide(){ document.querySelectorAll("#tour .fg,#tour .fr,#tour .fl").forEach(e=>e.hidden=true); }
+function fgReset(){   // 단계가 바뀌면: 2단계 도면은 원래대로, 보여 주던 예시 글자는 지움
+  const b=FG.base; if(b&&!FG.user&&V.page){ V.k=b.k; V.tx=b.tx; V.ty=b.ty; apply(); scheduleDetail(); }
+  if(FG.ph){ FG.ph[0].placeholder=FG.ph[1]; FG.ph=null; }
+  FG.base=null; FG.user=false; FG.seq=null; fgHide();
+}
+function fgPut(el,v){ if(!v){ el.hidden=true; return; } el.hidden=false; el.style.transform=`translate(${v[0]}px,${v[1]}px) scale(${v[2]||1})`; el.style.opacity=v[3]==null?"":v[3]; }
+function fgFrame(now){
+  FG.raf=requestAnimationFrame(fgFrame);
+  if(T.i<0||$("#tour").hidden){ fgStop(); return; }
+  if(FG.i!==T.i){ fgReset(); FG.i=T.i; FG.seq=fgFor(TOUR[T.i]); FG.t0=0; }
+  const shown=$("#tour").style.visibility!=="hidden"&&!$("#tour .card").classList.contains("hid");
+  if(!FG.seq||FG.user||!shown){ fgHide(); FG.t0=0; return; }
+  if(!FG.t0) FG.t0=now+400;   // 카드가 나타난 뒤 조금 있다가 시작
+  const g=FG.seq, t=now-FG.t0; if(t<0){ fgHide(); return; }
+  const tt=t%g.dur, o=g.at(tt)||{};
+  fgPut($("#tour .fgA"),o.a); fgPut($("#tour .fgB"),o.b);
+  const ring=$("#tour .fr");
+  if(o.ring){ const rr=23+o.ring[2]*26; ring.hidden=false; ring.style.width=ring.style.height=2*rr+"px"; ring.style.transform=`translate(${o.ring[0]-rr}px,${o.ring[1]-rr}px)`; ring.style.opacity=1-o.ring[2]; } else ring.hidden=true;
+  const lab=$("#tour .fl");
+  if(o.lab){ lab.hidden=false; if(lab.textContent!==o.lab[0]) lab.textContent=o.lab[0]; const w=lab.offsetWidth, x=Math.max(8,Math.min(innerWidth-w-8,o.lab[1]-w/2)); lab.style.transform=`translate(${x}px,${o.lab[2]}px)`; } else lab.hidden=true;
+  if(g.view&&V.page&&o.c){   // 도면도 함께 움직임 (한 바퀴 끝나면 처음 자리로 돌아옴)
+    if(!FG.base) FG.base={k:V.k,tx:V.tx,ty:V.ty};
+    const b=FG.base, nk=b.k*o.zoom, cx=(o.c.x-b.tx)/b.k, cy=(o.c.y-b.ty)/b.k;
+    V.k=nk; V.tx=o.c.x-cx*nk+o.off[0]; V.ty=o.c.y-cy*nk+o.off[1]; apply();
+  }
+  if(g.type){ const el=$("#pText"); if(el&&!el.value){ if(!FG.ph) FG.ph=[el,el.placeholder]; const n=Math.max(0,Math.min(g.type.length,Math.floor((tt-800)/160))); el.placeholder=n?g.type.slice(0,n):FG.ph[1]; } }
+}
+function fgStart(){ if(!FG.raf){ FG.i=-1; FG.raf=requestAnimationFrame(fgFrame); } }
+function fgStop(){ cancelAnimationFrame(FG.raf); FG.raf=0; fgReset(); FG.i=-1; }
+// 사람이 도면을 직접 만지면 2단계 시범은 멈추고, 그 사람이 움직인 화면을 그대로 둔다
+vp.addEventListener("pointerdown",e=>{ if(e.isTrusted&&FG.seq&&FG.seq.view){ FG.user=true; FG.base=null; fgHide(); } },true);
 
 /* ---------- 시작 화면: ① 서버 연결(URL·PIN) → ② 로그인(이름·비밀번호) → 도면 목록 ---------- */
 let tourAfterLogin=false;
