@@ -1346,7 +1346,7 @@ html[lang="en"] #pinSheet .prow{grid-template-columns:86px minmax(0,1fr)}   /* 4
 
 <script>
 "use strict";
-const APP_VER = "4.80";
+const APP_VER = "4.81";
 /* 3.97 체험판(/try/): 서버 없이 이 휴대폰에만 저장. 진짜 핀톡과 같은 주소(github.io)라서
    저장 공간이 섞이지 않게 도면 DB 이름을 따로 쓰고, localStorage 이름 앞에 "try:"를 붙인다 */
 const TRY=!!window.PINTALK_TRY;
@@ -4857,7 +4857,9 @@ const TOUR=[
   {t:"#pPhotos",x:"<b>사진</b> 칸을 누르면 사진을 찍거나 앨범에서 고를 수 있어요. 연습에서는 건너뛰어도 돼요.",next:1},
   {t:"#pStatus",x:"조치가 끝나면 <b>조치완료</b>를 눌러요. 그러면 조치 후 사진 칸이 생기고 핀이 흐리게 ✓로 바뀌어요.",next:1},
   {t:()=>$("#pinSheet .ok"),x:"<b>저장하고 닫기</b>를 누르세요.",go:()=>!sheetOpen("#pinSheet")},
-  {t:"#teamBar",x:"위쪽 <b>팀 버튼</b>으로 보고 싶은 팀의 핀만 골라 볼 수 있어요. (여러 팀 가능) 아래 <b>업체</b>·<b>공종</b> 줄은 고른 팀의 핀에 있는 것만 나와요. 가운데 아래 <b>▲ 탭을 위로 밀면 접히고, 아래로 밀면 펼쳐져요</b>.",next:1,pre:()=>{ if(!fOpen()) setFOpen(true); }},
+  {t:"#fPanel",also:"#fHandle",box:()=>{ const a=$("#fPanel").getBoundingClientRect(), b=$("#fTab").getBoundingClientRect(), u=b.width?[a,b]:[a]; const r={left:Math.min(...u.map(q=>q.left)),top:Math.min(...u.map(q=>q.top)),right:Math.max(...u.map(q=>q.right)),bottom:Math.max(...u.map(q=>q.bottom))}; r.width=r.right-r.left; r.height=r.bottom-r.top; return r; },
+    x:"",next:1,pre:()=>{ if(!fOpen()) setFOpen(true); const s=TOUR.find(q=>q.t==="#fPanel");   // 4.81 세로 화면: ▼ 탭을 아래로 밀면 접힘·위로 밀면 펼침 (탭 손잡이까지 밝게 비추고 누를 수 있게)
+      s.x="<b>팀 버튼</b>으로 보고 싶은 팀의 핀만 골라 볼 수 있어요. (여러 팀 가능) <b>업체</b>·<b>공종</b> 줄은 고른 팀의 핀에 있는 것만 나와요."+(LAND.matches?"":"<br>가운데 <b>▼ 탭을 아래로 밀면 접히고, 다시 위로 밀면 펼쳐져요.</b> (탭을 눌러도 돼요) 직접 해 보세요."); }},
   {t:"#listBtn",x:"<b>목록</b>을 누르세요.",go:()=>sheetOpen("#listSheet")},
   {t:"#listSheet",x:"찍은 핀이 모두 나와요. <b>미조치·조치완료</b>, 팀으로 거를 수 있고, 핀을 누르면 그 위치로 이동해요.",next:1,post:()=>closeSheets()},
   {t:"#expBtn",x:"<b>내보내기</b>를 누르세요.",go:()=>sheetOpen("#actSheet")||sheetOpen("#expSheet")},
@@ -4963,7 +4965,7 @@ async function tourBack(){
 const TOUR_OVER=["#imgView","#lnEd","#setDlg","#pwDlg","#pvw","#qCmp"];
 function tourCovered(s){
   if(TOUR_OVER.some(q=>{ const e=$(q); return e&&!e.hidden; })) return true;
-  const t=s.t&&vis(s.t); if(!t) return false;
+  const t=s.t&&vis(s.t); if(!t||s.box) return false;
   const r=t.getBoundingClientRect(), x=Math.min(innerWidth-2,Math.max(2,r.left+r.width/2)), y=Math.min(innerHeight-2,Math.max(2,r.top+Math.min(r.height/2,40)));
   const top=document.elementsFromPoint(x,y).find(e=>!e.closest("#tour")&&e!==document.documentElement&&e!==document.body);
   if(!top) return false;
@@ -4987,7 +4989,7 @@ function tourTick(){
   if(!t){ card.classList.remove("hid"); spot.classList.add("none"); spot.style.left=W/2+"px"; spot.style.top=H/2+"px"; spot.querySelector(".ring").hidden=true;
     card.style.top=Math.max(20,H/2-card.offsetHeight/2)+"px"; card.style.bottom="auto"; return; }
   spot.classList.remove("none"); spot.querySelector(".ring").hidden=!s.go;
-  let r=t.getBoundingClientRect(); const pad=t.id==="vp"||r.height>H*0.5?-4:6;
+  let r=s.box?s.box():t.getBoundingClientRect(); const pad=t.id==="vp"||r.height>H*0.5?-4:6;
   const top=Math.max(2,r.top-pad), bot=Math.min(H-2,r.bottom+pad), left=Math.max(2,r.left-pad), right=Math.min(W-2,r.right+pad);
   // 4.17 화면이 열리거나 창이 올라오는 중에는(대상 위치가 아직 움직임) 잠깐 기다렸다가, 멈춘 자리로 밝은 칸을 부드럽게 옮긴다
   const key=[left,top,right,bot].map(Math.round).join();
@@ -5080,6 +5082,8 @@ function fgPinchPan(){
 }
 function fgFor(s){
   if(!s||s.end) return null;
+  if(s.t==="#vp"&&!s.go) return fgPinchPan();   // 4.81 손가락 시범은 2단계(도면 확대·이동)만
+  return null;
   const L=s.go?"눌러 보세요":null, tap=(sel,lab,fx,fy)=>fgTap(()=>fgCenter(typeof sel==="function"?sel():sel,fx,fy),lab===undefined?L:lab);
   if(s.t==="#vp") return s.go?tap("#vp","하자 위치를 톡",.42,.38):fgPinchPan();
   if(s.t==="#modeBar") return tap(()=>$("#modeBar button"),"점 고르기");
@@ -5087,7 +5091,7 @@ function fgFor(s){
   if(s.t==="#pText") return Object.assign(tap("#pText","내용 적기"),{type:"거실 벽 균열"});
   if(s.t==="#pPhotos") return tap(()=>$("#pPhotos .add")||$("#pPhotos"),"사진 찍기·고르기");
   if(s.t==="#pStatus") return tap(()=>$('#pStatus [data-v="done"]')||$("#pStatus"),"끝나면 조치완료");
-  if(s.t==="#teamBar") return fgChain(tap(()=>$("#teamBar button"),"보고 싶은 팀만"),fgSwipe(()=>fgCenter("#fTab"),0,-40,"▲ 위로 밀면 접기"));
+  if(s.t==="#fPanel") return fgChain(tap(()=>$("#teamBar button"),"보고 싶은 팀만"),fgSwipe(()=>fgCenter("#fTab"),0,-40,"▲ 위로 밀면 접기"));
   if(["#listSheet","#expSheet","#actSheet"].includes(s.t)) return fgSwipe(()=>{ const c=fgCenter(s.t); return c&&{x:c.x+40,y:Math.min(c.y+120,innerHeight-150)}; },0,-160,"밀어서 더 보기");
   if(s.t==="#hTabs") return tap(()=>$("#hTabs button:last-child")||$("#hTabs"),"탭으로 바꿔 보기");
   if(s.t==="#helpGo") return fgTap(()=>fgCenter("#helpGo"),"언제든 다시 보기",true);
