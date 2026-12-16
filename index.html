@@ -739,6 +739,20 @@ header #cloudBtn.dot i,#syncTxt i{width:11px!important;height:11px!important;fle
 .cntdock b{color:#fff;font-weight:800;font-variant-numeric:tabular-nums}
 .cntdock span{color:#8E8E88}
 .cntdock:empty{display:none}
+/* 4.82 보기 핀 버튼: 눌러서 도면에 보일 핀(전체·조치 전·조치 후·기록)을 고른다 */
+.cntdock i,.cntdock em{font-style:normal}
+#viewer .cntdock{pointer-events:auto;cursor:pointer;-webkit-user-select:none;user-select:none}
+.cntdock .cv{font-size:10px;color:#C9C8C3;margin-left:1px}
+.cntdock.st-open{background:var(--open);color:#fff}.cntdock.st-done{background:var(--done);color:#fff}.cntdock.st-memo{background:#fff;color:#374151;box-shadow:0 0 0 2px #6B7280,0 3px 10px rgba(0,0,0,.2)}
+.cntdock.st-open .cv,.cntdock.st-done .cv{color:#fff}.cntdock.st-memo b{color:#111827}.cntdock.st-memo .cv{color:#6B7280}
+#stMenu{position:fixed;z-index:35;width:250px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.28);padding:6px}
+#stMenu .t{font-size:12px;color:var(--sub);padding:6px 10px 4px;font-weight:700}
+#stMenu button{display:flex;width:100%;align-items:center;gap:10px;padding:10px;border:0;background:none;border-radius:10px;font-size:15px;font-weight:700;color:var(--ink);text-align:left}
+#stMenu button small{display:block;font-size:11.5px;color:#9CA3AF;font-weight:500}
+#stMenu button .n{margin-left:auto;color:var(--sub);font-variant-numeric:tabular-nums}
+#stMenu button.on{background:#F1F4F8}#stMenu button.on .n::after{content:" ✓";color:var(--open)}
+#stMenu .mk{width:11px;height:11px;border-radius:50%;flex:none;box-sizing:border-box}
+#stMenu .mk.all{background:conic-gradient(var(--open) 0 50%,var(--done) 0)}#stMenu .mk.open{background:var(--open)}#stMenu .mk.done{background:var(--done);opacity:.6}#stMenu .mk.memo{background:#fff;border:2.5px solid #6B7280}
 @media (orientation:landscape) and (max-height:600px){
   .cntdock{position:static;transform:none;flex-direction:column;gap:0;padding:6px 8px;border-radius:14px;font-size:11.5px;line-height:1.35;text-align:center}
   .cntdock span{display:none}
@@ -1111,6 +1125,7 @@ html[lang="en"] #pinSheet .prow{grid-template-columns:86px minmax(0,1fr)}   /* 4
 </section>
 
 <div class="sheet-bg" id="sheetBg" hidden></div>
+<div id="stMenu" data-lb="C1-2 보일 핀 고르기" hidden></div>
 <div id="tour" data-lb="E4 따라하기" hidden><div class="spot"><div class="ring"></div></div><div class="card"><div class="st"></div><div class="tx"></div><div class="bt"></div></div><div class="fr" hidden></div><div class="fg fgA" hidden></div><div class="fg fgB" hidden></div><div class="fl" hidden></div></div>
 
 <!-- 핀 메모 -->
@@ -1346,7 +1361,7 @@ html[lang="en"] #pinSheet .prow{grid-template-columns:86px minmax(0,1fr)}   /* 4
 
 <script>
 "use strict";
-const APP_VER = "4.81";
+const APP_VER = "4.82";
 /* 3.97 체험판(/try/): 서버 없이 이 휴대폰에만 저장. 진짜 핀톡과 같은 주소(github.io)라서
    저장 공간이 섞이지 않게 도면 DB 이름을 따로 쓰고, localStorage 이름 앞에 "try:"를 붙인다 */
 const TRY=!!window.PINTALK_TRY;
@@ -2794,7 +2809,11 @@ const NOV="", NOW_="";   // 업체·공종이 비어 있는 핀의 필터 값
 const VF={v:null,w:null};   // null = 모두 보기, Set = 고른 것만
 const vfPass=p=>(!VF.v||VF.v.has(vendorOf(p)))&&(!VF.w||VF.w.has(workOf(p)));
 const passFilter=p=>teamFilter.has(p.team||"")&&vfPass(p);
-const teamShown=p=>p.id==="temp"||passFilter(p)||V.sel===p.id||(V.pending&&V.pending.pin===p);
+/* 4.82 도면에 보일 핀 (조치 상태): 도면 화면에만 적용 (핀 목록·내보내기는 따로 고름) */
+let stFilter="all"; try{ const v=localStorage.getItem("stFilter"); if(["open","done","memo"].includes(v)) stFilter=v; }catch(e){}
+const ST_OPT=[["all","전체",""],["open","조치 전","미조치"],["done","조치 후","조치완료"],["memo","기록","기록만 핀"]];
+const stPass=p=>stFilter==="all"||(stFilter==="memo"?isMemo(p):stFilter==="done"?isDone(p):isOpen(p));
+const teamShown=p=>p.id==="temp"||passFilter(p)&&stPass(p)||V.sel===p.id||(V.pending&&V.pending.pin===p);
 const visPins=()=>V.pins.filter(teamShown);
 /* 팀 고르기 칩: sel은 Set, 바뀌면 onChange */
 function teamChips(sel,withNone,cnt){ return TEAMS.map(([v,n,c])=>[v,n,c]).concat(withNone?[["","팀 없음",NO_TEAM]]:[])
@@ -2962,8 +2981,11 @@ function inShape(sh,[x,y],tol){
   return c;
 }
 function renderCnt(){
-  const all=V.pins.filter(p=>p.id!=="temp"&&!p.deleted&&passFilter(p)), pg=all.filter(p=>p.page===V.pageNo).length, multi=(V.drawing&&V.drawing.pages||1)>1;
-  $("#cntDock").innerHTML=multi?`보기 핀 <b>${all.length}</b><span>·</span>이 쪽 <b>${pg}</b>`:`보기 핀 <b>${all.length}</b>`;
+  const all=V.pins.filter(p=>p.id!=="temp"&&!p.deleted&&passFilter(p)&&stPass(p)), pg=all.filter(p=>p.page===V.pageNo).length, multi=(V.drawing&&V.drawing.pages||1)>1;
+  const lab=stFilter==="all"?"보기 핀":ST_OPT.find(o=>o[0]===stFilter)[1], d=$("#cntDock");
+  d.className="cntdock"+(stFilter==="all"?"":" st-"+stFilter);
+  d.innerHTML=(multi?`<i>${lab}</i> <b>${all.length}</b><span>·</span>이 쪽 <b>${pg}</b>`:`<i>${lab}</i> <b>${all.length}</b>`)+'<em class="cv">▼</em>';
+  if(!$("#stMenu").hidden) stMenuFill();
 }
 /* 4.38 핀이 겹칠 만큼 축소했을 때: 화면 맞춤의 1.8배 아래 = 작은 점, 3배 아래 = 번호 동그라미. 안 겹치면 그냥 핀 */
 function pinLevel(list){
@@ -3382,6 +3404,24 @@ function updateModeUI(){
   $("#cntDock").hidden=!h.hidden;
 }
 $("#modeBar").addEventListener("pointerdown",e=>e.stopPropagation());
+function stMenuFill(){
+  const base=V.pins.filter(p=>p.id!=="temp"&&!p.deleted&&passFilter(p)), n={all:base.length,open:base.filter(isOpen).length,done:base.filter(isDone).length,memo:base.filter(isMemo).length};
+  $("#stMenu").innerHTML='<div class="t">도면에 보일 핀</div>'+ST_OPT.map(([v,l,sub])=>`<button data-st="${v}" class="${stFilter===v?"on":""}"><i class="mk ${v}"></i><span>${l}${sub?`<small>${sub}</small>`:""}</span><span class="n">${n[v]}</span></button>`).join("");
+}
+function stMenuPlace(){
+  const m=$("#stMenu"), r=$("#cntDock").getBoundingClientRect(), w=m.offsetWidth, h=m.offsetHeight;
+  const left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2));
+  const top=r.top-h-10>=8?r.top-h-10:Math.min(innerHeight-h-8,r.bottom+10);
+  m.style.left=left+"px"; m.style.top=top+"px";
+}
+function stMenuClose(){ $("#stMenu").hidden=true; }
+$("#cntDock").addEventListener("click",e=>{ e.stopPropagation(); const m=$("#stMenu"); if(!m.hidden){ stMenuClose(); return; } stMenuFill(); m.hidden=false; stMenuPlace(); });
+$("#cntDock").addEventListener("pointerdown",e=>e.stopPropagation());
+$("#stMenu").addEventListener("click",e=>{ const b=e.target.closest("[data-st]"); if(!b) return;
+  stFilter=b.dataset.st; try{ localStorage.setItem("stFilter",stFilter); }catch(_){}
+  stMenuClose(); drawPins(); });
+document.addEventListener("pointerdown",e=>{ if(!$("#stMenu").hidden&&!e.target.closest("#stMenu,#cntDock")) stMenuClose(); },true);
+addEventListener("resize",()=>{ if(!$("#stMenu").hidden) stMenuPlace(); });
 $("#modeBar").addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return;
   if(b.dataset.kind){ setMode("add",b.dataset.kind); return; }
