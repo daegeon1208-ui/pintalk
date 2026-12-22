@@ -593,6 +593,26 @@ header #backBtn{color:#fff!important;background:none!important}
 #setDlg .pwbtn:disabled{opacity:.55}
 #setDlg .sdnote{font-size:13.5px;color:var(--sub);line-height:1.55;margin:4px 0 8px}
 #setDlg .vrow{display:flex;gap:6px;margin-bottom:6px;align-items:center}
+#setDlg .lmtab{margin:2px 0 10px}#setDlg .lmtab button{flex:1}
+#setDlg .lmc{display:flex;align-items:center;gap:10px;background:var(--chip);border-radius:14px;padding:10px 12px;margin-bottom:7px;cursor:pointer}
+#setDlg .lmc.off{opacity:.5}
+#setDlg .lmdot{width:14px;height:14px;border-radius:50%;flex:none}
+#setDlg .lmg{flex:1;min-width:0}#setDlg .lmg b{display:block;font-size:15px;font-weight:800}#setDlg .lmg small{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+#setDlg .lmg em{font-style:normal;font-size:11px;font-weight:700;background:#fff;color:var(--sub);border-radius:999px;padding:1px 7px;margin-left:4px}
+#setDlg .lmch{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}#setDlg .lmch span{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:#fff;color:#374151}
+#setDlg .lmch span.tm{color:#fff}#setDlg .lmch span.all{color:var(--sub)}
+#setDlg .lmgo{color:var(--sub);font-size:18px}
+#setDlg .lmup{flex:none;width:32px;height:32px;border-radius:10px;border:0;background:#fff;color:var(--ink);font-weight:800;padding:0;margin:0}
+#setDlg .lmadd{display:block;width:100%;margin:4px 0 8px;padding:11px;border:2px dashed #C9C9C3;border-radius:14px;background:transparent;color:var(--sub);font-weight:800;font-size:14px}
+#setDlg .lmnote{font-size:12.5px;color:#374151;background:#FFF7E6;border-radius:10px;padding:8px 10px;margin:6px 0 8px;line-height:1.5}
+#setDlg .lmhd{display:flex;align-items:baseline;justify-content:space-between;font-size:17px;font-weight:800;margin:2px 0 4px}#setDlg .lmhd small{font-size:12.5px;color:var(--sub);font-weight:600}
+#setDlg .lmcol{display:flex;flex-wrap:wrap;gap:8px}#setDlg .lmcol button{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #D1D5DB;padding:0;margin:0}
+#setDlg .lmcol button.on{box-shadow:0 0 0 3px var(--ink)}
+#setDlg .vchip.lmtm.on{background:var(--c);color:#fff}
+#setDlg .lmmini{flex:none;white-space:nowrap;border:0;border-radius:10px;background:var(--chip);font-weight:700;padding:10px 12px;margin:0;width:auto}
+#setDlg .lmdel{color:#B91C1C!important}
+#setDlg .lmsave{position:sticky;bottom:-18px;background:var(--card);padding:6px 0 4px;margin-top:6px}#setDlg .lmsave small{display:block;text-align:center;font-size:12px;color:var(--sub);margin-top:4px}
+#pWorkCh{margin-bottom:6px}#pWorkCh[hidden]{display:none}
 #setDlg .vrow .inp{margin:0;flex:1;min-width:0;padding:10px}
 #setDlg .vrow button{flex:none;width:36px;height:36px;border:0;border-radius:10px;background:var(--chip);color:var(--sub);font-size:15px}
 #setDlg .urow2{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -1148,8 +1168,9 @@ html[lang="en"] #pinSheet .prow{grid-template-columns:86px minmax(0,1fr)}   /* 4
     <div class="prow" id="pVendRow"><div class="lbl">업체</div><div>
     <div class="vchips" id="pVendor"></div>
     <input class="inp" id="pVendorIn" placeholder="업체 이름 직접 입력" autocomplete="off" hidden style="margin-top:6px"></div></div>
-    <div class="prow" id="pWorkRow"><div class="lbl">공종</div>
-    <input class="inp" id="pWork" list="workList" placeholder="예: 골조, 방수, 전기" autocomplete="off"></div>
+    <div class="prow" id="pWorkRow"><div class="lbl">공종</div><div>
+    <div class="vchips" id="pWorkCh"></div>
+    <input class="inp" id="pWork" list="workList" placeholder="목록에 없으면 직접 입력" autocomplete="off"></div></div>
     <datalist id="workList"></datalist>
     <div class="prow"><div class="lbl">내용</div>
     <textarea class="inp" id="pText" placeholder="하자·이슈 내용을 적어 주세요"></textarea></div>
@@ -1288,6 +1309,7 @@ html[lang="en"] #pinSheet .prow{grid-template-columns:86px minmax(0,1fr)}   /* 4
     <p class="pwoff" id="pushNote"></p>
     <div class="lbl">현장</div>
     <div class="setrow"><span>현장 이름</span><b id="siteTxt" style="text-align:right;max-width:65%;word-break:keep-all"></b></div>
+    <button class="sec" id="listMgrBtn">팀·업체·공종 관리</button>
     <div class="lbl srv">문의·개선사항</div>
     <button class="sec" id="fbOpen">앱 문의·개선사항 보내기</button>
     <div class="lbl srv">계정</div>
@@ -1361,7 +1383,7 @@ html[lang="en"] #pinSheet .prow{grid-template-columns:86px minmax(0,1fr)}   /* 4
 
 <script>
 "use strict";
-const APP_VER = "4.83";
+const APP_VER = "4.84";
 /* 3.97 체험판(/try/): 서버 없이 이 휴대폰에만 저장. 진짜 핀톡과 같은 주소(github.io)라서
    저장 공간이 섞이지 않게 도면 DB 이름을 따로 쓰고, localStorage 이름 앞에 "try:"를 붙인다 */
 const TRY=!!window.PINTALK_TRY;
@@ -1492,7 +1514,7 @@ function renderPrefs(){
   $("#setTeam").innerHTML=`<button class="vchip${mt?"":" on"}" data-mt="">마지막에 쓴 팀</button>`+TEAMS.map(([v,n,c])=>`<button class="vchip${mt===v?" on":""}" data-mt="${v}" style="${mt===v?`background:${c}`:""}">${n}</button>`).join("");
   const seg=(id,val)=>document.querySelectorAll(id+" button").forEach(b=>b.classList.toggle("on",b.dataset.v===val));
   seg("#setPhoto",myPref("photoQ","normal")); seg("#setTmpl",["vendor","crack"].includes(myPref("expTmpl",""))?myPref("expTmpl",""):"internal"); seg("#setPh",myPref("expAllPhotos","0")==="1"?"1":"0");
-  $("#siteTxt").textContent=SITE||"(없음)";
+  $("#siteTxt").textContent=SITE||"(없음)"; $("#listMgrBtn").hidden=!canManage();
   renderPush();
 }
 $("#setTeam").addEventListener("click",e=>{ const b=e.target.closest("[data-mt]"); if(!b) return; setPref("myTeam",b.dataset.mt); renderPrefs(); });
@@ -1681,6 +1703,185 @@ function vendorEditor(d,after){
   };
   sdOpen("업체 목록",""); draw();
 }
+
+/* ---------- 4.84 현장 목록 관리: 팀·업체·공종을 현장 전체에 한 목록으로 ----------
+   관리자가 고친다 (체험판·혼자 쓰기에서는 누구나). 모든 도면이 이 목록 하나를 같이 쓴다 */
+function canManage(){ return TRY||!cloudOn()||isAdmin(); }
+const LM_COLS=["#2563EB","#EA580C","#9333EA","#CA8A04","#0D9488","#E31937","#DB2777","#4D7C0F","#0891B2","#92400E","#4338CA","#475569"];
+async function saveLists(st){
+  if(cloudOn()&&!TRY){ const j=await api({action:"saveSettings",settings:st}); if(st.teams&&!Array.isArray(j.settings.teams)) throw new Error("OLD"); applySettings(j.settings); }
+  else { const o={listsSaved:true}; ["vendors","teams","works","qkinds"].forEach(k=>{ if(st[k]) o[k]=st[k]; }); applySettings(o); }
+  if(st.renames&&st.renames.length) await renameLocal(st.renames);
+  if(st.clearDrawingVendors) await clearLocalDV();
+  afterLists();
+}
+/* 이름이 바뀐 업체·공종을 이 휴대폰의 핀에도 바로 반영 (서버는 서버대로 바꾼다) */
+async function renameLocal(rs){
+  const fix=p=>{ let ch=false; rs.forEach(r=>{ const [v,w]=splitTrade(p); const cur=r.k==="v"?(v==="미분류"?"":v):w;
+      if(cur&&cur===r.from){ p.vendor=r.k==="v"?r.to:v; p.work=r.k==="w"?r.to:w; p.trade=[p.vendor,p.work].filter(Boolean).join(" "); ch=true; } }); return ch; };
+  const d=await DB;
+  await new Promise((res,rej)=>{ const t=d.transaction("pins","readwrite"), r=t.objectStore("pins").openCursor();
+    r.onsuccess=()=>{ const c=r.result; if(!c) return; const p=c.value; if(fix(p)) c.update(p); c.continue(); };
+    t.oncomplete=res; t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error); });
+  (V.pins||[]).forEach(fix);
+}
+async function clearLocalDV(){
+  for(const d of await dbAll("drawings")) if(d.vendors){ delete d.vendors; await dbPut("drawings",d); }
+  if(V.drawing) delete V.drawing.vendors;
+}
+function afterLists(){
+  try{ if(V.drawing&&!$("#viewer").hidden){ renderTeamBar(); drawPins(); if(typeof renderWorkBar==="function") renderWorkBar(); if(typeof renderCnt==="function") renderCnt(); }
+    const q=selPin(); if(q&&!$("#pinSheet").hidden){ setTeamUI(q); renderVendorUI(q); $("#pTitle").textContent=pinTitle(q); $("#pBadge").textContent=mapLabel(q); }
+    if(!$("#listSheet").hidden) renderList();
+    renderPrefs(); }catch(e){ console.warn(e); }
+}
+/* 핀 창에서 목록에 없는 업체·공종을 직접 쓰면: 현장 목록에도 넣을지 한 번 묻는다 */
+async function askAddList(k,val,p){
+  val=(val||"").trim(); if(!val||!p||isQ(p)||!canManage()) return;
+  if(k==="v"?VENDORS.some(x=>x[0]===val):worksList().includes(val)) return;
+  const no=askAddList.no=askAddList.no||new Set(); if(no.has(k+val)) return;
+  if(!confirm(`「${val}」을(를) 현장 ${k==="v"?"업체":"공종"} 목록에도 넣을까요?\n넣으면 다른 핀·도면에서도 바로 고를 수 있어요.`)){ no.add(k+val); return; }
+  const vend=VENDORS.map(x=>x.slice()), works=[...worksList()];
+  if(k==="v"){ const w=workOf(p); vend.push([val,w||"",p.team&&p.team!=="품질"?[p.team]:[],{works:w?[w]:[],contact:"",off:false}]); if(w&&!works.includes(w)) works.push(w); }
+  else { works.push(val); const i=vend.findIndex(x=>x[0]===vendorOf(p));
+    if(i>=0){ const m=Object.assign({},vMeta(vend[i])); m.works=[...vWorks(vend[i])]; if(!m.works.includes(val)) m.works.push(val); vend[i]=[vend[i][0],m.works[0],vend[i][2]||[],m]; } }
+  try{ await saveLists({vendors:vend,works}); toast(`「${val}」을(를) 현장 목록에 넣었어요`,2500); }
+  catch(e){ toast(e.message==="OLD"||/알 수 없는 요청/.test(e.message)?"서버가 아직 예전 코드예요. 몇 분 뒤에 다시 해 주세요.":"목록에 넣지 못했습니다: "+e.message,3500); }
+}
+async function listMgr(tab){
+  if(!canManage()){ toast("관리자만 바꿀 수 있어요",2500); return; }
+  tab=tab||"t";
+  const D={teams:TEAMS_ALL.map(t=>[...t]),
+    vendors:VENDORS.map(v=>({n:v[0],o:v[0],ck:v[0],t:[...(vTeams(v)||[])],w:[...vWorks(v)],c:vMeta(v).contact||"",off:vOff(v)})),
+    works:[...worksList()], qk:[...QKINDS], ren:[]};
+  let ed=null, q="", imported=0, clearDV=false, dirty=false;
+  const cnt={t:{},v:{},w:{},q:{}};
+  sdOpen("팀·업체·공종 관리","<p class='sdnote'>불러오는 중…</p>");
+  try{ // 도면마다 따로 넣어 둔 업체 목록(4.22)을 현장 목록으로 합친다
+    for(const d of await dbAll("drawings")){ if(!Array.isArray(d.vendors)) continue; if(d.vendors.length) clearDV=true;
+      d.vendors.forEach(x=>{ const n=String(x&&x[0]||"").trim(); if(!n) return; const w=String(x[1]||"").trim(), t=Array.isArray(x[2])?x[2]:[];
+        const o=D.vendors.find(v=>v.n===n);
+        if(o){ if(w&&!o.w.includes(w)) o.w.push(w); if(o.t.length&&t.length) t.forEach(k=>{ if(!o.t.includes(k)) o.t.push(k); }); else if(!t.length) o.t=[]; }
+        else { D.vendors.push({n,o:null,ck:n,t:[...t],w:w?[w]:[],c:"",off:false}); imported++; }
+        if(w&&!D.works.includes(w)) D.works.push(w); }); }
+    for(const p of await pinsLite()){ if(p.deleted) continue; const tm=p.team||""; cnt.t[tm]=(cnt.t[tm]||0)+1;
+      if(isQ(p)){ const w=workOf(p); if(w) cnt.q[w]=(cnt.q[w]||0)+1; continue; }
+      const v=vendorOf(p), w=workOf(p); if(v) cnt.v[v]=(cnt.v[v]||0)+1; if(w) cnt.w[w]=(cnt.w[w]||0)+1; }
+  }catch(e){ console.warn(e); }
+  if(imported||clearDV) dirty=true;
+  if($("#setDlg").hidden) return;
+  const tmName=k=>{ const t=D.teams.find(x=>x[0]===k); return t?t[1]:k; };
+  const tabs=()=>`<div class="seg lmtab" id="lmTab">${[["t","팀",D.teams.filter(t=>!t[4]).length],["v","업체",D.vendors.filter(v=>!v.off).length],["w","공종",D.works.length]].map(([k,n,c])=>`<button data-tab="${k}" class="${tab===k?"on":""}">${n} ${c}</button>`).join("")}</div>`;
+  const teamList=()=>`<p class="sdnote">현장 전체에 함께 적용돼요. 이름·색을 바꾸면 예전 핀도 함께 바뀌어요. 핀이 있는 팀은 지우지 않고 숨겨요.</p>`
+    +D.teams.map((t,i)=>`<div class="lmc${t[4]?" off":""}" data-ed="t" data-i="${i}"><span class="lmdot" style="background:${t[2]}"></span><div class="lmg"><b>${esc(t[1])}${t[4]?" <em>숨김</em>":""}</b><small>핀 글자 "${esc(t[3]||t[0].charAt(0))}" · 핀 ${cnt.t[t[0]]||0}개${t[0]==="품질"?" · 공종 대신 종류":""}</small></div>${i?`<button class="lmup" data-up="${i}" aria-label="위로">↑</button>`:""}<span class="lmgo">›</span></div>`).join("")
+    +`<button class="lmadd" data-new="t">＋ 팀 추가</button>`;
+  const vendRows=()=>{ const l=D.vendors.map((v,i)=>[v,i]).filter(([v])=>!q||v.n.includes(q)||v.w.some(x=>x.includes(q)));
+    return l.map(([v,i])=>`<div class="lmc${v.off?" off":""}" data-ed="v" data-i="${i}"><div class="lmg"><b>${esc(v.n||"(이름 없음)")}${v.off?" <em>사용 안 함</em>":""}</b><div class="lmch">${v.w.map(w=>`<span>${esc(w)}</span>`).join("")}${v.t.map(k=>{ const t=D.teams.find(x=>x[0]===k); return t?`<span class="tm" style="background:${t[2]}">${esc(t[1].replace(/팀$/,""))}</span>`:""; }).join("")}${v.t.length?"":`<span class="all">모든 팀</span>`}</div><small>${v.c?esc(v.c)+" · ":""}핀 ${cnt.v[v.ck]||0}개</small></div><span class="lmgo">›</span></div>`).join("")||`<p class="sdnote">찾는 업체가 없어요.</p>`; };
+  const vendList=()=>`<input class="inp" id="lmQ" placeholder="🔍 업체·공종 찾기" value="${esc(q)}" autocomplete="off">`
+    +(imported?`<p class="lmnote">도면마다 따로 넣어 둔 업체 ${imported}개를 가져왔어요. 저장하면 현장 목록 하나로 합쳐져요.</p>`:"")
+    +`<div id="lmVL">${vendRows()}</div><button class="lmadd" data-new="v">＋ 업체 추가</button><p class="lmnote">핀 창에서는 고른 팀의 업체만, 고른 업체의 공종만 나와요.</p>`;
+  const workList=()=>D.works.map((w,i)=>{ const vs=D.vendors.filter(v=>v.w.includes(w)).map(v=>v.n); return `<div class="lmc" data-ed="w" data-i="${i}"><div class="lmg"><b>${esc(w)}</b><small>${vs.length?esc(vs.join(", ")):"업체 없음"} · 핀 ${cnt.w[w]||0}개</small></div><span class="lmgo">›</span></div>`; }).join("")
+    +`<button class="lmadd" data-new="w">＋ 공종 추가</button>`
+    +`<div class="lbl">${esc(tmName("품질"))} 종류 <small style="font-weight:500;color:var(--sub)">· 공종 대신 이 목록에서 골라요</small></div>`
+    +D.qk.map((w,i)=>`<div class="lmc" data-ed="q" data-i="${i}"><div class="lmg"><b>${esc(w)}</b><small>핀 ${cnt.q[w]||0}개</small></div><span class="lmgo">›</span></div>`).join("")
+    +`<button class="lmadd" data-new="q">＋ 종류 추가</button>`;
+  const editor=()=>{ const x=ed.x, k=ed.k, isNew=ed.i<0;
+    if(k==="t"){ const n=isNew?0:cnt.t[D.teams[ed.i][0]]||0;
+      return `<div class="lmhd">${isNew?"팀 추가":"팀 편집"}${n?`<small>핀 ${n}개</small>`:""}</div>
+      <div class="lbl">팀 이름</div><input class="inp" data-f="1" value="${esc(x[1])}" maxlength="20" placeholder="예: 조경팀">
+      <div class="lbl">핀 글자 <small style="font-weight:500;color:var(--sub)">· 핀 이름 앞에 붙어요 (예: 공3)</small></div><input class="inp" data-f="3" value="${esc(x[3])}" maxlength="2" style="max-width:96px" placeholder="${esc((x[1]||"").charAt(0))}">
+      <div class="lbl">색</div><div class="lmcol">${[...new Set(LM_COLS.concat([x[2]]))].map(c=>`<button data-col="${c}" class="${x[2]===c?"on":""}" style="background:${c}" aria-label="${c}"></button>`).join("")}</div>
+      <label class="sw" style="margin-top:12px"><input type="checkbox" data-f="vis" ${x[4]?"":"checked"}><span></span>새 핀에서 고를 수 있게</label>
+      <p class="sdnote">끄면 새 핀에는 안 나오고, 이 팀의 예전 핀은 그대로 보여요.${x[0]==="품질"?" 품질팀 핀은 업체·공종 대신 종류를 골라요.":""}</p>
+      <button class="pwbtn" data-act="ok">확인</button>${!isNew&&!n&&x[0]!=="품질"?`<button class="pwbtn sec2 lmdel" data-act="del">팀 지우기</button>`:""}<button class="pwbtn sec2" data-act="back">취소</button>`; }
+    if(k==="v"){ const n=x.ck?cnt.v[x.ck]||0:0, allW=[...new Set(D.works.concat(x.w))];
+      return `<div class="lmhd">${isNew?"업체 추가":"업체 편집"}${n?`<small>핀 ${n}개에 쓰임</small>`:""}</div>
+      <div class="lbl">업체 이름</div><input class="inp" data-f="n" value="${esc(x.n)}" maxlength="40" placeholder="예: ○○건설">
+      ${n?`<p class="sdnote">이름을 바꾸면 이 업체로 적힌 핀 ${n}개도 함께 바뀌어요.</p>`:""}
+      <div class="lbl">맡은 공종 <small style="font-weight:500;color:var(--sub)">· 여러 개</small></div>
+      <div class="vchips">${allW.map(w=>`<button class="vchip${x.w.includes(w)?" on":""}" data-vw="${esc(w)}">${esc(w)}</button>`).join("")}</div>
+      <div class="vrow" style="margin-top:6px"><input class="inp" id="lmNW" placeholder="새 공종 이름" maxlength="40" autocomplete="off"><button class="lmmini" data-act="nw">＋ 넣기</button></div>
+      <div class="lbl">나오는 팀 <small style="font-weight:500;color:var(--sub)">· 비우면 모든 팀</small></div>
+      <div class="vchips">${D.teams.filter(t=>t[0]!=="품질"&&(!t[4]||x.t.includes(t[0]))).map(t=>`<button class="vchip lmtm${x.t.includes(t[0])?" on":""}" data-vt="${esc(t[0])}" style="--c:${t[2]}">● ${esc(t[1])}</button>`).join("")}</div>
+      <div class="lbl">담당자·연락처 <small style="font-weight:500;color:var(--sub)">· 선택</small></div><input class="inp" data-f="c" value="${esc(x.c)}" maxlength="80" placeholder="예: 이ㅇㅇ 반장 010-0000-0000" autocomplete="off">
+      <label class="sw" style="margin-top:12px"><input type="checkbox" data-f="on" ${x.off?"":"checked"}><span></span>현장에서 사용 중</label>
+      <p class="sdnote">공사가 끝난 업체는 꺼 두면 새 핀에 안 나와요. 예전 핀은 그대로예요.</p>
+      <button class="pwbtn" data-act="ok">확인</button>${isNew?"":`<button class="pwbtn sec2 lmdel" data-act="del">업체 지우기</button>`}<button class="pwbtn sec2" data-act="back">취소</button>`; }
+    const qk=k==="q", n=isNew?0:(qk?cnt.q:cnt.w)[ed.orig]||0, vs=qk||isNew?[]:D.vendors.filter(v=>v.w.includes(ed.orig)).map(v=>v.n);
+    return `<div class="lmhd">${qk?(isNew?"종류 추가":"종류 편집"):(isNew?"공종 추가":"공종 편집")}${n?`<small>핀 ${n}개</small>`:""}</div>
+      <div class="lbl">${qk?"종류":"공종"} 이름</div><input class="inp" data-f="name" value="${esc(x.name)}" maxlength="40" placeholder="${qk?"예: 균열":"예: 골조"}">
+      ${n?`<p class="sdnote">이름을 바꾸면 이 ${qk?"종류":"공종"}로 적힌 핀 ${n}개도 함께 바뀌어요.</p>`:""}
+      ${vs.length?`<p class="sdnote">맡은 업체: ${esc(vs.join(", "))}</p>`:""}
+      <button class="pwbtn" data-act="ok">확인</button>${isNew?"":`<button class="pwbtn sec2 lmdel" data-act="del">지우기</button>`}<button class="pwbtn sec2" data-act="back">취소</button>`;
+  };
+  const draw=()=>{ const sc=$("#setDlg .pwbox");
+    $("#sdBody").innerHTML=ed?editor():tabs()+(tab==="t"?teamList():tab==="v"?vendList():workList())
+      +`<div class="lmsave"><button class="pwbtn" id="lmSave"${dirty?"":" disabled"}>${dirty?"저장":"바뀐 것 없음"}</button>${dirty?`<small>저장을 눌러야 모든 사람에게 적용돼요</small>`:""}</div>`;
+    if(sc&&ed) sc.scrollTop=0; };
+  const sameName=(list,name,self)=>list.some((x,i)=>i!==self&&x===name);
+  $("#sdBody").oninput=e=>{ const t=e.target;
+    if(t.id==="lmQ"){ q=t.value.trim(); $("#lmVL").innerHTML=vendRows(); return; }
+    if(!ed||!t.dataset.f) return; const f=t.dataset.f, x=ed.x;
+    if(ed.k==="t"){ if(f==="1"||f==="3") x[+f]=t.value; if(f==="vis") x[4]=!t.checked; }
+    else if(ed.k==="v"){ if(f==="n") x.n=t.value; if(f==="c") x.c=t.value; if(f==="on") x.off=!t.checked; }
+    else if(f==="name") x.name=t.value; };
+  $("#sdBody").onclick=async e=>{ const b=e.target.closest("button,.lmc"); if(!b) return;
+    if(b.id==="lmSave"){ b.disabled=true;
+      D.vendors.forEach(v=>v.w.forEach(w=>{ if(!D.works.includes(w)) D.works.push(w); }));
+      const st={teams:D.teams, vendors:D.vendors.filter(v=>v.n.trim()).map(v=>[v.n.trim(),v.w[0]||"",v.t,{works:v.w,contact:v.c.trim(),off:v.off}]), works:D.works, qkinds:D.qk, renames:D.ren};
+      if(clearDV) st.clearDrawingVendors=true;
+      try{ await saveLists(st); sdClose(); toast(`팀·업체·공종 목록을 저장했어요${D.ren.length?" · 이름 바뀐 핀도 함께 고쳤어요":""}`,3000); }
+      catch(err){ toast(err.message==="OLD"||/알 수 없는 요청/.test(err.message)?"서버가 아직 예전 코드예요. 몇 분 뒤에 다시 해 주세요.":"저장하지 못했습니다: "+err.message,4000); b.disabled=false; }
+      return; }
+    if(b.dataset.tab){ tab=b.dataset.tab; draw(); return; }
+    if(b.dataset.up!==undefined){ e.stopPropagation(); const i=+b.dataset.up; [D.teams[i-1],D.teams[i]]=[D.teams[i],D.teams[i-1]]; dirty=true; draw(); return; }
+    if(b.dataset.new){ const k=b.dataset.new;
+      ed=k==="t"?{k,i:-1,x:["","",LM_COLS.find(c=>!D.teams.some(t=>t[2]===c))||LM_COLS[0],"",false]}:k==="v"?{k,i:-1,x:{n:"",o:null,ck:null,t:[],w:[],c:"",off:false}}:{k,i:-1,x:{name:""}};
+      draw(); setTimeout(()=>{ const f=$("#sdBody").querySelector("input.inp"); if(f) f.focus(); },50); return; }
+    if(b.classList.contains("lmc")&&b.dataset.ed){ const k=b.dataset.ed, i=+b.dataset.i;
+      if(k==="t") ed={k,i,x:[...D.teams[i]]};
+      else if(k==="v"){ const v=D.vendors[i]; ed={k,i,x:{...v,t:[...v.t],w:[...v.w]}}; }
+      else { const w=(k==="q"?D.qk:D.works)[i]; ed={k,i,orig:w,x:{name:w}}; }
+      draw(); return; }
+    if(!ed) return;
+    const x=ed.x, k=ed.k;
+    if(b.dataset.col){ x[2]=b.dataset.col; draw(); return; }
+    if(b.dataset.vw!==undefined){ const w=b.dataset.vw; x.w=x.w.includes(w)?x.w.filter(y=>y!==w):x.w.concat([w]); draw(); return; }
+    if(b.dataset.vt!==undefined){ const t=b.dataset.vt; x.t=x.t.includes(t)?x.t.filter(y=>y!==t):x.t.concat([t]); draw(); return; }
+    const act=b.dataset.act;
+    if(act==="nw"){ const w=($("#lmNW").value||"").trim(); if(!w) return; if(!D.works.includes(w)) D.works.push(w); if(!x.w.includes(w)) x.w.push(w); draw(); return; }
+    if(act==="back"){ ed=null; draw(); return; }
+    if(act==="del"){
+      if(k==="t"){ D.teams.splice(ed.i,1); }
+      else if(k==="v"){ const n=x.ck?cnt.v[x.ck]||0:0;
+        if(n){ if(!confirm(`핀 ${n}개에 쓰인 업체예요. 지우지 않고 '사용 안 함'으로 바꿀까요?\n(새 핀에는 안 나오고 예전 핀은 그대로예요)`)) return; D.vendors[ed.i].off=true; }
+        else D.vendors.splice(ed.i,1); }
+      else { const list=k==="q"?D.qk:D.works, w=ed.orig, n=(k==="q"?cnt.q:cnt.w)[w]||0;
+        if(k==="q"&&list.length<=1){ toast("종류는 하나 이상 있어야 해요",2500); return; }
+        if(n&&!confirm(`「${w}」로 적힌 핀 ${n}개가 있어요. 목록에서만 빠지고 핀에 적힌 이름은 그대로 남아요. 지울까요?`)) return;
+        list.splice(ed.i,1); if(k==="w") D.vendors.forEach(v=>{ v.w=v.w.filter(y=>y!==w); }); }
+      dirty=true; ed=null; draw(); return; }
+    if(act==="ok"){
+      if(k==="t"){ const name=x[1].trim(); if(!name){ toast("팀 이름을 적어 주세요",2000); return; }
+        if(D.teams.some((t,i)=>i!==ed.i&&t[1]===name)){ toast("같은 이름의 팀이 있어요",2000); return; }
+        x[1]=name; x[3]=(x[3]||"").trim();
+        if(ed.i<0){ let key=name.replace(/팀$/,"")||name, n=2; const base=key; while(D.teams.some(t=>t[0]===key)) key=base+(n++); x[0]=key; if(!x[3]) x[3]=key.charAt(0); D.teams.push(x); }
+        else D.teams[ed.i]=x; }
+      else if(k==="v"){ const name=x.n.trim(); if(!name){ toast("업체 이름을 적어 주세요",2000); return; }
+        if(D.vendors.some((v,i)=>i!==ed.i&&v.n.trim()===name)){ toast("같은 이름의 업체가 있어요",2000); return; }
+        x.n=name; if(x.o&&x.o!==name&&cnt.v[x.ck]){ D.ren.push({k:"v",from:x.o,to:name}); x.o=name; }
+        if(ed.i<0) D.vendors.push(x); else D.vendors[ed.i]=x; }
+      else { const list=k==="q"?D.qk:D.works, name=x.name.trim(); if(!name){ toast("이름을 적어 주세요",2000); return; }
+        if(sameName(list,name,ed.i)){ toast("같은 이름이 있어요",2000); return; }
+        if(ed.i<0) list.push(name);
+        else { const old=list[ed.i]; list[ed.i]=name;
+          if(old!==name){ if(k==="w") D.vendors.forEach(v=>{ v.w=v.w.map(y=>y===old?name:y); });
+            if(((k==="q"?cnt.q:cnt.w)[ed.orig]||0)) D.ren.push({k:"w",from:old,to:name}); } } }
+      dirty=true; ed=null; draw(); return; }
+  };
+  draw();
+}
+$("#listMgrBtn").addEventListener("click",()=>listMgr("t"));
 
 /* 관리자: 사용자 관리 */
 $("#userBtn").addEventListener("click",async()=>{
@@ -1877,7 +2078,7 @@ $("#dlist").addEventListener("click",async e=>{
       ["-"],
       ...(canEditD(d)?[["rename","이름 바꾸기","","edit"],
       ["pages","쪽 편집","쪽 이름 · 다른 PDF 합치기 · 빼기","pages"],
-      ["vendors","업체 목록","이 도면 핀에 고를 업체 · 팀별 등록·삭제","people"],
+      ["vendors","팀·업체·공종 목록","현장 전체에 함께 쓰는 목록 (관리자)","people"],
       ["copy","도면 복사","핀·사진까지 또는 도면만","copy"]]:[]),
       ...(d.sample?[]:d.private?[["toTeam","협업 도면으로 바꾸기","공유 서버에 올려 함께 쓰는 사람과 핀 공유","people"]]
         :[["toPrivate","개인 도면으로 바꾸기",shared?(lockMine(d)?"공유에서 내리거나 · 개인 사본 만들기":"나만 보는 개인 사본 만들기"):"다른 사람에게 안 보이고 나만 쓰기","lock"]]),
@@ -1893,7 +2094,7 @@ $("#dlist").addEventListener("click",async e=>{
       else if(act==="share"){ showExport(d,(await pinsOf(d.id)).filter(p=>!p.deleted),true); }
       else if(act==="rename"){ if(await renameDrawing(d)) renderHome(); }
       else if(act==="pages"){ editPages(d); }
-      else if(act==="vendors"){ vendorEditor(d); }
+      else if(act==="vendors"){ if(canManage()) listMgr("v"); else toast("팀·업체·공종 목록은 관리자가 설정 › 팀·업체·공종 관리에서 바꿔요",3500); }
       else if(act==="copy"){ await copyDrawing(d); }
       else if(act==="lock"){ await lockMenu(d); }
       else if(act==="toTeam"){
@@ -2073,7 +2274,7 @@ async function showInfo(d){
     ${d.cloud?`<div class="lbl">참가자 ${rows.length}명 <span style="font-weight:500">(핀을 올리거나 조치완료로 바꾼 사람)</span></div>`:""}
     ${!d.cloud?"":rows.length?rows.map(r=>`<div class="who"><i class="pav">${esc((r.n||"?").slice(0,1))}</i>${esc(r.n)}<small>${[r.made?`핀 올림 ${r.made}`:"",r.done?`조치완료 ${r.done}`:""].filter(Boolean).join(" · ")}<br>${r.last?fmtDate(r.last):""}</small></div>`).join(""):`<p style="color:var(--sub)">아직 참가한 사람이 없습니다</p>`}
     <div class="lbl">팀별 핀 (핀 색)</div>
-    ${TEAMS.map(([v,n,c])=>{const l=pins.filter(p=>p.team===v), lo=l.filter(isOpen).length; return `<div class="who"><i style="background:${c}"></i>${n}<small>핀 ${l.length}개 · 미조치 ${lo}</small></div>`;}).join("")}
+    ${TEAMS_ALL.filter(t=>!t[4]||pins.some(p=>p.team===t[0])).map(([v,n,c])=>{const l=pins.filter(p=>p.team===v), lo=l.filter(isOpen).length; return `<div class="who"><i style="background:${c}"></i>${n}<small>핀 ${l.length}개 · 미조치 ${lo}</small></div>`;}).join("")}
     ${pins.some(p=>!p.team)?`<div class="who"><i style="background:${NO_TEAM}"></i>팀 없음<small>핀 ${pins.filter(p=>!p.team).length}개</small></div>`:""}
     ${d.pages>1?`<div class="lbl">쪽별 핀</div>${pageCounts(d,pins).map(([n,nm,c,oc])=>`<div class="who"><i style="background:#9CA3AF;border-radius:3px"></i>${esc(nm)}<small>핀 ${c}개 · 미조치 ${oc}</small></div>`).join("")||`<p style="color:var(--sub)">아직 찍은 핀이 없습니다</p>`}`:""}
     <p style="color:var(--sub);font-size:13px;margin-top:10px">핀 색은 팀별(공사 파랑 · 안전 주황 · 품질 보라 · 전기 노랑 · 설비 청록)입니다. 조치완료 핀은 흐리게 ✓ 표시, 완료 구역은 점선입니다.</p>`;
@@ -2755,26 +2956,38 @@ function apply(){
 /* 사람별 핀 색: 도면에서 처음 핀을 찍은 순서대로 색을 정한다 */
 const PALETTE=["#E31937","#2563EB","#9333EA","#EA580C","#0891B2","#DB2777","#4D7C0F","#92400E","#0F766E","#4338CA"];
 /* 팀: 핀 색은 팀별로. 팀 없는 예전 핀은 회색 */
-const TEAMS=[["공사","공사팀","#2563EB"],["안전","안전팀","#EA580C"],["품질","품질팀","#9333EA"],["전기","전기팀","#CA8A04"],["설비","설비팀","#0D9488"]], NO_TEAM="#6B7280";
-const teamColor=t=>(TEAMS.find(x=>x[0]===t)||[0,0,NO_TEAM])[2];
+/* 4.84 팀은 현장 목록 관리에서 바꾼다: [키(핀에 저장, 안 바뀜), 이름, 색, 핀 글자, 숨김]
+   TEAMS_ALL = 숨긴 팀까지 (색·이름 찾기), TEAMS = 새 핀에 고를 수 있는 팀 */
+const NO_TEAM="#6B7280";
+const TEAMS_DEF=[["공사","공사팀","#2563EB","공",false],["안전","안전팀","#EA580C","안",false],["품질","품질팀","#9333EA","품",false],["전기","전기팀","#CA8A04","전",false],["설비","설비팀","#0D9488","설",false]];
+const TEAMS_ALL=TEAMS_DEF.map(t=>[...t]), TEAMS=TEAMS_ALL.filter(t=>!t[4]);
+function setTeams(list){ if(!Array.isArray(list)||!list.length) return;
+  const old=TEAMS_ALL.map(t=>t[0]);
+  TEAMS_ALL.splice(0,TEAMS_ALL.length,...list.filter(t=>t&&t[0]).map(t=>[String(t[0]),String(t[1]||t[0]),/^#[0-9A-Fa-f]{6}$/.test(t[2])?t[2]:NO_TEAM,String(t[3]||""),!!t[4]]));
+  TEAMS.splice(0,TEAMS.length,...TEAMS_ALL.filter(t=>!t[4]));
+  try{ TEAMS_ALL.forEach(([v])=>{ if(!old.includes(v)) teamFilter.add(v); }); }catch(e){} }
+try{ const o=JSON.parse(localStorage.getItem("pinsSettings")||"null"); if(o&&Array.isArray(o.teams)) setTeams(o.teams); }catch(e){}
+const teamRow=t=>TEAMS_ALL.find(x=>x[0]===t);
+const teamColor=t=>(teamRow(t)||[0,0,NO_TEAM])[2];
+const teamLetter=t=>{ const r=teamRow(t); return r&&r[3]?r[3]:(t||"").charAt(0); };
 /* 핀 이름 = 팀 글자 + 팀 안 번호 (공1, 안1 …). 번호는 도면 안에서 팀마다 따로 매긴다. 팀 없는 예전 핀은 번호만 */
-const pinLabel=p=>p?(p.team||"").charAt(0)+p.no:"";
+const pinLabel=p=>p?teamLetter(p.team)+p.no:"";
 /* 4.10 촬영·앨범 버튼 아이콘 (채운 아이콘) */
 const ICO_CAM='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 7.5h2.8l1.7-2.6h7l1.7 2.6H20a1.5 1.5 0 0 1 1.5 1.5v9.5A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5V9A1.5 1.5 0 0 1 4 7.5z"/><circle cx="12" cy="13.6" r="4.1" fill="#fff"/><circle cx="12" cy="13.6" r="2.4" fill="currentColor"/></svg>';
 const ICO_ALB='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="currentColor"/><circle cx="8" cy="9.5" r="1.8" fill="#fff"/><path d="M2.5 17l5.5-5 4 3.5 3.5-3 6 5v.5a2 2 0 0 1-2 2H4.5a2 2 0 0 1-2-2z" fill="#fff" opacity=".9"/></svg>';
 const mapLabel=p=>p&&p.no!==undefined?String(p.no):"";   // 도면 위 핀은 숫자만 (팀은 색으로 구분, 3.36)
 const pinCls=p=>{ const n=mapLabel(p).length; return n>=4?"l4":n===3?"l3":""; };
-const teamIdx=t=>{ const i=TEAMS.findIndex(x=>x[0]===t); return i<0?99:i; };
+const teamIdx=t=>{ const i=TEAMS_ALL.findIndex(x=>x[0]===t); return i<0?99:i; };
 const pinCmp=(a,b)=>teamIdx(a.team)-teamIdx(b.team)||a.no-b.no;
 function nextNo(list,team,exceptId){   // 그 팀에서 비어 있는 가장 앞 번호 (지워진 번호부터 다시 쓴다)
   const used=new Set(list.filter(p=>!p.deleted&&p.id!==exceptId&&(p.team||"")===(team||"")).map(p=>+p.no)); let no=1; while(used.has(no)) no++; return no;
 }
-const teamName=t=>(TEAMS.find(x=>x[0]===t)||[0,"팀 없음"])[1];
-let teamFilter=new Set(TEAMS.map(x=>x[0]).concat([""]));
+const teamName=t=>(teamRow(t)||[0,"팀 없음"])[1];
+let teamFilter=new Set(TEAMS_ALL.map(x=>x[0]).concat([""]));
 try{ const f=JSON.parse(localStorage.getItem("teamFilter")||"null"); if(Array.isArray(f)&&f.length){ teamFilter=new Set(f);
   const known=JSON.parse(localStorage.getItem("teamFilterKnown")||'["공사","안전","품질"]');   // 새로 생긴 팀은 처음엔 보이게
-  TEAMS.forEach(([v])=>{ if(!known.includes(v)) teamFilter.add(v); }); } }catch(e){}
-const saveTeamFilter=()=>{ try{localStorage.setItem("teamFilter",JSON.stringify([...teamFilter])); localStorage.setItem("teamFilterKnown",JSON.stringify(TEAMS.map(x=>x[0])));}catch(e){} };
+  TEAMS_ALL.forEach(([v])=>{ if(!known.includes(v)) teamFilter.add(v); }); } }catch(e){}
+const saveTeamFilter=()=>{ try{localStorage.setItem("teamFilter",JSON.stringify([...teamFilter])); localStorage.setItem("teamFilterKnown",JSON.stringify(TEAMS_ALL.map(x=>x[0])));}catch(e){} };
 /* ---------- 업체·공종 ----------
    핀에 vendor(업체)·work(공종)를 따로 둔다. 예전 핀은 trade("동우건설 골조")에서 나눠 읽는다. trade는 둘을 이어 계속 저장(예전 화면·PDF 호환) */
 /* 공용 설정(관리자가 서버에 저장): 현장 이름·현장 업체 목록. 받아 둔 값을 휴대폰에도 넣어 둔다 */
@@ -2782,18 +2995,31 @@ let SITE="온천제2공영아파트일원 가로주택정비사업";
 let VENDORS=[["세모건설","토목"],["동우건설","골조"],["수우전기","전기"],["정진설비","설비"],["HK안전시스템","안전시설물"],["청오건설","방수"]];
 // 4.21 업체는 팀별로: [이름, 기본 공종, 팀 목록]. 팀 목록이 없거나 비면 모든 팀 공통
 const vTeams=v=>Array.isArray(v[2])&&v[2].length?v[2]:null;
-const dVendors=d=>d&&Array.isArray(d.vendors)?d.vendors:VENDORS, curV=()=>dVendors(V.drawing);
-const vendorsFor=team=>curV().filter(v=>!vTeams(v)||vTeams(v).includes(team||""));
-try{ const o=JSON.parse(localStorage.getItem("pinsSettings")||"null"); if(o){ if(typeof o.site==="string") SITE=o.site; if(Array.isArray(o.vendors)) VENDORS=o.vendors; } }catch(e){}
+// 4.84 업체 v[3] = {works:[맡은 공종 여러 개], contact, off(사용 안 함)}. v[1]은 첫 공종(예전 앱 호환)
+const vMeta=v=>v&&v[3]&&typeof v[3]==="object"?v[3]:{};
+const vWorks=v=>{ const w=vMeta(v).works; return Array.isArray(w)&&w.length?w:(v&&v[1]?[v[1]]:[]); };
+const vOff=v=>!!vMeta(v).off;
+// 4.84 모든 도면이 현장 목록 하나를 쓴다. 예전에 도면마다 따로 넣은 업체는 관리자가 합치기 전까지 뒤에 붙여 보여 준다
+const dVendors=d=>{ const ex=d&&Array.isArray(d.vendors)?d.vendors.filter(x=>x&&x[0]&&!VENDORS.some(y=>y[0]===x[0])):[]; return ex.length?VENDORS.concat(ex):VENDORS; }, curV=()=>dVendors(V.drawing);
+const vendorsFor=team=>curV().filter(v=>!vOff(v)&&(!vTeams(v)||vTeams(v).includes(team||"")));
+let WORKS=null;   // 현장 공종 목록 (null = 업체 공종에서 모음)
+const worksList=()=>WORKS&&WORKS.length?WORKS:[...new Set(VENDORS.flatMap(vWorks))];
+let LISTS_SAVED=false;
+try{ const o=JSON.parse(localStorage.getItem("pinsSettings")||"null"); if(o){ if(typeof o.site==="string") SITE=o.site; if(Array.isArray(o.vendors)) VENDORS=o.vendors; if(Array.isArray(o.works)) WORKS=o.works; LISTS_SAVED=!!o.listsSaved; } }catch(e){}
 if(TRY) SITE="○○ 공동주택 신축공사";   // 4.64 체험판은 실제 현장 이름 대신 예시 이름
 // 4.28 체험판은 실제 업체 대신 예시 업체만 (사용자 지정: 네모창호·세모방수·동글골조)
 const TRY_VENDORS=[["네모창호","창호",[]],["세모방수","방수",[]],["동글골조","골조",[]]];
-if(TRY){ VENDORS=TRY_VENDORS; (async()=>{ try{ if(localStorage.getItem("tryVend")==="1") return; for(const d of await dbAll("drawings")) if(d.vendors){ delete d.vendors; await dbPut("drawings",d); } localStorage.setItem("tryVend","1"); }catch(e){} })(); }
+if(TRY){ if(!LISTS_SAVED) VENDORS=TRY_VENDORS; (async()=>{ try{ if(localStorage.getItem("tryVend")==="1") return; for(const d of await dbAll("drawings")) if(d.vendors){ delete d.vendors; await dbPut("drawings",d); } localStorage.setItem("tryVend","1"); }catch(e){} })(); }
 let PUSH=null, PUSH_READY=false;   // 3.95 휴대폰 알림 설정(공개값)과 서버 준비 여부
 try{ const o=JSON.parse(localStorage.getItem("pinsSettings")||"null"); if(o){ PUSH=o.push||null; PUSH_READY=!!o.pushReady; } }catch(e){}
-function applySettings(o){ if(!o) return; if(typeof o.site==="string") SITE=o.site; if(Array.isArray(o.vendors)) VENDORS=o.vendors;
+function applySettings(o){ if(!o) return; if(typeof o.site==="string") SITE=o.site;
+  if(o.listsSaved) LISTS_SAVED=true;
+  if(Array.isArray(o.vendors)&&!(TRY&&!LISTS_SAVED)) VENDORS=o.vendors;
+  if(Array.isArray(o.teams)) setTeams(o.teams);
+  if(Array.isArray(o.works)) WORKS=o.works;
+  if(Array.isArray(o.qkinds)&&o.qkinds.length) QKINDS.splice(0,QKINDS.length,...o.qkinds);
   if("pushReady" in o){ PUSH=o.push||null; PUSH_READY=!!o.pushReady; }
-  try{ localStorage.setItem("pinsSettings",JSON.stringify({site:SITE,vendors:VENDORS,push:PUSH,pushReady:PUSH_READY})); }catch(e){}
+  try{ localStorage.setItem("pinsSettings",JSON.stringify({site:SITE,vendors:VENDORS,teams:TEAMS_ALL,works:WORKS,qkinds:[...QKINDS],listsSaved:LISTS_SAVED,push:PUSH,pushReady:PUSH_READY})); }catch(e){}
   if(typeof renderPush==="function") renderPush(); }
 /* 내 설정(이 휴대폰): 기본 팀·사진 화질·내보내기 기본값 */
 const myPref=(k,d)=>{ try{ const v=localStorage.getItem(k); return v===null?d:v; }catch(e){ return d; } };
@@ -2816,7 +3042,8 @@ const stPass=p=>stFilter==="all"||(stFilter==="memo"?isMemo(p):stFilter==="done"
 const teamShown=p=>p.id==="temp"||passFilter(p)&&stPass(p)||V.sel===p.id||(V.pending&&V.pending.pin===p);
 const visPins=()=>V.pins.filter(teamShown);
 /* 팀 고르기 칩: sel은 Set, 바뀌면 onChange */
-function teamChips(sel,withNone,cnt){ return TEAMS.map(([v,n,c])=>[v,n,c]).concat(withNone?[["","팀 없음",NO_TEAM]]:[])
+function teamChips(sel,withNone,cnt){ const has=v=>cnt?+cnt(v)>0:(V.pins||[]).some(p=>p.team===v&&!p.deleted);
+  return TEAMS_ALL.filter(t=>!t[4]||has(t[0])).map(([v,n,c])=>[v,n,c]).concat(withNone?[["","팀 없음",NO_TEAM]]:[])
   .map(([v,n,c])=>`<button class="tchip${sel.has(v)?" on":""}" data-team="${v}" style="--tc:${c}"><i></i>${n}${cnt?` <b class="tcnt">${cnt(v)}</b>`:""}</button>`).join(""); }
 /* 핀 개수: 쪽별 [쪽 번호, 이름, 전체, 미조치] (핀이 있는 쪽만) */
 function pageCounts(d,pins){
@@ -3479,7 +3706,7 @@ async function openPin(id){ if(V.hov) setHov(null);
   setStatusUI(p); setTeamUI(p);
   const allP=await pinsLite();
   knownVendors=allP;   // 4.21 이 도면 핀들 (같은 팀 핀에 쓴 업체를 버튼으로 보여 줌)
-  const works=[...new Set(curV().map(x=>x[1]).concat(allP.map(workOf)).filter(Boolean))];
+  const works=[...new Set(worksList().concat(curV().flatMap(vWorks),allP.map(workOf)).filter(Boolean))];
   $("#workList").innerHTML=works.map(t=>`<option value="${esc(t)}">`).join("");
   vendorTyping=false; renderVendorUI(p);
   renderPhotos(p); $("#pCmIn").value=""; if(trPin!==id) trPin=null; renderCm(true); trApply();
@@ -3493,7 +3720,7 @@ async function openPin(id){ if(V.hov) setHov(null);
 }
 function setTeamUI(p){
   const ed=canEdit(p);
-  $("#pTeam").innerHTML=TEAMS.map(([v,n,c])=>`<button data-v="${v}" style="--tc:${c}" class="${p.team===v?"on":""}" ${ed?"":"disabled"}>${n}</button>`).join("");
+  $("#pTeam").innerHTML=TEAMS.concat(TEAMS_ALL.filter(t=>t[4]&&t[0]===p.team)).map(([v,n,c])=>`<button data-v="${v}" style="--tc:${c}" class="${p.team===v?"on":""}" ${ed?"":"disabled"}>${n}</button>`).join("");
   $("#pBadge").style.background=p.status==="done"?"":teamColor(p.team); $("#pBadge").style.setProperty("--pc",teamColor(p.team));
 }
 $("#pTeam").addEventListener("click",e=>{ const b=e.target.closest("button"), p=selPin(); if(!b||!p||!canEdit(p)||p.team===b.dataset.v) return;
@@ -3636,6 +3863,7 @@ let knownVendors=[], vendorTyping=false;
 function setVW(p,v,w){ p.vendor=v; p.work=w; p.trade=[v,w].filter(Boolean).join(" "); saveSoon(); rememberLast(p); clearTimeout(setVW.t); setVW.t=setTimeout(renderWorkBar,600); }
 // 3.81 품질팀 핀은 업체·공종 대신 종류(균열·재료분리)만 고른다. 종류는 공종(work) 자리에 넣는다
 const QKINDS=["균열","재료분리"], isQ=p=>p&&p.team==="품질";
+try{ const o=JSON.parse(localStorage.getItem("pinsSettings")||"null"); if(o&&Array.isArray(o.qkinds)&&o.qkinds.length) QKINDS.splice(0,QKINDS.length,...o.qkinds); }catch(e){}
 function renderVendorUI(p){
   const q=isQ(p); $("#pKindRow").hidden=!q; $("#pVendRow").hidden=$("#pWorkRow").hidden=q;
   if(q){ const w=workOf(p), ed=canEdit(p); $("#pKind").innerHTML=QKINDS.map(n=>`<button class="vchip${w===n?" on":""}" data-qk="${n}" ${ed?"":"disabled"}>${n}</button>`).join(""); }
@@ -3644,25 +3872,33 @@ function renderVendorUI(p){
   const [v,w]=splitTrade(p), ed=canEdit(p), names=reg.concat(used), custom=v&&!names.includes(v);
   const list=custom?names.concat([v]):names;
   $("#pVendor").innerHTML=`<button class="vchip${!v&&!vendorTyping?" on":""}" data-vn="__none" ${ed?"":"disabled"}>미분류</button>`+list.map(n=>`<button class="vchip${n===v&&!vendorTyping?" on":""}" data-vn="${esc(n)}" ${ed?"":"disabled"}>${esc(n)}</button>`).join("")
-    +(ed?`<button class="vchip add${vendorTyping?" on":""}" data-vn="__input">+ 직접 입력</button>`:"")+(canEditD(V.drawing)?`<button class="vchip add" data-vn="__edit">⚙ 목록 편집</button>`:"");
+    +(ed?`<button class="vchip add${vendorTyping?" on":""}" data-vn="__input">+ 직접 입력</button>`:"")+(canManage()?`<button class="vchip add" data-vn="__edit">⚙ 목록 편집</button>`:"");
   $("#pVendorIn").hidden=!vendorTyping; if(vendorTyping) $("#pVendorIn").value=v;
   if(document.activeElement!==$("#pWork")) $("#pWork").value=w;
+  // 4.84 공종: 고른 업체가 맡은 공종만 (업체가 없거나 목록 밖이면 현장 공종 전체)
+  const vr=v&&curV().find(x=>x[0]===v), wl=vr&&vWorks(vr).length?vWorks(vr):worksList();
+  $("#pWorkCh").innerHTML=wl.map(n=>`<button class="vchip${n===w?" on":""}" data-wk="${esc(n)}" ${ed?"":"disabled"}>${esc(n)}</button>`).join("");
+  $("#pWorkCh").hidden=!wl.length;
 }
+$("#pWorkCh").addEventListener("click",e=>{ const b=e.target.closest("[data-wk]"), p=selPin(); if(!b||!p||!canEdit(p)) return;
+  const n=b.dataset.wk; setVW(p,vendorOf(p),workOf(p)===n?"":n); renderVendorUI(p); });
 $("#pVendor").addEventListener("click",e=>{
   const b=e.target.closest("[data-vn]"), p=selPin();
-  if(b&&b.dataset.vn==="__edit"){ vendorEditor(V.drawing,()=>{ const q=selPin(); if(q) renderVendorUI(q); }); return; }
+  if(b&&b.dataset.vn==="__edit"){ listMgr("v"); return; }
   if(!b||!p||!canEdit(p)) return;
   const [v,w]=splitTrade(p), n=b.dataset.vn;
   if(n==="__input"){ vendorTyping=!vendorTyping; renderVendorUI(p); if(vendorTyping) setTimeout(()=>$("#pVendorIn").focus(),50); return; }
   vendorTyping=false;
   if(n==="__none"){ setVW(p,"",curV().some(x=>x[0]===v&&x[1]===w)?"":w); renderVendorUI(p); return; }   // 미분류: 업체 비움(업체 기본 공종이면 함께 비움)
   if(n===v){ setVW(p,"",w); }   // 다시 누르면 선택 해제
-  else { const pre=curV().find(x=>x[0]===n), oldPre=curV().find(x=>x[0]===v);
-    setVW(p,n,(!w||(oldPre&&w===oldPre[1]))&&pre?pre[1]:w); }   // 공종이 비어 있으면 그 업체의 기본 공종
+  else { const pre=curV().find(x=>x[0]===n), oldPre=curV().find(x=>x[0]===v), pw=pre?vWorks(pre):[];
+    const keep=w&&!(oldPre&&vWorks(oldPre).includes(w))||(w&&pw.includes(w));   // 직접 쓴 공종이거나 새 업체도 맡은 공종이면 그대로
+    setVW(p,n,keep?w:pw.length===1?pw[0]:""); }   // 공종이 하나뿐인 업체면 자동으로
   renderVendorUI(p);
 });
 $("#pVendorIn").addEventListener("input",e=>{ const p=selPin(); if(p&&canEdit(p)) setVW(p,e.target.value.trim(),workOf(p)); });
-$("#pVendorIn").addEventListener("change",()=>{ const p=selPin(); if(p){ vendorTyping=false; renderVendorUI(p); } });
+$("#pVendorIn").addEventListener("change",()=>{ const p=selPin(); if(p){ vendorTyping=false; renderVendorUI(p); askAddList("v",vendorOf(p),p); } });
+$("#pWork").addEventListener("change",()=>{ const p=selPin(); if(p&&canEdit(p)){ askAddList("w",workOf(p),p); renderVendorUI(p); } });
 $("#pWork").addEventListener("input",e=>{ const p=selPin(); if(p&&canEdit(p)) setVW(p,vendorOf(p),e.target.value.trim()); });
 /* 3.83 균열 핀: 균열관리 현황(대장·사진대지)에 들어갈 값. p.crack = {w 폭mm, len 길이m, type 일반|관통|누수관통, cause 원인, pour 타설일, temp 온도, method 관리 방법, fix 보수 방법} */
 const CRK_TYPES=["일반","관통","누수관통"];
@@ -4454,14 +4690,14 @@ async function showExport(drawing,allPins,fromHome,only){   // 4.19 only: 핀 �
   allPins=allPins.filter(p=>p.id!=="temp"&&!p.deleted);
   if(!allPins.length){body.innerHTML=`<p>아직 찍은 핀이 없습니다.</p>`;return;}
   // 1) 어느 팀 것을 낼지 고르기 (처음엔 지금 보고 있는 팀)
-  const sel=fromHome?new Set(TEAMS.map(t=>t[0]).concat([""])):new Set([...teamFilter]), none=allPins.some(p=>!p.team);   // 도면 화면에서 열면 지금 고른 팀·업체·공종 그대로, 목록에서 열면 전체
+  const sel=fromHome?new Set(TEAMS_ALL.map(t=>t[0]).concat([""])):new Set([...teamFilter]), none=allPins.some(p=>!p.team);   // 도면 화면에서 열면 지금 고른 팀·업체·공종 그대로, 목록에서 열면 전체
   // 업체·공종도 고르기 (처음엔 도면에서 보고 있는 그대로)
   const [evs]=vfVals(allPins), EV={v:!fromHome&&VF.v?new Set(VF.v):null,w:!fromHome&&VF.w?new Set(VF.w):null};
   let ews=[]; const scopeW=()=>{ ews=vfVals(allPins.filter(p=>!EV.v||EV.v.has(vendorOf(p))))[1]; if(EV.w){ [...EV.w].forEach(x=>{ if(!ews.includes(x)) EV.w.delete(x); }); if(!EV.w.size) EV.w=null; } };   // 공종은 고른 업체의 공종만
   scopeW();
   // 4.19 원하는 핀만: 뺀 핀 id (처음엔 다 넣음, 핀 목록에서 골라 왔으면 고른 핀만)
   const excl=new Set(only?allPins.filter(p=>!only.has(p.id)).map(p=>p.id):[]); let pickOpen=!!only;
-  if(only){ TEAMS.forEach(t=>sel.add(t[0])); sel.add(""); EV.v=null; EV.w=null; scopeW(); }
+  if(only){ TEAMS_ALL.forEach(t=>sel.add(t[0])); sel.add(""); EV.v=null; EV.w=null; scopeW(); }
   // 기간: 핀을 등록한 날짜로 거르기
   const day0=t=>{ const d=new Date(t); d.setHours(0,0,0,0); return d.getTime(); }, ymd=t=>{ const d=new Date(t); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
   let per="all", pFrom=ymd(Math.min(...allPins.map(p=>p.created||Date.now()))), pTo=ymd(Date.now());
@@ -4545,7 +4781,7 @@ async function showExport(drawing,allPins,fromHome,only){   // 4.19 only: 핀 �
       if($("#expSheet").hidden) return;   // 창을 닫았으면 그만
       const key=(CK()?"ck|"+fmt+"|"+cWho+"|"+cChk+"|":"")+[...sel].sort().join(",")+"|"+allPh+"|"+tmpl+"|"+[...(EV.v||[])].join(",")+"|"+[...(EV.w||[])].join(",")+"|"+range().join(",")+"|"+st+"|"+[...excl].sort().join(",");
       pinList=allPins.filter(p=>sel.has(p.team||"")&&evPass(p)&&inPer(p)&&stPass(p)&&!excl.has(p.id));
-      teamsTxt=TEAMS.filter(t=>sel.has(t[0])).map(t=>t[1]).join("·")||"팀 없음";
+      teamsTxt=TEAMS_ALL.filter(t=>sel.has(t[0])).map(t=>t[1]).join("·")||"팀 없음";
       if(CK()){ pinList=crkOf(pinList);
         if(!bytes||bytes.key!==key){
           bytes=await run(async m=>{ m(`균열관리 현황 ${XL()?"엑셀":"PDF"}을 만드는 중…`);
@@ -4556,7 +4792,7 @@ async function showExport(drawing,allPins,fromHome,only){   // 4.19 only: 핀 �
         if(await showPreview(bytes)) break;
         if($("#expSheet").hidden) return; continue; }
       if(!bytes||bytes.key!==key){
-        const allSel=TEAMS.every(t=>sel.has(t[0]))&&(!none||sel.has(""));
+        const allSel=TEAMS_ALL.every(t=>sel.has(t[0]))&&(!none||sel.has(""));
         bytes=await run(m=>{ m(act==="pv"?"미리보기를 만드는 중…":"핀이 표시된 도면과 사진대지를 PDF로 만드는 중…");
           return buildExport(drawing,pinList,m,[allSel?"":teamsTxt,perTxt()].filter(Boolean).join(" · "),allPh,tmpl,range()); }); bytes.key=key;
       }
