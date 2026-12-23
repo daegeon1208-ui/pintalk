@@ -1118,9 +1118,9 @@ At the bottom (admin)
 <b>View · clean up phone storage</b>.
 <b>查看·清理手机存储空间</b>。
 
-<b>휴대폰 알림 켜기</b>: 핀톡을 열지 않아도 알림을 받아요. 관리자가 알림 서버 설정을 마친 뒤에 켤 수 있어요.
-<b>Turn on phone notifications</b>: get notifications even when PinTalk isn't open. Available once an admin has finished the notification server settings.
-<b>开启手机通知</b>：不打开 PinTalk 也能收到通知。管理员完成通知服务器设置后才能开启。
+<b>휴대폰 알림</b> 스위치: 켜면 핀톡을 열지 않아도 알림을 받아요. 관리자가 알림 서버 설정을 마친 뒤에 켤 수 있어요.
+<b>Phone notifications</b> switch: when on, you get notifications even when PinTalk isn't open. Available once an admin has finished the notification server settings.
+<b>手机通知</b>开关：开启后，不打开 PinTalk 也能收到通知。管理员完成通知服务器设置后才能开启。
 
 <b>팀·업체·공종 관리</b>(관리자): 아래에서 따로 설명해요.
 <b>Team·contractor·trade management</b> (admin): explained below.
@@ -1138,9 +1138,9 @@ At the bottom (admin)
 <b>Admin</b>
 <b>管理员</b>
 
-<b>현장 이름 바꾸기</b>(사진대지 맨 위), <b>사용자 관리</b>(가입 승인·관리자 지정·비밀번호 초기화), <b>PIN 바꾸기</b>(6자 이상. 이미 로그인한 사람은 그대로 쓰고, 예전 PIN으로는 새로 연결할 수 없어요), <b>휴대폰 알림 서버 설정</b>, <b>모든 사용자에게 따라하기 알림</b>, <b>테스트 도면 만들기</b>(핀 50개 · 개인 도면), <b>화면마다 분류 라벨 보기</b>(화면 구석에 A1·C2 같은 번호가 나와 고칠 화면을 알려 주기 쉬워요)·<b>화면 분류표</b>, <b>받은 문의·개선사항</b>(답장하면 보낸 사람에게 알림).
-<b>Rename site</b> (top of the photo sheet), <b>User management</b> (approve sign-ups, assign admins, reset passwords), <b>Change PIN</b> (6 characters or more; people already logged in are not affected, but the old PIN no longer works for new connections), <b>Phone notification server settings</b>, <b>Send tutorial notification to all users</b>, <b>Create test drawing</b> (50 pins · personal), <b>Show screen labels</b> (shows codes like A1 or C2 in the corner so you can say which screen needs a fix) · <b>Screen label table</b>, <b>Received questions·suggestions</b> (the sender is notified when you reply).
-<b>修改现场名称</b>（照片页最上方）、<b>用户管理</b>（批准注册·指定管理员·重置密码）、<b>更改PIN</b>（6 位以上。已登录的人不受影响，但不能再用旧 PIN 新建连接）、<b>手机通知服务器设置</b>、<b>向所有用户发送“跟着做”通知</b>、<b>创建测试图纸</b>（50 个图钉 · 个人图纸）、<b>显示各画面分类标签</b>（画面角落显示 A1·C2 这样的编号，方便说明要修改哪个画面）·<b>画面分类表</b>、<b>收到的咨询·改进建议</b>（回复后会通知发送人）。
+<b>현장 이름 바꾸기</b>(사진대지 맨 위), <b>사용자 관리</b>(가입 승인·관리자 지정·비밀번호 초기화), <b>PIN 바꾸기</b>(6자 이상. 이미 로그인한 사람은 그대로 쓰고, 예전 PIN으로는 새로 연결할 수 없어요), <b>휴대폰 알림 서버 설정</b>, <b>모든 사용자에게 따라하기 알림</b>, <b>테스트 도면 만들기</b>(핀 50개 · 개인 도면), <b>화면마다 분류 라벨 보기</b>(화면 구석에 A1·C2 같은 번호가 나와 고칠 화면을 알려 주기 쉬워요)·<b>화면 분류표</b>, <b>받은 문의·개선사항</b>(답장하면 보낸 사람에게 알림), <b>관리자 페이지 열기</b>(컴퓨터에서 핀·도면·사용자를 한눈에 관리).
+<b>Rename site</b> (top of the photo sheet), <b>User management</b> (approve sign-ups, assign admins, reset passwords), <b>Change PIN</b> (6 characters or more; people already logged in are not affected, but the old PIN no longer works for new connections), <b>Phone notification server settings</b>, <b>Send tutorial notification to all users</b>, <b>Create test drawing</b> (50 pins · personal), <b>Show screen labels</b> (shows codes like A1 or C2 in the corner so you can say which screen needs a fix) · <b>Screen label table</b>, <b>Received questions·suggestions</b> (the sender is notified when you reply), <b>Open admin page</b> (manage pins, drawings and users on a computer; Korean only).
+<b>修改现场名称</b>（照片页最上方）、<b>用户管理</b>（批准注册·指定管理员·重置密码）、<b>更改PIN</b>（6 位以上。已登录的人不受影响，但不能再用旧 PIN 新建连接）、<b>手机通知服务器设置</b>、<b>向所有用户发送“跟着做”通知</b>、<b>创建测试图纸</b>（50 个图钉 · 个人图纸）、<b>显示各画面分类标签</b>（画面角落显示 A1·C2 这样的编号，方便说明要修改哪个画面）·<b>画面分类表</b>、<b>收到的咨询·改进建议</b>（回复后会通知发送人）、<b>打开管理员页面</b>（在电脑上统一管理图钉·图纸·用户，仅韩语）。
 
 맨 아래 <b>언어</b>에서 <b>한국어 · English · 中文</b>을 골라요. 영어·중국어 화면에서는 핀 내용·조치 코멘트·댓글을 <b>번역</b>해서 볼 수 있어요. 내보내는 PDF·엑셀은 한국어 그대로예요.
 At the very bottom, choose <b>한국어 · English · 中文</b> under <b>Language</b>. In English or Chinese, tap <b>Show translation</b> to see pin descriptions, action comments and comments translated. Exported PDF and Excel files stay in Korean.

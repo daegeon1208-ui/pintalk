@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>핀톡 관리자</title>
+<link rel="icon" href="../icon-192.png">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div id="gate" hidden></div>
+<div id="app" hidden>
+  <aside id="side">
+    <a class="brand" href="#home"><img src="../icon-192.png" alt=""><span><b>핀톡 관리자</b><small id="sideSite"></small></span></a>
+    <nav id="nav" aria-label="관리 메뉴"></nav>
+    <div class="sideFoot"><a href="../" target="pintalk">핀톡 앱 열기 ↗</a><div class="who"><span id="whoName"></span><button data-act="logout">로그아웃</button></div></div>
+  </aside>
+  <div id="mainCol">
+    <header id="top"><h1 id="title"></h1><div class="topR"><span id="syncTxt" aria-live="polite"></span><button class="btn" data-act="reload" id="reloadBtn">새로고침</button></div></header>
+    <main id="main" tabindex="-1"></main>
+  </div>
+</div>
+<div id="dlg" hidden></div>
+<div id="light" hidden></div>
+<div id="tip" hidden></div>
+<div id="toast" role="status" hidden></div>
+<noscript>이 페이지는 자바스크립트가 켜져 있어야 열려요.</noscript>
+<script src="admin.js"></script>
+</body>
+</html>
