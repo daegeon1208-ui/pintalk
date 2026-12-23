@@ -1077,7 +1077,7 @@ html[lang="en"] #pinSheet .prow{grid-template-columns:86px minmax(0,1fr)}   /* 4
       <input class="inp" id="gPin" inputmode="numeric" autocomplete="off" placeholder="관리자에게 받은 번호">
       <p class="gmsg" id="gMsg1"></p>
       <button class="gbtn" id="gNext">다음</button>
-      <p class="gtip">관리자가 보낸 자동 연결 링크를 열면 서버 주소와 PIN이 저절로 들어가요.</p>
+      <p class="gtip">관리자가 보낸 자동 연결 링크를 열면 이 단계는 저절로 넘어가요.</p>
     </div>
     <div id="gStep2" hidden data-lb="A2 로그인">
       <div class="gstep"><span>✓ 서버 연결</span><i></i><span class="on"><b>2</b>로그인</span></div>
@@ -1103,7 +1103,7 @@ html[lang="en"] #pinSheet .prow{grid-template-columns:86px minmax(0,1fr)}   /* 4
       <label class="lbl">내 팀 <small>· 새 핀을 찍을 때 먼저 골라져요</small></label>
       <div class="vchips" id="jTeam"></div>
       <p class="gmsg" id="gMsg3"></p>
-      <button class="gbtn" id="jGo">가입하고 시작하기</button>
+      <button class="gbtn" id="jGo">가입 신청하기</button>
       <button class="glink" id="jBack">이미 가입했어요 · <b>로그인</b></button>
     </div>
     <button class="glink goff" id="gOff">인터넷 없이 <b>오프라인으로 들어가기</b></button>
@@ -1385,7 +1385,7 @@ html[lang="en"] #pinSheet .prow{grid-template-columns:86px minmax(0,1fr)}   /* 4
 
 <script>
 "use strict";
-const APP_VER = "4.85";
+const APP_VER = "4.86";
 /* 3.97 체험판(/try/): 서버 없이 이 휴대폰에만 저장. 진짜 핀톡과 같은 주소(github.io)라서
    저장 공간이 섞이지 않게 도면 DB 이름을 따로 쓰고, localStorage 이름 앞에 "try:"를 붙인다 */
 const TRY=!!window.PINTALK_TRY;
@@ -5214,26 +5214,30 @@ const TOUR=[
   {t:"#vp",x:"도면에서 <b>하자 위치(예: 거실)</b>를 한 번 누르세요.",go:()=>V.pending&&V.pending.temp},
   {t:"#addBtn",x:"빨간 핀이 놓였어요. <b>핀 버튼을 한 번 더</b> 누르면 그 자리에 고정돼요. (다른 곳을 누르면 위치가 바뀌어요)",go:()=>sheetOpen("#pinSheet"),also:"#vp"},
   {t:"#pTeam",x:"핀 창이 열렸어요. 먼저 <b>팀</b>을 하나 눌러 보세요. 핀 색이 팀 색으로 바뀌어요.",go:()=>T.flag,pre:()=>{T.flag=false; if(V.sel) T.pinId=V.sel; $("#pTeam").addEventListener("click",()=>T.flag=true,{once:true});}},
+  {t:()=>["#pVendRow","#pKindRow"].map(vis).find(Boolean),also:()=>vis("#pWorkRow"),box:()=>{ const u=["#pVendRow","#pWorkRow","#pKindRow"].map(vis).filter(Boolean).map(e=>e.getBoundingClientRect()); const q={left:Math.min(...u.map(k=>k.left)),top:Math.min(...u.map(k=>k.top)),right:Math.max(...u.map(k=>k.right)),bottom:Math.max(...u.map(k=>k.bottom))}; q.width=q.right-q.left; q.height=q.bottom-q.top; return q; },
+    x:"<b>업체</b>를 고르면 그 업체의 <b>공종</b>만 아래에 나와요. 목록에 없으면 직접 적어도 돼요. 품질팀은 업체 대신 <b>종류</b>(균열 등)를 골라요.",next:1},   // 4.86 팀 → 업체 → 공종
   {t:"#pText",x:"여기에 <b>하자 내용</b>을 적어요. (예: 거실 벽 균열) 적는 즉시 저장돼요.",next:1},
   {t:"#pPhotos",x:"<b>사진</b> 칸을 누르면 사진을 찍거나 앨범에서 고를 수 있어요. 연습에서는 건너뛰어도 돼요.",next:1},
-  {t:"#pStatus",x:"조치가 끝나면 <b>조치완료</b>를 눌러요. 그러면 조치 후 사진 칸이 생기고 핀이 흐리게 ✓로 바뀌어요.",next:1},
+  {t:"#pStatus",x:"조치가 끝나면 <b>조치완료</b>를 눌러요. 그러면 조치 후 사진 칸이 생기고 핀이 흐리게 ✓로 바뀌어요. 조치가 필요 없는 메모는 위쪽 <b>기록만</b>을 고르면 돼요.",next:1},
   {t:()=>$("#pinSheet .ok"),x:"<b>저장하고 닫기</b>를 누르세요.",go:()=>!sheetOpen("#pinSheet")},
   {t:"#fPanel",also:"#fHandle",box:()=>{ const a=$("#fPanel").getBoundingClientRect(), b=$("#fTab").getBoundingClientRect(), u=b.width?[a,b]:[a]; const r={left:Math.min(...u.map(q=>q.left)),top:Math.min(...u.map(q=>q.top)),right:Math.max(...u.map(q=>q.right)),bottom:Math.max(...u.map(q=>q.bottom))}; r.width=r.right-r.left; r.height=r.bottom-r.top; return r; },
     x:"",next:1,pre:()=>{ if(!fOpen()) setFOpen(true); const s=TOUR.find(q=>q.t==="#fPanel");   // 4.81 세로 화면: ▼ 탭을 아래로 밀면 접힘·위로 밀면 펼침 (탭 손잡이까지 밝게 비추고 누를 수 있게)
       s.x="<b>팀 버튼</b>으로 보고 싶은 팀의 핀만 골라 볼 수 있어요. (여러 팀 가능) <b>업체</b>·<b>공종</b> 줄은 고른 팀의 핀에 있는 것만 나와요."+(LAND.matches?"":"<br>가운데 <b>▼ 탭을 아래로 밀면 접히고, 다시 위로 밀면 펼쳐져요.</b> (탭을 눌러도 돼요) 직접 해 보세요."); }},
+  {t:"#cntDock",also:"#stMenu",rad:()=>vis("#stMenu")?20:0,box:()=>{ const u=["#cntDock","#stMenu"].map(vis).filter(Boolean).map(e=>e.getBoundingClientRect()); const q={left:Math.min(...u.map(k=>k.left)),top:Math.min(...u.map(k=>k.top)),right:Math.max(...u.map(k=>k.right)),bottom:Math.max(...u.map(k=>k.bottom))}; q.width=q.right-q.left; q.height=q.bottom-q.top; return q; },
+    x:"<b>보기 핀</b>을 누르면 도면에 보일 핀을 <b>전체 · 조치 전 · 조치 후 · 기록</b>에서 고를 수 있어요. 직접 해 보세요.",next:1,pre:()=>{ T.st0=stFilter; },post:()=>{ stMenuClose(); if(stFilter!==T.st0){ stFilter=T.st0; try{ localStorage.setItem("stFilter",stFilter); }catch(_){} drawPins(); } }},   // 4.86 연습이 끝나면 원래 보던 핀으로
   {t:"#listBtn",x:"<b>목록</b>을 누르세요.",go:()=>sheetOpen("#listSheet")},
-  {t:"#listSheet",x:"찍은 핀이 모두 나와요. <b>미조치·조치완료</b>, 팀으로 거를 수 있고, 핀을 누르면 그 위치로 이동해요.",next:1,post:()=>closeSheets()},
+  {t:"#listSheet",x:"찍은 핀이 모두 나와요. <b>미조치·조치완료·기록</b>, 팀으로 거를 수 있고, 핀을 누르면 그 위치로 이동해요.",next:1,post:()=>closeSheets()},
   {t:"#expBtn",x:"<b>내보내기</b>를 누르세요.",go:()=>sheetOpen("#actSheet")||sheetOpen("#expSheet")},
-  {t:()=>$('#actSheet [data-v="pdf"]'),x:"<b>부분 캡처</b>는 도면 일부를 그림으로, <b>PDF 만들기</b>는 핀 표시 도면과 사진대지를 한 파일로 만들어요. <b>PDF 만들기</b>를 눌러 보세요.",go:()=>sheetOpen("#expSheet")},
-  {t:"#expSheet",x:"보낼 <b>팀</b>을 고르고 <b>미리보기</b>로 먼저 확인할 수 있어요. 만들면, 핀 표시 도면 + <b>사진대지</b>(한 쪽에 핀 2개: 조치 전·후 사진, 내용, 위치도) PDF를 바로 보내거나 파일로 저장할 수 있어요.",next:1,post:()=>closeSheets()},
+  {t:()=>$('#actSheet [data-v="pdf"]'),x:"<b>부분 캡처</b>는 도면 일부를 그림으로, <b>PDF 만들기</b>는 핀 표시 도면과 사진대지를 한 파일로 만들어요. <b>도면 PDF</b>는 사진대지 없이 도면만 내보내고, 넣을 핀을 조치 상태·팀·업체·공종으로 고를 수 있어요. <b>PDF 만들기</b>를 눌러 보세요.",go:()=>sheetOpen("#expSheet")},
+  {t:"#expSheet",x:"보낼 <b>팀·업체·공종</b>을 고르고 <b>미리보기</b>로 먼저 확인할 수 있어요. 만들면, 핀 표시 도면 + <b>사진대지</b>(한 쪽에 핀 2개: 조치 전·후 사진, 내용, 위치도) PDF를 바로 보내거나 파일로 저장할 수 있어요.",next:1,post:()=>closeSheets()},
   {t:"#backBtn",x:"<b>‹ 목록</b>을 눌러 도면 목록으로 돌아가세요.",go:()=>!$("#home").hidden},
-  {t:"#cloudBtn",x:"이 버튼은 <b>연결</b> 상태예요. 로그인하면 <b>초록 동그라미</b>(연결 확인)로 바뀌고, 협업 도면을 여러 사람이 함께 봐요. 눌러서 로그아웃할 수도 있어요.",next:1,post:()=>closeSheets()},
+  {t:"#cloudBtn",x:"이 버튼은 <b>연결</b> 상태예요. 로그인하면 <b>초록 동그라미</b>(연결 확인)로 바뀌고, 협업 도면을 여러 사람이 함께 봐요. 눌러서 로그아웃할 수도 있어요. 로그아웃하면 다음에는 서버 연결(PIN)부터 다시 해요.",next:1,post:()=>closeSheets()},
   {t:"#importBtn",x:"이제 실제 도면을 쓰려면 <b>도면 불러오기</b>로 메일·파일 앱에 받은 PDF나 DWG를 고르면 돼요.",next:1,pre:()=>closeSheets()},
   {t:"#hTabs",x:"<b>협업 도면</b>은 공유 서버에 올라가서 함께 쓰는 사람 모두가 같은 도면·핀·사진·댓글을 봐요. (로그인 필요)<br><b>개인 도면</b>은 나만 보고, 로그인하면 내 계정에 보관돼서 앱을 지워도 다시 받을 수 있어요. 인터넷이 없어도 써요. 도면 <b>⋯</b> 메뉴에서 서로 바꿀 수 있어요.",next:1,pre:()=>{ closeSheets(); tourHome(); renderHome(); }},
   {t:()=>$('[data-more="sample"]'),x:"도면 오른쪽 <b>⋯</b>를 누르면 <b>도면 설정</b>이 나와요. 눌러 보세요.",go:()=>sheetOpen("#actSheet"),pre:()=>closeSheets()},
   {t:"#actSheet",x:"<b>도면 설정</b>이에요. <b>공유하기</b>(PDF 보내기) · <b>도면 정보</b>(참가자·최근 변경) · <b>이름 바꾸기</b> · <b>쪽 편집</b> · <b>도면 복사</b> · <b>삭제</b>. 협업 도면에는 <b>개인 도면으로 바꾸기 · 협업 요청 · 비밀번호 걸기</b>도 있어요.",next:1,post:()=>closeSheets()},
-  {t:"#noteBtn",x:"🔔 <b>알림</b>: 내 핀이 조치완료됐을 때, 협업 요청을 받았을 때, 핀에 <b>댓글</b>이 달렸을 때 와요. 알림을 누르면 그 핀으로 바로 가요. 댓글은 협업 도면의 핀 창 아래에서 남겨요.",next:1,pre:()=>closeSheets()},
-  {t:"#helpBtn",x:"⚙️ <b>설정</b>: 내 기본 팀, 사진 화질, 내보내기 기본 양식, 저장 공간 정리, 비밀번호 변경이 있어요. <b>따라하기</b>와 <b>사진 가이드</b>도 여기서 다시 볼 수 있어요.",next:1},
+  {t:"#noteBtn",x:"🔔 <b>알림</b>: 내 핀이 조치완료됐을 때, 협업 요청을 받았을 때, 핀에 <b>댓글</b>이 달렸을 때, 누가 핀을 <b>호출</b>했을 때 와요. 알림을 누르면 그 핀으로 바로 가요. 댓글은 협업 도면의 핀 창 아래에서 남겨요.",next:1,pre:()=>closeSheets()},
+  {t:"#helpBtn",x:"⚙️ <b>설정</b>: 내 기본 팀, 사진 화질, 내보내기 기본 양식, 저장 공간 정리, 휴대폰 알림, 언어, 비밀번호 변경이 있어요. 관리자는 <b>팀·업체·공종 관리</b>와 가입 승인도 여기서 해요. <b>따라하기</b>와 <b>사진 가이드</b>도 여기서 다시 볼 수 있어요.",next:1},
   {t:"#helpGo",x:"설정 맨 위의 <b>따라하기</b>와 <b>사진으로 보는 사용 가이드</b>예요. 헷갈릴 때 언제든 여기서 다시 볼 수 있어요.",next:1,noTap:1,pre:()=>{ if(!sheetOpen("#helpSheet")) $("#helpBtn").click(); },post:()=>closeSheets()},   // 4.11 비추기만 (누르지 않음)
   {t:null,x:"다 됐어요! 👏<br>연습한 <b>견본 도면</b>은 지울까요? 남겨 두면 언제든 다시 연습할 수 있어요.",end:1}
 ];
@@ -5241,7 +5245,7 @@ if(TRY){   // 3.99 체험판 따라하기: 서버 연결·협업 탭·알림 단
   for(let i=TOUR.length-1;i>=0;i--) if(["#cloudBtn","#hTabs","#noteBtn"].includes(TOUR[i].t)) TOUR.splice(i,1);
   TOUR[0].x="<b>견본 도면</b>으로 연습해요. 견본 도면을 눌러 열어 보세요.";
   TOUR.forEach(s=>{ if(s.t==="#actSheet") s.x="<b>도면 설정</b>이에요. <b>공유하기</b>(PDF 보내기) · <b>도면 정보</b> · <b>이름 바꾸기</b> · <b>쪽 편집</b> · <b>도면 복사</b> · <b>삭제</b>를 할 수 있어요.";
-    if(s.t==="#helpBtn") s.x="⚙️ <b>설정</b>: 내 기본 팀, 사진 화질, 내보내기 기본 양식, 저장 공간 정리가 있어요. <b>따라하기</b>와 <b>사진 가이드</b>도 여기서 다시 볼 수 있어요.";
+    if(s.t==="#helpBtn") s.x="⚙️ <b>설정</b>: 내 기본 팀, 사진 화질, 내보내기 기본 양식, 저장 공간 정리, 언어, <b>팀·업체·공종 관리</b>가 있어요. <b>따라하기</b>와 <b>사진 가이드</b>도 여기서 다시 볼 수 있어요.";
     if(s.t==="#importBtn") s.x="이제 실제 도면을 쓰려면 <b>도면 불러오기</b>로 메일·파일 앱에 받은 PDF나 DWG를 고르면 돼요. 체험판의 도면·사진·핀은 <b>이 휴대폰에만</b> 저장돼서, 앱이나 사이트 데이터를 지우면 함께 지워져요. <b>홈 화면에 추가</b>해 아이콘으로 열어 쓰세요."; }); }
 let tourStarting=false;
 /* 4.42 체험판 기록이 지워지는 경우 안내 (아이폰은 홈 화면에 추가해야 7일 규칙에서 빠진다) */
@@ -5299,14 +5303,15 @@ $("#tour .card").addEventListener("click",e=>{ const a=e.target.closest("[data-a
   if(a.dataset.a==="next") tourStep(T.i+1); else if(a.dataset.a==="prev") tourBack(); else if(a.dataset.a==="stop") endTour(false); else endTour(a.dataset.a==="del"); });
 /* 이전: 앞 단계로 돌아가면서 그 단계가 시작될 때의 화면(목록·도면·핀 창 등)으로 되돌린다 */
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function tourBack(){
+async function tourBack(){   // 단계를 더하거나 빼면 아래 번호도 맞춘다
   if(T.busy||T.i<=0) return;
   let i=T.i-1;
   if(i===5) i=4;     // 임시 핀 고정 단계는 핀 찍기부터 다시
-  if(i===16) i=15;   // PDF 창 단계는 PDF 만들기 고르기부터 다시
+  if(i===18) i=17;   // PDF 창 단계는 PDF 만들기 고르기부터 다시
+  if(TOUR[i].t==="#actSheet") i--;   // 4.86 도면 설정 창 단계는 ⋯ 누르기부터 다시
   T.busy=true;
   try{
-    const pinIdx=i>=6&&i<=10, home=i===0||i>=18;
+    const pinIdx=i>=6&&i<=11, home=i===0||i>=20;
     if(!(pinIdx&&sheetOpen("#pinSheet"))) closeSheets();
     if(home){ if(!$("#viewer").hidden) $("#backBtn").click(); if(i===0) tourHome(); await renderHome(); }
     else if($("#viewer").hidden||!V.drawing||V.drawing.id!==TOUR_ID){ await openDrawing(TOUR_ID); for(let k=0;k<40&&!(V.page&&$("#vLoading").hidden);k++) await sleep(100); }
@@ -5317,8 +5322,8 @@ async function tourBack(){
         const p=V.pins.find(q=>q.id===T.pinId)||null;
         if(p) await openPin(p.id); else { i=4; setMode("add","point"); }
       }
-      if(i===13) $("#listBtn").click();
-      if(i===15){ $("#expBtn").click(); await sleep(50); }
+      if(i===15) $("#listBtn").click();
+      if(i===17){ $("#expBtn").click(); await sleep(50); }
     }
   }finally{ T.busy=false; }
   tourStep(i);
@@ -5364,7 +5369,7 @@ function tourTick(){
   const pillRow=kids.length>1&&oneLine&&kids.every(pill)&&r.height<=Math.max(...kids.map(k=>k.getBoundingClientRect().height))+24;   // 4.07 버튼만 한 줄로 든 줄일 때만 (도면 카드처럼 큰 칸 안에 작은 알약 버튼이 있는 경우는 제 모양대로)
   // 4.17 둥글기는 %·999px 대신 실제 px로 줘서, 큰 네모 ↔ 작은 동그라미로 옮길 때 거대한 원이 생기지 않게
   const sw=right-left, sh=bot-top, full=Math.min(sw,sh)/2;
-  const radN=round||(tr>=half-1&&kids.length<=1)||pillRow?full:Math.min(full,Math.max(8,Math.min(tr,18)+Math.max(0,pad))), rad=radN+"px";
+  const radN=s.rad&&s.rad()?s.rad():round||(tr>=half-1&&kids.length<=1)||pillRow?full:Math.min(full,Math.max(8,Math.min(tr,18)+Math.max(0,pad))), rad=radN+"px";
   if(T.wasHid) spot.style.transition="none";   // 숨었다 다시 나올 때는 밝은 칸이 엉뚱한 곳에서 미끄러져 오지 않게 제자리에 바로
   Object.assign(spot.style,{left:left+"px",top:top+"px",width:(right-left)+"px",height:(bot-top)+"px",borderRadius:rad});
   if(T.wasHid){ void spot.offsetWidth; spot.style.transition=""; T.wasHid=false; }

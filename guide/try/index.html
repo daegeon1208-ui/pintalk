@@ -40,8 +40,8 @@ figure.docv{flex-basis:250px}
 figure.docv img{border-radius:6px}
 figcaption{font-size:13px;color:var(--sub);margin-top:6px}
 ol.marks{list-style:none;padding:0;margin:10px 0 0}
-ol.marks li{position:relative;padding-left:34px;margin:8px 0}
-ol.marks li::before{content:attr(data-n);position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:var(--mark);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+ol.marks>li{position:relative;padding-left:34px;margin:8px 0}
+ol.marks>li::before{content:attr(data-n);position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:var(--mark);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
 .tip{background:#FEF3C7;border-radius:12px;padding:11px 13px;font-size:14.5px;margin-top:12px;line-height:1.6}
 .tip b{color:#92400E}
 .note{background:var(--soft);border-radius:12px;padding:11px 13px;font-size:14.5px;margin-top:12px;line-height:1.6}
@@ -183,7 +183,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 16px 30px}
       <li><b>공유하기</b>: 핀 표시 도면과 사진대지를 PDF로 만들어 보내요.</li>
       <li><b>도면 정보</b>: 팀별 핀 수, 최근 바뀐 핀.</li>
       <li><b>이름 바꾸기 · 쪽 편집 · 도면 복사</b>(핀·사진까지 또는 도면만).</li>
-      <li><b>업체 목록</b>: 이 도면의 핀에 고를 업체를 팀별로 등록·삭제해요.</li>
+      <li><b>팀·업체·공종 목록</b>: 핀에서 고를 팀·업체·공종을 고쳐요(14번).</li>
       <li><b>삭제</b>: 도면과 핀이 모두 지워지고 되돌릴 수 없어요.</li>
     </ul>
     <p><b>쪽 편집</b></p>
@@ -200,14 +200,30 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 16px 30px}
     <div class="shots">
       <figure><img src="img/05-viewer.jpg" alt="도면 화면" loading="lazy"><figcaption>도면 화면</figcaption></figure>
       <figure><img src="img/06-filter.jpg" alt="거르기" loading="lazy"><figcaption>안전팀·품질팀을 끈 모습</figcaption></figure>
+      <figure><img src="img/25-cntmenu.jpg" alt="보일 핀 고르기" loading="lazy"><figcaption>보기 핀을 누른 모습</figcaption></figure>
     </div>
     <ol class="marks">
-      <li data-n="1"><b>도면 이름(ⓘ)</b>: 누르면 도면 정보가 나와요. 오른쪽 <b>자 모양 버튼</b>은 길이·면적 재기(8번)예요.</li>
-      <li data-n="2"><b>▲ 탭</b>: 누르거나 위로 밀면 <b>팀 · 업체 · 공종</b> 거르기 줄이 펼쳐져요. 팀 버튼을 누를 때마다 그 팀 핀이 보였다 숨었다 하고, 업체·공종 줄에서 <b>전체</b>를 누르면 거르기가 풀려요.</li>
-      <li data-n="3"><b>‹ 쪽 이름 ›</b>: 쪽이 여러 개인 도면을 넘겨요. 아래 작은 칸에 지금 보이는 <b>보기 핀</b> 수가 나와요.</li>
-      <li data-n="4"><b>목록</b>(11번) · <b>핀 버튼</b>(7번) · <b>내보내기</b>(12번).</li>
+      <li data-n="1"><b>도면 이름(ⓘ)</b>: 누르면 도면 정보가 나와요.</li>
+      <li data-n="2"><b>자 모양 버튼</b>: 길이·면적 재기(8번).</li>
+      <li data-n="3"><b>▲ 탭</b>: 누르거나 위로 밀면 <b>팀 · 업체 · 공종</b> 거르기 줄이 펼쳐지고, <b>▼</b>를 아래로 밀면 접혀요.</li>
+      <li data-n="4"><b>‹ 쪽 이름 ›</b>: 쪽이 여러 개인 도면을 넘겨요.</li>
+      <li data-n="5"><b>보기 핀</b>: 지금 보이는 핀 수예요. 누르면 보일 핀을 골라요.</li>
+      <li data-n="6"><b>목록</b>(11번).</li>
+      <li data-n="7"><b>핀 버튼</b>(7번).</li>
+      <li data-n="8"><b>내보내기</b>(12번).</li>
     </ol>
-    <div class="note">조치완료 핀은 흐리게 ✓ 로 보여요.</div>
+    <p><b>거르기</b></p>
+    <ol class="marks">
+      <li data-n="1"><b>팀 줄</b>: 누를 때마다 그 팀 핀이 보였다 숨었다 해요.</li>
+      <li data-n="2"><b>업체 줄</b>: 고른 팀의 핀에 있는 업체만 나와요. <b>전체</b>를 누르면 거르기가 풀려요.</li>
+      <li data-n="3"><b>공종 줄</b>: 고른 업체의 공종만 나와요.</li>
+    </ol>
+    <p><b>보일 핀 고르기</b></p>
+    <ol class="marks">
+      <li data-n="1"><b>전체 · 조치 전 · 조치 후 · 기록</b> 가운데 하나를 고르면 그 핀만 도면에 보여요.</li>
+      <li data-n="2">다시 눌러 <b>전체</b>를 고르면 모두 보여요.</li>
+    </ol>
+    <div class="note">조치완료 핀은 흐리게 ✓ 로, 기록만 핀은 속이 빈 모양으로 보여요.</div>
   </section>
 
   <section id="s7">
@@ -257,9 +273,10 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 16px 30px}
     <ol class="marks">
       <li data-n="1"><b>조치 전·후 관리 / 기록만(메모·사진)</b>: 조치가 필요 없는 확인 내용·전달사항은 <b>기록만</b>으로 남겨요.</li>
       <li data-n="2"><b>상태</b>: 처음엔 미조치예요. 조치가 끝나면 조치완료(10번).</li>
-      <li data-n="3"><b>팀</b>: 담당 팀을 고르면 핀 색과 번호가 그 팀 것으로 바뀌어요. <b>품질팀</b>은 업체·공종 대신 <b>종류(균열·재료분리)</b>를 골라요(13번).</li>
-      <li data-n="4"><b>업체 · 공종</b>: 목록에서 고르거나 <b>직접 입력</b>. 업체 목록은 <b>⚙ 목록 편집</b>에서 고쳐요. 체험판에는 예시 업체(네모창호·세모방수·동글골조)가 들어 있어요.</li>
-      <li data-n="5"><b>내용</b>과 <b>사진</b>: <b>촬영</b> 또는 <b>앨범</b>으로 여러 장 넣어요. 컴퓨터에서는 끌어다 놓거나 붙여넣기 해도 돼요.</li>
+      <li data-n="3"><b>팀</b>: 담당 팀을 고르면 핀 색과 번호가 그 팀 것으로 바뀌어요. <b>품질팀</b>은 업체·공종 대신 <b>종류(균열 등)</b>를 골라요(13번).</li>
+      <li data-n="4"><b>업체</b>: 목록에서 고르거나 <b>직접 입력</b>. 목록은 <b>⚙ 목록 편집</b>에서 고쳐요. 체험판에는 예시 업체(네모창호·세모방수·동글골조)가 들어 있어요.</li>
+      <li data-n="5"><b>공종</b>: 고른 업체의 공종만 나와요. 공종이 하나뿐이면 저절로 골라지고, 목록에 없으면 직접 적어요.</li>
+      <li data-n="6"><b>내용과 사진</b>: 사진은 <b>촬영</b> 또는 <b>앨범</b>으로 여러 장 넣어요. 컴퓨터에서는 끌어다 놓거나 붙여넣기 해도 돼요.</li>
     </ol>
     <p><b>사진 크게 보기</b>: 두 손가락으로 벌리거나 두 번 누르면 확대, 옆으로 밀면 다음 사진이에요. <b>↻ 회전</b>, <b>☆ 대표 사진</b>(사진대지에 들어갈 사진), <b>사진 삭제</b>가 있어요.</p>
     <div class="note">핀 창 맨 아래 <b>위치 옮기기</b>로 핀 자리를 바꾸고, 찍은 날짜도 고칠 수 있어요. 날짜를 고치면 그 팀 핀 번호가 날짜 순서대로 다시 매겨져요.</div>
@@ -293,11 +310,24 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 16px 30px}
     <div class="shots">
       <figure><img src="img/16-export.jpg" alt="내보내기" loading="lazy"><figcaption>내보내기를 누른 모습</figcaption></figure>
       <figure><img src="img/17-export2.jpg" alt="PDF 만들기" loading="lazy"><figcaption>PDF 만들기</figcaption></figure>
+      <figure><img src="img/26-plain.jpg" alt="도면 PDF 핀 고르기" loading="lazy"><figcaption>도면 PDF</figcaption></figure>
     </div>
+    <p><b>내보내기를 누른 모습</b></p>
     <ol class="marks">
-      <li data-n="1"><b>부분 캡처</b>: 끌어서 고른 부분을 그림으로 만들어요(펜으로 표시 가능). <b>PDF 만들기</b>: 핀 표시 도면 + 사진대지. <b>도면 PDF</b>: 핀 없이 도면만.</li>
-      <li data-n="2"><b>사진대지 양식</b>: <b>내부 관리 현황</b>(현황표와 핀 목록), <b>하자조치요청서</b>(공사팀, 업체별로 묶음), <b>균열관리사진대지</b>(품질팀).</li>
-      <li data-n="3">넣을 <b>팀 · 업체 · 공종</b>, <b>기간</b>, 넣을 핀(전체·미조치만·조치완료만)을 고르고 <b>미리보기</b>로 확인한 뒤 <b>PDF 만들기</b> → <b>보내기</b>로 메일·메신저 등에 보내거나 파일에 저장해요.</li>
+      <li data-n="1"><b>부분 캡처</b>: 끌어서 고른 부분을 그림으로 만들어요(펜으로 표시 가능).</li>
+      <li data-n="2"><b>PDF 만들기</b>: 핀 표시 도면 + 사진대지.</li>
+      <li data-n="3"><b>도면 PDF</b>: 사진대지 없이 도면만. 핀을 골라 넣을 수 있어요.</li>
+    </ol>
+    <p><b>PDF 만들기</b></p>
+    <ol class="marks">
+      <li data-n="1"><b>사진대지 양식</b>: <b>내부 관리 현황</b>(현황표와 핀 목록), <b>하자조치요청서</b>(공사팀, 업체별로 묶음), <b>균열관리사진대지</b>(품질팀).</li>
+      <li data-n="2">넣을 <b>팀 · 업체 · 공종</b>, 넣을 핀(전체·미조치만·조치완료만), 기간을 고르고 <b>미리보기</b>로 확인한 뒤 <b>PDF 만들기</b> → <b>보내기</b>로 메일·메신저 등에 보내거나 파일에 저장해요.</li>
+    </ol>
+    <p><b>도면 PDF</b></p>
+    <ol class="marks">
+      <li data-n="1"><b>핀 넣기 / 핀 빼기</b>: 핀을 빼면 불러온 도면 그대로 나와요.</li>
+      <li data-n="2"><b>넣을 핀</b>: 전체 · 조치 전 · 조치 후 · 기록에서 골라요.</li>
+      <li data-n="3"><b>팀 · 업체 · 공종</b>: 넣고 싶은 것만 골라요.</li>
     </ol>
     <p>만들어지는 PDF는 이렇게 생겼어요(내부 관리 현황).</p>
     <div class="shots">
@@ -334,18 +364,28 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 16px 30px}
     <div class="shots">
       <figure><img src="img/22-settings.jpg" alt="설정" loading="lazy"><figcaption>⚙ 설정</figcaption></figure>
       <figure><img src="img/23-settings2.jpg" alt="설정 아래쪽" loading="lazy"><figcaption>설정 아래쪽</figcaption></figure>
+      <figure><img src="img/27-lists.jpg" alt="팀·업체·공종 관리" loading="lazy"><figcaption>팀·업체·공종 관리</figcaption></figure>
     </div>
-    <ul class="plain">
-      <li><b>어플 사용법</b>: 연습 도면으로 따라하기, 이 가이드 열기, 앱 버전.</li>
-      <li><b>내 기본 팀</b>: 새 핀을 찍을 때 먼저 골라지는 팀(<b>마지막에 쓴 팀</b>으로도 둘 수 있어요).</li>
-      <li><b>사진 화질</b>: 저화질 약 0.2MB · 보통 약 0.6MB · 고화질 약 2MB. <b>사진 화질 비교하기</b>로 예시 사진을 견줘 볼 수 있어요.</li>
-      <li><b>내보내기 기본 양식</b>, <b>사진대지에 넣을 사진</b>(대표 사진만 / 사진 전부), <b>휴대폰 저장 공간 보기·정리</b>.</li>
-    </ul>
+    <ol class="marks">
+      <li data-n="1"><b>어플 사용법</b>: 연습 도면으로 따라하기, 이 가이드 열기, 앱 버전.</li>
+      <li data-n="2"><b>내 기본 팀</b>: 새 핀을 찍을 때 먼저 골라지는 팀(마지막에 쓴 팀으로도 둘 수 있어요).</li>
+      <li data-n="3"><b>사진 보기 화질</b>: 저화질 약 0.2MB · 보통 약 0.6MB · 고화질 약 2MB. <b>사진 화질 비교하기</b>로 예시 사진을 견줘 볼 수 있어요. 그 아래에서 내보내기 기본 양식과 사진대지에 넣을 사진(대표 사진만 / 사진 전부)을 정해요.</li>
+      <li data-n="4"><b>휴대폰 저장 공간</b> 보기·정리.</li>
+      <li data-n="5"><b>팀·업체·공종 관리</b>: 핀에서 고를 목록을 고쳐요.</li>
+      <li data-n="6"><b>언어</b>: 한국어 · English · 中文.</li>
+    </ol>
+    <p><b>팀·업체·공종 관리</b></p>
+    <ol class="marks">
+      <li data-n="1"><b>팀 · 업체 · 공종</b> 탭. 팀은 이름·색·핀 글자를 바꾸거나 숨길 수 있어요.</li>
+      <li data-n="2">업체를 누르면 맡은 공종(여러 개), 나오는 팀, 담당자·연락처를 고쳐요.</li>
+      <li data-n="3"><b>＋ 업체 추가</b>.</li>
+      <li data-n="4">고친 뒤 <b>저장</b>을 눌러야 적용돼요.</li>
+    </ol>
   </section>
 
   <section id="s15">
     <h2><span class="n">15</span>따라하기로 연습</h2>
-    <p>견본 도면(공동주택 1층 평면도 A-101)을 열고, 테두리가 가리키는 버튼을 직접 눌러 가며 배워요. 핀 찍기부터 목록·내보내기·도면 관리·설정까지 다뤄요.</p>
+    <p>견본 도면(공동주택 1층 평면도 A-101)을 열고, 테두리가 가리키는 버튼을 직접 눌러 가며 배워요. 25단계로 핀 찍기, 업체·공종 고르기, 보일 핀 고르기부터 목록·내보내기·도면 관리·설정까지 다뤄요.</p>
     <div class="shots"><figure><img src="img/24-tour.jpg" alt="따라하기" loading="lazy"><figcaption>따라하기 중인 모습</figcaption></figure></div>
     <p>설정 → <b>▶ 연습 도면으로 따라하기</b>로 언제든 다시 시작해요. 중간에 <b>‹ 이전</b>으로 돌아가거나 <b>그만하기</b>로 끝낼 수 있어요.</p>
   </section>
@@ -362,7 +402,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 16px 30px}
       <dt>핀 번호가 바뀌었어요.</dt>
       <dd>핀 번호는 도면·팀마다 찍은 날짜 순서로 매겨져요. 앞쪽 핀을 지우거나 찍은 날짜를 고치면 뒤 번호가 당겨지거나 바뀌어요.</dd>
       <dt>사진을 넣다가 도면 목록으로 돌아갔어요.</dt>
-      <dd>핀이 아주 많은 큰 도면에서는 휴대폰 메모리가 모자라 핀톡이 다시 시작될 수 있어요. 10분 안이면 보던 도면과 핀이 다시 열리니 사진만 한 번 더 넣어 주세요. 자주 그러면 설정 → 사진 화질을 ‘저화질’로 바꿔 보세요.</dd>
+      <dd>핀이 아주 많은 큰 도면에서는 휴대폰 메모리가 모자라 핀톡이 다시 시작될 수 있어요. 10분 안이면 보던 도면과 핀이 다시 열리니 사진만 한 번 더 넣어 주세요. 자주 그러면 설정 → 사진 보기 화질을 ‘저화질’로 바꿔 보세요.</dd>
       <dt>잰 길이가 도면 치수와 조금 달라요.</dt>
       <dd>눈금을 맞출 때 찍은 두 점이 조금만 어긋나도 차이가 생겨요. 되도록 <b>긴 치수선</b>의 양 끝을 확대해서 찍고, 캐드 PDF라면 스냅을 켜 두세요.</dd>
       <dt>DWG 도면 선이 얇아요.</dt>
@@ -370,7 +410,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 16px 30px}
     </dl>
   </section>
 </main>
-<footer>핀톡 체험판 · 앱 버전 4.64 기준 (2026.11.24)</footer>
+<footer>핀톡 체험판 · 앱 버전 4.86 기준 (2026.12.23)</footer>
 <script>
 /* 열어 본 휴대폰이 아이폰인지 안드로이드인지 보고 맞는 설명을 먼저 보여 준다 */
 (function(){
