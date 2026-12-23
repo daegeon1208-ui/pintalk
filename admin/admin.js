@@ -166,7 +166,7 @@ V.pins=m=>{
     <select class="inp" data-f="d" aria-label="도면" style="max-width:210px">${opt(ds,F.d,"모든 도면")}</select><select class="inp" data-f="t" aria-label="팀">${opt(ts,F.t,"모든 팀")}</select>
     <select class="inp" data-f="v" aria-label="업체" style="max-width:150px">${opt([...vs.map(v=>[v,v]),["-","업체 미분류"]],F.v,"모든 업체")}</select><select class="inp" data-f="w" aria-label="공종" style="max-width:130px">${opt(ws.map(v=>[v,v]),F.w,"모든 공종")}</select>
     <select class="inp" data-f="p" aria-label="기간">${PER.map(([k,n])=>`<option value="${k}" ${F.p===k?"selected":""}>${n}</option>`).join("")}</select>
-    <button class="btn" data-act="preset" id="pReset">거르기 지우기</button><span class="sp"></span><button class="btn dark" data-act="xls">엑셀로 받기</button>`;
+    <button class="btn" data-act="preset" id="pReset">필터 지우기</button><span class="sp"></span><button class="btn dark" data-act="xls">엑셀로 받기</button>`;
   if(typeof keep==="number"){ $("#pQ").focus(); $("#pQ").setSelectionRange(keep,keep); }
   pinTable(); pinPane();
 };

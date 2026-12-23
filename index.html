@@ -1393,7 +1393,7 @@ html[lang="en"] #pinSheet .prow{grid-template-columns:86px minmax(0,1fr)}   /* 4
 
 <script>
 "use strict";
-const APP_VER = "4.88";
+const APP_VER = "4.89";
 /* 3.97 체험판(/try/): 서버 없이 이 휴대폰에만 저장. 진짜 핀톡과 같은 주소(github.io)라서
    저장 공간이 섞이지 않게 도면 DB 이름을 따로 쓰고, localStorage 이름 앞에 "try:"를 붙인다 */
 const TRY=!!window.PINTALK_TRY;
@@ -4692,7 +4692,7 @@ $("#expBtn").addEventListener("click",async()=>{
 async function showPlainExport(drawing,allPins){
   const body=$("#expBody"); openSheet("#expSheet");
   allPins=allPins.filter(p=>p.id!=="temp"&&!p.deleted);
-  // 4.83 넣을 핀 거르기: 조치 상태·팀·업체·공종 (처음엔 지금 도면에서 보고 있는 그대로)
+  // 4.83 넣을 핀 필터: 조치 상태·팀·업체·공종 (처음엔 지금 도면에서 보고 있는 그대로)
   const sel=new Set([...teamFilter]), none=allPins.some(p=>!p.team);
   const [evs]=vfVals(allPins), EV={v:VF.v?new Set(VF.v):null,w:VF.w?new Set(VF.w):null};
   let ews=[]; const scopeW=()=>{ ews=vfVals(allPins.filter(p=>!EV.v||EV.v.has(vendorOf(p))))[1]; if(EV.w){ [...EV.w].forEach(x=>{ if(!ews.includes(x)) EV.w.delete(x); }); if(!EV.w.size) EV.w=null; } };
@@ -4768,7 +4768,7 @@ async function showExport(drawing,allPins,fromHome,only){   // 4.19 only: 핀 �
   // 4.19 원하는 핀만: 뺀 핀 id (처음엔 다 넣음, 핀 목록에서 골라 왔으면 고른 핀만)
   const excl=new Set(only?allPins.filter(p=>!only.has(p.id)).map(p=>p.id):[]); let pickOpen=!!only;
   if(only){ TEAMS_ALL.forEach(t=>sel.add(t[0])); sel.add(""); EV.v=null; EV.w=null; scopeW(); }
-  // 기간: 핀을 등록한 날짜로 거르기
+  // 기간: 핀을 등록한 날짜로 필터링
   const day0=t=>{ const d=new Date(t); d.setHours(0,0,0,0); return d.getTime(); }, ymd=t=>{ const d=new Date(t); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
   let per="all", pFrom=ymd(Math.min(...allPins.map(p=>p.created||Date.now()))), pTo=ymd(Date.now());
   const range=()=>{ const now=Date.now(); if(per==="today") return [day0(now),now+1];
@@ -5236,7 +5236,7 @@ const TOUR=[
   {t:"#cntDock",also:"#stMenu",rad:()=>vis("#stMenu")?20:0,box:()=>{ const u=["#cntDock","#stMenu"].map(vis).filter(Boolean).map(e=>e.getBoundingClientRect()); const q={left:Math.min(...u.map(k=>k.left)),top:Math.min(...u.map(k=>k.top)),right:Math.max(...u.map(k=>k.right)),bottom:Math.max(...u.map(k=>k.bottom))}; q.width=q.right-q.left; q.height=q.bottom-q.top; return q; },
     x:"<b>보기 핀</b>을 누르면 도면에 보일 핀을 <b>전체 · 조치 전 · 조치 후 · 기록</b>에서 고를 수 있어요. 직접 해 보세요.",next:1,pre:()=>{ T.st0=stFilter; },post:()=>{ stMenuClose(); if(stFilter!==T.st0){ stFilter=T.st0; try{ localStorage.setItem("stFilter",stFilter); }catch(_){} drawPins(); } }},   // 4.86 연습이 끝나면 원래 보던 핀으로
   {t:"#listBtn",x:"<b>목록</b>을 누르세요.",go:()=>sheetOpen("#listSheet")},
-  {t:"#listSheet",x:"찍은 핀이 모두 나와요. <b>미조치·조치완료·기록</b>, 팀으로 거를 수 있고, 핀을 누르면 그 위치로 이동해요.",next:1,post:()=>closeSheets()},
+  {t:"#listSheet",x:"찍은 핀이 모두 나와요. <b>미조치·조치완료·기록</b>, 팀으로 필터링할 수 있고, 핀을 누르면 그 위치로 이동해요.",next:1,post:()=>closeSheets()},
   {t:"#expBtn",x:"<b>내보내기</b>를 누르세요.",go:()=>sheetOpen("#actSheet")||sheetOpen("#expSheet")},
   {t:()=>$('#actSheet [data-v="pdf"]'),x:"<b>부분 캡처</b>는 도면 일부를 그림으로, <b>PDF 만들기</b>는 핀 표시 도면과 사진대지를 한 파일로 만들어요. <b>도면 PDF</b>는 사진대지 없이 도면만 내보내고, 넣을 핀을 조치 상태·팀·업체·공종으로 고를 수 있어요. <b>PDF 만들기</b>를 눌러 보세요.",go:()=>sheetOpen("#expSheet")},
   {t:"#expSheet",x:"보낼 <b>팀·업체·공종</b>을 고르고 <b>미리보기</b>로 먼저 확인할 수 있어요. 만들면, 핀 표시 도면 + <b>사진대지</b>(한 쪽에 핀 2개: 조치 전·후 사진, 내용, 위치도) PDF를 바로 보내거나 파일로 저장할 수 있어요.",next:1,post:()=>closeSheets()},
