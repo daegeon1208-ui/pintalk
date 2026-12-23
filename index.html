@@ -193,6 +193,15 @@ header{position:relative}
 .sw span::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:.15s}
 .sw input:checked+span{background:var(--done)}
 .sw input:checked+span::after{left:21px}
+/* 4.88 설정의 한 줄 스위치 (휴대폰 알림) */
+.exp button.ntog{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;margin:14px 0 2px;padding:4px 0;border:0;background:none;box-shadow:none;color:var(--ink);text-align:left;cursor:pointer}
+.ntog>span{flex:1;min-width:0}.ntog b{display:block;font-size:15.5px;font-weight:700}.ntog small{display:block;font-size:13px;font-weight:500;color:var(--sub);line-height:1.45;margin-top:2px;word-break:keep-all}
+.ntog i{position:relative;flex:none;width:50px;height:30px;border-radius:15px;background:#CBD5E1;transition:background .15s}
+.ntog i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+.ntog[aria-checked=true] i{background:var(--done)}.ntog[aria-checked=true] i::after{transform:translateX(20px)}
+.ntog:disabled{cursor:default;opacity:1}.ntog:disabled b{color:var(--sub)}.ntog:disabled i{opacity:.45}.ntog.warn small{color:#C2410C}
+.ntog.busy b{color:var(--ink)}.ntog.busy i{opacity:1}.ntog.busy i::after{transform:translateX(10px);background:conic-gradient(#fff 0 70%,#94A3B8 70% 100%);animation:ntspin .8s linear infinite}
+@keyframes ntspin{to{transform:translateX(10px) rotate(1turn)}}
 .capimg{width:100%;display:block;transform-origin:0 0}
 .capwrap{position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--line);margin:4px 0 6px;background:#fff}
 .capwrap.pen{touch-action:none}
@@ -981,7 +990,7 @@ i.lq>svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
   #pinSheet .grab{display:none}
 }
 /* 3.97 체험판: 서버가 필요한 버튼 숨김 */
-.try #cloudBtn,.try #noteBtn,.try #hTabs,.try #fbOpen,.try #pushBtn,.try #pushNote,.try #pwBox,.try #admBox,.try .srv{display:none!important}
+.try #cloudBtn,.try #noteBtn,.try #hTabs,.try #fbOpen,.try #pushBtn,.try #pwBox,.try #admBox,.try .srv{display:none!important}
 .try header::after{content:"체험판";order:5;flex:none;padding:2px 8px;border-radius:9px;background:#E31937;color:#fff;font-size:12px;font-weight:700}   /* 4.05 체험판 표시·설정은 오른쪽 위 */
 .try #home header h1{flex:1 1 auto;min-width:0}.try #helpBtn{order:6}
 /* 3.98 핀 목록 여러 개 골라 고치기 */
@@ -1304,9 +1313,7 @@ html[lang="en"] #pinSheet .prow{grid-template-columns:86px minmax(0,1fr)}   /* 4
     <div class="seg" id="setPh"><button data-v="0">대표 사진만</button><button data-v="1">사진 전부</button></div>
     <div class="setsub">저장 공간</div>
     <button class="sec" id="storeBtn">휴대폰 저장 공간 보기 · 정리</button>
-    <div class="setsub srv">휴대폰 알림 <small>내 핀 조치 완료·댓글·호출·협업 요청이 오면 휴대폰 알림으로</small></div>
-    <button class="sec" id="pushBtn">휴대폰 알림 켜기</button>
-    <p class="pwoff" id="pushNote"></p>
+    <button class="ntog" id="pushBtn" role="switch" aria-checked="false"><span><b>휴대폰 알림</b><small id="pushNote"></small></span><i></i></button>
     <div class="lbl">현장</div>
     <div class="setrow"><span>현장 이름</span><b id="siteTxt" style="text-align:right;max-width:65%;word-break:keep-all"></b></div>
     <button class="sec" id="listMgrBtn">팀·업체·공종 관리</button>
@@ -1319,6 +1326,7 @@ html[lang="en"] #pinSheet .prow{grid-template-columns:86px minmax(0,1fr)}   /* 4
     </div>
     <div id="admBox" hidden>
       <div class="lbl">관리자</div>
+      <a class="sec" id="admPage" href="admin/" target="_blank" rel="noopener">관리자 페이지 열기 (컴퓨터용)</a>
       <button class="sec" id="siteBtn">현장 이름 바꾸기</button>
       
       <button class="sec" id="userBtn">사용자 관리</button>
@@ -1385,7 +1393,7 @@ html[lang="en"] #pinSheet .prow{grid-template-columns:86px minmax(0,1fr)}   /* 4
 
 <script>
 "use strict";
-const APP_VER = "4.87";
+const APP_VER = "4.88";
 /* 3.97 체험판(/try/): 서버 없이 이 휴대폰에만 저장. 진짜 핀톡과 같은 주소(github.io)라서
    저장 공간이 섞이지 않게 도면 DB 이름을 따로 쓰고, localStorage 이름 앞에 "try:"를 붙인다 */
 const TRY=!!window.PINTALK_TRY;
@@ -5895,17 +5903,18 @@ async function pushRefresh(){   // 앱을 열 때: 켜 둔 기기는 토큰이 �
 function renderPush(){
   const b=$("#pushBtn"), n=$("#pushNote"); if(!b) return;
   const on=myPref("pushOn","0")==="1"&&pushCan()&&Notification.permission==="granted";
-  let note="", dis=false;
+  let note="내 핀 조치 완료·댓글·호출·협업 요청이 오면 휴대폰으로 알려 줘요", dis=false, warn=false;
   if(!cloudOn()){ note="로그인한 뒤에 켤 수 있어요."; dis=true; }
   else if(!PUSH_READY){ note="관리자가 '휴대폰 알림 서버 설정'을 마치면 켤 수 있어요."; dis=true; }
   else if(IOS&&!STANDALONE()){ note="아이폰은 Safari 공유 버튼 › '홈 화면에 추가'로 만든 핀톡 아이콘에서 켤 수 있어요 (iOS 16.4 이상)."; dis=true; }
   else if(!pushCan()){ note="이 브라우저는 휴대폰 알림을 지원하지 않아요."; dis=true; }
   else if(on) note="이 기기로 알림이 와요. 다른 기기에서도 각각 켜 주세요.";
-  else if("Notification" in window&&Notification.permission==="denied") note="알림이 막혀 있어요. 휴대폰 설정 › 알림 › 핀톡에서 허용해 주세요.";
-  b.textContent=on?"휴대폰 알림 끄기":"휴대폰 알림 켜기"; b.disabled=dis; n.textContent=note; n.hidden=!note;
+  else if("Notification" in window&&Notification.permission==="denied") note="알림이 막혀 있어요. 휴대폰 설정 › 알림 › 핀톡에서 허용해 주세요.", warn=true;
+  b.setAttribute("aria-checked",on); b.classList.toggle("warn",warn); b.classList.remove("busy"); b.disabled=dis; n.textContent=note;
 }
 $("#pushBtn").addEventListener("click",async()=>{
-  const b=$("#pushBtn"), on=myPref("pushOn","0")==="1"&&Notification.permission==="granted"; b.disabled=true;
+  const b=$("#pushBtn"), on=myPref("pushOn","0")==="1"&&Notification.permission==="granted"; b.disabled=true; b.classList.add("busy"); b.classList.remove("warn");
+  $("#pushNote").textContent=on?"끄는 중이에요":"켜는 중이에요. 휴대폰이 물어보면 ‘허용’을 눌러 주세요";
   try{ if(on){ await pushOff(); toast("휴대폰 알림을 껐어요",2500); } else { await pushOn(); toast("휴대폰 알림을 켰어요",2500); } }
   catch(e){ toast(OLD_SRV(e.message||String(e)),4500); }
   renderPush();
@@ -5928,7 +5937,7 @@ $("#pushAdmBtn").addEventListener("click",()=>{
     try{ const st={push:{cfg,vapid}}; if(key) st.pushKey=key; const j=await api({action:"saveSettings",settings:st}); applySettings(j.settings); sdClose(); toast(PUSH_READY?"저장했어요. 이제 설정 › 휴대폰 알림을 켤 수 있어요":"저장했지만 아직 준비가 안 됐어요",3500); }
     catch(e){ toast("저장하지 못했습니다: "+OLD_SRV(e.message),4500); b.disabled=false; } };
   $("#puTest").onclick=async()=>{ const b=$("#puTest"); b.disabled=true;
-    try{ const j=await api({action:"pushTest"}); toast(j.sent?`알림을 ${j.sent}개 기기로 보냈어요`:"알림을 켠 기기가 없어요. 먼저 설정 › 휴대폰 알림 켜기를 눌러 주세요",4000); }
+    try{ const j=await api({action:"pushTest"}); toast(j.sent?`알림을 ${j.sent}개 기기로 보냈어요`:"알림을 켠 기기가 없어요. 먼저 설정 › 휴대폰 알림을 켜 주세요",4000); }
     catch(e){ toast("보내지 못했습니다: "+OLD_SRV(e.message),5000); } b.disabled=false; };
 });
 /* 휴대폰 알림을 눌렀을 때: 열려 있던 앱은 서비스워커가 메시지로, 새로 열린 앱은 주소(?go=)로 알려 준다 */
@@ -5938,10 +5947,20 @@ function pushGo(go,pin,k){
   if(!$("#gate").hidden||!cloudOn()){ if(k<300) setTimeout(()=>pushGo(go,pin,k+1),1000); return; }
   closeSheets(); $("#noteBtn").click();
 }
+/* 4.88 관리자 페이지의 '앱에서 열기'(?open=도면&pin=핀): 알림 창을 거치지 않고 그 핀을 바로 연다. 아직 받지 않은 도면이면 받은 뒤에 연다 */
+async function openFromAdmin(id,pin){
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  for(let k=0;k<300&&(!$("#gate").hidden||!cloudOn());k++) await wait(1000);
+  if(!cloudOn()) return;
+  try{ await syncDrawings(); }catch(e){}
+  if(!await dbGet("drawings",id)){ await goNote(id,pin); for(let k=0;k<240&&!await dbGet("drawings",id);k++) await wait(500); if(!await dbGet("drawings",id)) return; await wait(800); }
+  await goNote(id,pin);
+}
 if("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message",e=>{ const d=e.data||{};
   if(d.type==="push"&&cloudOn()) api({action:"notes"}).then(j=>setNotes(j.notes)).catch(()=>{});
   if(d.type==="go") pushGo(d.go,d.pin); });
 { const q=new URLSearchParams(location.search);
+  if(q.has("open")){ const id=q.get("open"), pin=q.get("pin"); try{history.replaceState(null,"",location.pathname+location.hash);}catch(e){} setTimeout(()=>openFromAdmin(id,pin),700); }
   if(q.has("go")){ const go=q.get("go"), pin=q.get("pin"); try{history.replaceState(null,"",location.pathname+location.hash);}catch(e){}
     setTimeout(async()=>{ try{ await syncDrawings(); }catch(e){} pushGo(go,pin); },700); } }
 setTimeout(()=>{ renderPush(); pushRefresh().catch(e=>console.log("push",e)); },2500);
