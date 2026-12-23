@@ -1084,8 +1084,8 @@ html[lang="en"] #pinSheet .prow{grid-template-columns:86px minmax(0,1fr)}   /* 4
       <label class="lbl" for="gName">이름</label>
       <input class="inp" id="gName" autocomplete="username" placeholder="예: 김ㅇㅇ">
       <label class="lbl" for="gPw">비밀번호</label>
-      <input class="inp" id="gPw" type="password" autocomplete="current-password" placeholder="4자 이상">
-      <label class="sw" style="margin-top:12px"><input type="checkbox" id="gRemember" checked><span></span>비밀번호 기억하기</label>
+      <input class="inp" id="gPw" type="password" autocomplete="current-password" placeholder="비밀번호">
+      <label class="sw" style="margin-top:12px"><input type="checkbox" id="gRemember" checked><span></span>로그인 유지</label>
       <p class="gtip" id="gTip2" hidden style="margin:10px 0 0">자동 연결 링크로 서버가 연결됐어요. 이름과 비밀번호를 넣어 주세요.</p>
       <p class="gmsg" id="gMsg2"></p>
       <button class="gbtn" id="gLogin">로그인</button>
@@ -1097,7 +1097,7 @@ html[lang="en"] #pinSheet .prow{grid-template-columns:86px minmax(0,1fr)}   /* 4
       <label class="lbl" for="jName">이름 <small>· 현장에서 부르는 실명</small></label>
       <input class="inp" id="jName" autocomplete="username" placeholder="예: 김ㅇㅇ">
       <label class="lbl" for="jPw">비밀번호</label>
-      <input class="inp" id="jPw" type="password" autocomplete="new-password" placeholder="4자 이상">
+      <input class="inp" id="jPw" type="password" autocomplete="new-password" placeholder="8자 이상">
       <label class="lbl" for="jPw2">비밀번호 확인</label>
       <input class="inp" id="jPw2" type="password" autocomplete="new-password" placeholder="한 번 더">
       <label class="lbl">내 팀 <small>· 새 핀을 찍을 때 먼저 골라져요</small></label>
@@ -1230,7 +1230,7 @@ html[lang="en"] #pinSheet .prow{grid-template-columns:86px minmax(0,1fr)}   /* 4
     <p id="cMsg" style="font-weight:700;min-height:1.4em;margin-top:10px"></p>
     <button id="cOn">로그인하기</button>
     <button id="cLink" class="sec" hidden>자동 연결 링크 보내기</button>
-    <p id="cLinkTip" hidden style="margin-top:6px;font-size:13px;color:var(--sub)">이 링크를 받은 사람은 링크를 한 번 열고 이름과 자기 비밀번호만 넣으면 연결됩니다. PIN이 들어 있으니 함께 쓸 사람에게만 보내 주세요.</p>
+    <p id="cLinkTip" hidden style="margin-top:6px;font-size:13px;color:var(--sub)">이 링크를 받은 사람은 링크를 한 번 열고 이름과 자기 비밀번호만 넣으면 연결됩니다. 링크는 7일 동안 쓸 수 있어요. 처음 가입하는 사람은 관리자가 승인해야 들어올 수 있어요.</p>
     <button id="cOff" class="sec" hidden>로그아웃</button>
   </div>
 </div>
@@ -1322,6 +1322,8 @@ html[lang="en"] #pinSheet .prow{grid-template-columns:86px minmax(0,1fr)}   /* 4
       <button class="sec" id="siteBtn">현장 이름 바꾸기</button>
       
       <button class="sec" id="userBtn">사용자 관리</button>
+      <button class="sec" id="pinBtn">PIN 바꾸기</button>
+      <p class="sdnote" id="pinWeakNote" hidden style="color:#C2410C">지금 PIN이 6자보다 짧아요. 새 PIN으로 바꿔 주세요. 로그인되어 있는 사람은 그대로 쓸 수 있어요.</p>
       <button class="sec" id="pushAdmBtn">휴대폰 알림 서버 설정</button>
       <button id="tourAllBtn" class="sec">모든 사용자에게 따라하기 알림 보내기</button>
       <button id="demoBtn" class="sec">테스트 도면 만들기 (개인 도면 · 핀 50개)</button>
@@ -1359,7 +1361,7 @@ html[lang="en"] #pinSheet .prow{grid-template-columns:86px minmax(0,1fr)}   /* 4
         </div>
         <div id="pwStep2" hidden>
           <p class="pwstep ok">✓ 확인됐어요. 2. 새 비밀번호를 넣어 주세요</p>
-          <input class="inp" id="pwNew" type="password" autocomplete="new-password" placeholder="새 비밀번호 (4자 이상)">
+          <input class="inp" id="pwNew" type="password" autocomplete="new-password" placeholder="새 비밀번호 (8자 이상)">
           <input class="inp" id="pwNew2" type="password" autocomplete="new-password" placeholder="새 비밀번호 확인">
           <button class="pwbtn" id="pwGo">비밀번호 바꾸기</button>
         </div>
@@ -1383,7 +1385,7 @@ html[lang="en"] #pinSheet .prow{grid-template-columns:86px minmax(0,1fr)}   /* 4
 
 <script>
 "use strict";
-const APP_VER = "4.84";
+const APP_VER = "4.85";
 /* 3.97 체험판(/try/): 서버 없이 이 휴대폰에만 저장. 진짜 핀톡과 같은 주소(github.io)라서
    저장 공간이 섞이지 않게 도면 DB 이름을 따로 쓰고, localStorage 이름 앞에 "try:"를 붙인다 */
 const TRY=!!window.PINTALK_TRY;
@@ -1496,7 +1498,7 @@ $("#helpBtn").addEventListener("click",()=>{
   $("#pwOff").textContent=!on?"로그인한 뒤에 바꿀 수 있어요.":"";
   ["#pwCur","#pwNew","#pwNew2"].forEach(x=>$(x).value=""); $("#pwMsg").textContent="";
   if(on&&cloud.admin&&asUser){ $("#pwOff").hidden=false; $("#pwOpen").hidden=true; $("#pwOff").textContent="테스트 계정에서는 바꿀 수 없어요. 관리자로 돌아간 뒤 바꿔 주세요."; }
-  $("#admBox").hidden=!(on&&cloud.admin&&!asUser);
+  $("#admBox").hidden=!(on&&cloud.admin&&!asUser); $("#pinWeakNote").hidden=!pinWeak;
   renderPrefs();
   openSheet("#helpSheet");
 });
@@ -1887,21 +1889,37 @@ $("#listMgrBtn").addEventListener("click",()=>listMgr("t"));
 $("#userBtn").addEventListener("click",async()=>{
   sdOpen("사용자 관리","<p class='sdnote'>불러오는 중…</p>");
   let users=[];
-  const draw=()=>{ $("#sdBody").innerHTML=`<p class="sdnote">가입한 사람 ${users.length}명. 비밀번호를 잊은 사람은 초기화하면 6자리 임시 비밀번호가 나와요. 그 사람에게 알려 주고, 로그인 뒤 ⚙️ 설정에서 바꾸게 해 주세요.</p>`+
-    users.map(u=>`<div class="urow2"><div class="un"><b>${esc(u.name)}${u.name===cloud.name?" (나)":""}</b><small>가입 ${u.created?fmtDate(u.created).slice(0,10):"-"} · 최근 로그인 ${u.lastLogin?fmtDate(u.lastLogin).slice(2,16):"-"}</small></div>
+  const draw=()=>{ $("#sdBody").innerHTML=`<p class="sdnote">가입한 사람 ${users.filter(u=>!u.wait).length}명. 비밀번호를 잊은 사람은 초기화하면 임시 비밀번호가 나와요. 그 사람에게 알려 주고, 로그인 뒤 ⚙️ 설정에서 바꾸게 해 주세요.</p>`+
+    users.filter(u=>u.wait).map(u=>`<div class="urow2"><div class="un"><b>${esc(u.name)}</b><small>가입 신청 ${fmtDate(u.created).slice(2,16)} · 승인 전에는 로그인할 수 없어요</small></div>
+      <button class="on" data-apv="${esc(u.name)}">승인</button><button data-rej="${esc(u.name)}">거절</button></div>`).join("")+
+    users.filter(u=>!u.wait).map(u=>`<div class="urow2"><div class="un"><b>${esc(u.name)}${u.name===cloud.name?" (나)":""}</b><small>가입 ${u.created?fmtDate(u.created).slice(0,10):"-"} · 최근 로그인 ${u.lastLogin?fmtDate(u.lastLogin).slice(2,16):"-"}</small></div>
       <button class="${u.admin?"on":""}" data-adm="${esc(u.name)}">${u.admin?"관리자":"일반"}</button><button data-rst="${esc(u.name)}">비밀번호 초기화</button></div>`).join(""); };
   try{ users=(await api({action:"userList"})).users; draw(); }
   catch(e){ $("#sdBody").innerHTML=`<p class="sdnote">${/알 수 없는 요청/.test(e.message)?"서버가 아직 예전 코드예요. 몇 분 뒤에 다시 해 주세요.":"불러오지 못했습니다: "+esc(e.message)}</p>`; return; }
-  $("#sdBody").onclick=async e=>{ const a=e.target.closest("[data-adm]"), r=e.target.closest("[data-rst]");
+  $("#sdBody").onclick=async e=>{ const a=e.target.closest("[data-adm]"), r=e.target.closest("[data-rst]"), ap=e.target.closest("[data-apv],[data-rej]");
+    if(ap){ const ok=!!ap.dataset.apv, nm=ap.dataset.apv||ap.dataset.rej;
+      if(!ok&&!confirm(`${nm}님의 가입 신청을 거절할까요?`)) return;
+      try{ users=(await api({action:"approveUser",name:nm,ok})).users; draw(); toast(ok?`${nm}님의 가입을 승인했어요`:"가입 신청을 거절했어요",2500); }catch(err){ toast("바꾸지 못했습니다: "+err.message,4000); }
+      return; }
     if(a){ const u=users.find(x=>x.name===a.dataset.adm); if(!u) return;
       if(!confirm(u.admin?`${u.name}님을 일반 사용자로 바꿀까요?`:`${u.name}님을 관리자로 지정할까요? 관리자는 모든 핀을 고치고 지울 수 있어요.`)) return;
       try{ users=(await api({action:"setAdmin",name:u.name,admin:!u.admin})).users; draw(); }catch(err){ toast("바꾸지 못했습니다: "+err.message,4000); } }
     if(r){ if(!confirm(`${r.dataset.rst}님의 비밀번호를 초기화할까요? 지금 비밀번호로는 더 이상 로그인할 수 없어요.`)) return;
       try{ const j=await api({action:"resetPw",name:r.dataset.rst}); 
-        if(r.dataset.rst===cloud.name){ cloud.pw=j.temp; saveCloud(); }
+        if(r.dataset.rst===cloud.name){ if(j.tok) cloud.tok=j.tok; else cloud.pw=j.temp; saveCloud(); }
         $("#sdBody").insertAdjacentHTML("afterbegin",`<p class="sdnote" style="background:#FCE4E7;color:var(--ink);padding:10px 12px;border-radius:12px"><b>${esc(r.dataset.rst)}</b>님 임시 비밀번호: <b style="font-size:18px;letter-spacing:2px">${j.temp}</b><br>이 번호를 알려 주세요. 이 창을 닫으면 다시 볼 수 없어요.</p>`); }
       catch(err){ toast("초기화하지 못했습니다: "+err.message,4000); } }
   };
+});
+/* 관리자: 팀 PIN 바꾸기 (4.85). 로그인된 기기는 토큰을 쓰므로 끊기지 않고, 예전 PIN과 예전 링크·QR로는 새로 들어올 수 없다 */
+$("#pinBtn").addEventListener("click",()=>{
+  sdOpen("PIN 바꾸기",`<p class="sdnote">새로 가입하거나 다시 로그인할 때 쓰는 팀 PIN이에요. 바꾸면 예전 PIN과 예전에 만든 연결 링크·QR은 쓸 수 없어요. 지금 로그인되어 있는 기기는 그대로 쓸 수 있어요.</p>
+    <input class="inp" id="npA" autocomplete="off" placeholder="새 PIN (6자 이상)"><p class="gmsg" id="npMsg"></p><button class="pwbtn" id="npGo">바꾸기</button>`);
+  $("#npGo").onclick=async()=>{ const v=$("#npA").value.trim(), m=t=>$("#npMsg").textContent=t;
+    if(v.length<6) return m("PIN은 6자 이상으로 해 주세요.");
+    $("#npGo").disabled=true; m("바꾸는 중…");
+    try{ await api({action:"setPin",newPin:v}); pinWeak=false; $("#pinWeakNote").hidden=true; document.getElementById("setDlg").hidden=true; toast("PIN을 바꿨어요. 새로 들어올 사람에게는 새 PIN이나 연결 링크를 보내 주세요",4500); }
+    catch(e){ m(/알 수 없는 요청/.test(e.message)?"서버가 아직 예전 코드예요. 몇 분 뒤에 다시 해 주세요.":"바꾸지 못했습니다: "+e.message); $("#npGo").disabled=false; } };
 });
 let pwOk="";   // 확인을 마친 지금 비밀번호
 function pwDlg(open){
@@ -1912,7 +1930,7 @@ function pwDlg(open){
 $("#pwOpen").addEventListener("click",()=>pwDlg(true));
 $("#pwX").addEventListener("click",()=>pwDlg(false));
 $("#pwDlg").addEventListener("click",e=>{ if(e.target.id==="pwDlg") pwDlg(false); });
-const pwPost=body=>fetch(cloud.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({pin:cloud.pin,user:cloud.name},body)),redirect:"follow"}).then(r=>r.json());
+const pwPost=body=>fetch(cloud.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign(cred(cloud),{wantTok:!!cloud.tok},body)),redirect:"follow"}).then(r=>r.json());
 $("#pwCheck").addEventListener("click",async()=>{
   const cur=$("#pwCur").value, m=t=>$("#pwMsg").textContent=t;
   if(!cur){ m("지금 비밀번호를 넣어 주세요."); return; }
@@ -1927,13 +1945,13 @@ $("#pwCur").addEventListener("keydown",e=>{ if(e.key==="Enter") $("#pwCheck").cl
 $("#pwGo").addEventListener("click",async()=>{
   const cur=pwOk, a=$("#pwNew").value, b=$("#pwNew2").value, m=t=>$("#pwMsg").textContent=t;
   if(!cur){ pwDlg(true); return; }
-  if(a.length<4){ m("새 비밀번호는 4자 이상으로 해 주세요."); return; }
+  if(a.length<8){ m("새 비밀번호는 8자 이상으로 해 주세요."); return; }
   if(a!==b){ m("새 비밀번호와 확인이 서로 다릅니다. 다시 넣어 주세요."); $("#pwNew2").value=""; $("#pwNew2").focus(); return; }
   if(a===cur){ m("지금 비밀번호와 다른 비밀번호를 넣어 주세요."); return; }
   m("바꾸는 중…"); $("#pwGo").disabled=true;
   try{
     const j=await pwPost({pw:cur,action:"changePw",newPw:a}); if(!j.ok) throw new Error(j.error||"실패");
-    cloud.pw=a; saveCloud(); pwDlg(false); toast("비밀번호를 바꿨어요",2500);
+    if(j.tok) cloud.tok=j.tok; else cloud.pw=a; saveCloud(); pwDlg(false); toast("비밀번호를 바꿨어요. 다른 기기에서는 다시 로그인해야 해요",3500);
   }catch(e){ m(/비밀번호가 맞지/.test(e.message)?"지금 비밀번호가 맞지 않습니다. 처음부터 다시 해 주세요.":/알 수 없는 요청/.test(e.message)?"서버가 아직 예전 코드예요. 몇 분 뒤에 다시 해 주세요.":"바꾸지 못했습니다: "+e.message); }
   finally{ $("#pwGo").disabled=false; }
 });
@@ -2178,7 +2196,7 @@ async function importFile(f,priv,cnt){
     src=await fileToPdf(f,t=>toast(t,120000));
     await loadPdfjs();
     const buf=src.data;
-    const pdf=await pdfjsLib.getDocument({data:buf.slice(0)}).promise;
+    const pdf=await pdfjsLib.getDocument({data:buf.slice(0),isEvalSupported:false}).promise;
     const id=uid(), now=Date.now();
     await dbPut("files",{id,data:buf});
     const pn=await pdfPageNames(pdf);
@@ -2305,17 +2323,32 @@ function chooseAction(title,items,opt){
 }
 
 /* ---------- 공유 (시트·드라이브) ---------- */
-/* 연결 정보: URL·팀 PIN·이름은 늘 저장, 개인 비밀번호는 '기억하기'를 켰을 때만 저장(끄면 앱을 닫을 때까지만) */
-let cloud={url:"",pin:"",name:"",pw:"",remember:false,admin:false};
+/* 4.85 연결 정보: 비밀번호와 PIN은 휴대폰에 저장하지 않는다. 로그인하면 서버가 준 토큰(tok)만 저장한다
+   ('로그인 유지'를 끄면 창을 닫을 때까지만). pin·inv(초대 번호)는 로그인하기 전까지만 메모리에 둔다 */
+let cloud={url:"",pin:"",inv:"",name:"",pw:"",tok:"",remember:false,admin:false};
 try{cloud=Object.assign(cloud,JSON.parse(localStorage.getItem("pinsCloud")||"{}"));}catch(e){}
-if(!cloud.pw){ try{ cloud.pw=sessionStorage.getItem("pinsPw")||""; }catch(e){} }
+if(!cloud.tok){ try{ cloud.tok=sessionStorage.getItem("pinsTok")||""; }catch(e){} }
+if(!cloud.pw&&!cloud.tok){ try{ cloud.pw=sessionStorage.getItem("pinsPw")||""; }catch(e){} }
 function saveCloud(){
-  const o={...cloud}; if(!o.remember) o.pw="";
+  if(cloud.tok){ cloud.pw=""; cloud.pin=""; cloud.inv=""; }
+  const o={...cloud,pw:"",pin:""}; if(!o.remember) o.tok="";
+  if(cloud.pw&&cloud.old){ o.pw=cloud.remember?cloud.pw:""; o.pin=cloud.pin; }   // 예전 버전에서 저장한 비밀번호: 토큰으로 바꿀 때까지만 그대로 둔다
+  else delete o.old;
   try{ localStorage.setItem("pinsCloud",JSON.stringify(o)); }catch(e){}
-  try{ if(cloud.pw&&!cloud.remember) sessionStorage.setItem("pinsPw",cloud.pw); else sessionStorage.removeItem("pinsPw"); }catch(e){}
+  try{ if(cloud.tok&&!cloud.remember) sessionStorage.setItem("pinsTok",cloud.tok); else sessionStorage.removeItem("pinsTok"); if(!cloud.old) sessionStorage.removeItem("pinsPw"); }catch(e){}
 }
-const cloudSet=()=>!!(cloud.url&&cloud.pin);           // 연결 설정은 있음
-const cloudOn=()=>cloudSet()&&!!(cloud.name&&cloud.pw);   // 로그인까지 됨
+if(cloud.pw&&cloud.pin&&!cloud.tok) cloud.old=true;
+const cloudSet=()=>!!(cloud.url&&(cloud.pin||cloud.inv||cloud.tok));           // 연결 설정은 있음
+const cloudOn=()=>cloudSet()&&!!(cloud.name&&(cloud.tok||cloud.old));   // 로그인까지 됨
+/* 서버에 자격을 보여 주는 부분: 토큰이 있으면 토큰만 */
+const cred=c=>c.tok?{tok:c.tok}:{pin:c.pin||undefined,inv:c.inv||undefined,user:c.name,pw:c.pw};
+/* 예전 버전에서 저장해 둔 비밀번호를 한 번만 토큰으로 바꾸고 지운다. 인터넷이 안 되면 다음에 다시 */
+let upTok=null;
+function upgradeLogin(){ if(!cloud.old||!cloud.pw) return Promise.resolve();
+  return upTok=upTok||(async()=>{ try{
+    const j=await fetch(cloud.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...cred(cloud),action:"login",wantTok:true}),redirect:"follow"}).then(r=>r.json());
+    if(j.ok&&j.tok){ cloud.tok=j.tok; delete cloud.old; saveCloud(); }
+  }catch(e){} finally{ upTok=null; } })(); }
 /* 관리자가 '일반 사용자 모드'를 켜면 앱과 서버 모두 관리자가 아닌 사람처럼 다룬다 */
 let asUser=false; try{ asUser=localStorage.getItem("pinsAsUser")==="1"; }catch(e){}
 const isAdmin=()=>!!cloud.admin&&!asUser;
@@ -2327,10 +2360,13 @@ function renderMode(){
   $("#asUserBar").hidden=!(cloudOn()&&cloud.admin&&asUser);
   $("#asUserTxt").textContent=`임시 테스트 계정 「${myName()}」(으)로 쓰는 중이에요. 여기서 찍은 핀·조치완료·알림은 이 계정 이름으로 남아요.`;
 }
+let pinWeak=false;   // 관리자: 지금 PIN이 6자보다 짧음
 async function api(body,onRecv){
   const did=body.drawingId||(body.item&&body.item.drawingId)||body.id;   // 잠긴 도면이면 넣어 둔 도면 비밀번호를 함께 보낸다
   if(did&&lockPws[did]&&body.lockPw===undefined) body={...body,lockPw:lockPws[did]};
-  const r=await fetch(cloud.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({pin:cloud.pin,user:cloud.name,pw:cloud.pw},asUser?{asUser:true}:{},body)),redirect:"follow"});
+  if(cloud.old) await upgradeLogin();
+  const sent=cloud.tok;
+  const r=await fetch(cloud.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign(cred(cloud),asUser?{asUser:true}:{},body)),redirect:"follow"});
   let j; try{
     if(onRecv&&r.body&&r.body.getReader&&window.TextDecoder){   // 받은 만큼 알려 준다 (도면 받기 %)
       const rd=r.body.getReader(), dec=new TextDecoder(), parts=[]; let got=0;
@@ -2343,8 +2379,9 @@ async function api(body,onRecv){
       if(did&&lockPws[did]&&!body.unlockTry){ delete lockPws[did]; saveLockPws(); }
       const e=new Error(j.error.slice(8)); e.locked=true; throw e;
     }
-    if(/비밀번호가 맞지|등록되지 않은|로그인이 필요/.test(j.error||"")) needLogin(j.error); throw new Error(j.error||"서버 오류"); }
+    if(/비밀번호가 맞지|등록되지 않은|로그인이 필요|PIN이 맞지|승인을 기다/.test(j.error||"")&&sent===cloud.tok) needLogin(j.error); throw new Error(j.error||"서버 오류"); }
   if(j.me&&!j.me.asUser&&j.me.admin!==cloud.admin){ cloud.admin=j.me.admin; saveCloud(); renderMode(); }
+  if(j.me&&j.me.admin) pinWeak=!!j.me.pinWeak;
   return j;
 }
 /* ---------- 도면 받기 % ----------
@@ -2383,13 +2420,14 @@ async function fetchDrawingFile0(d,msg){
 }
 /* ---------- 도면 비밀번호 ----------
    도면을 올린 사람(또는 관리자)이 도면마다 비밀번호를 건다. 서버가 막으므로 비밀번호 없이는 도면 파일·핀을 받을 수 없다.
-   한 번 맞힌 비밀번호는 이 휴대폰에 넣어 두고(비밀번호 기억하기를 끄면 창을 닫을 때까지만), 바뀌면 다시 묻는다. */
+   한 번 맞힌 비밀번호는 창을 닫을 때까지만 기억하고(4.85, 휴대폰에 저장하지 않음), 바뀌면 다시 묻는다. */
 let lockPws={};
 try{ lockPws=JSON.parse(localStorage.getItem("pinsLockPw")||sessionStorage.getItem("pinsLockPw")||"{}")||{}; }catch(e){}
 function saveLockPws(){
   const s=JSON.stringify(lockPws);
-  try{ if(cloud.remember){ localStorage.setItem("pinsLockPw",s); sessionStorage.removeItem("pinsLockPw"); } else { sessionStorage.setItem("pinsLockPw",s); localStorage.removeItem("pinsLockPw"); } }catch(e){}
+  try{ sessionStorage.setItem("pinsLockPw",s); localStorage.removeItem("pinsLockPw"); }catch(e){}
 }
+try{ if(localStorage.getItem("pinsLockPw")) saveLockPws(); }catch(e){}   // 예전 버전이 저장해 둔 것은 지운다
 const lockMine=d=>cloudOn()&&(isAdmin()||(!!d.by&&d.by===myName()));
 /* 협업 도면의 이름 바꾸기·쪽 편집·복사·삭제는 올린 사람과 관리자만 (개인·연습 도면은 누구나) */
 const canEditD=d=>!!(d&&(d.sample||d.private||!d.cloud||lockMine(d)));
@@ -2464,9 +2502,9 @@ async function lockMenu(d){
 }
 /* 비밀번호가 바뀌었거나 지워졌으면 로그인 창을 다시 연다 */
 function needLogin(msg){
-  if(!cloud.pw) return; cloud.pw=""; saveCloud(); setSync(""," "); closeSheets();
+  if(!cloud.pw&&!cloud.tok) return; cloud.pw=""; cloud.tok=""; delete cloud.old; if(/PIN이/.test(msg||"")) cloud.pin=""; saveCloud(); setSync(""," "); closeSheets();
   if(!$("#viewer").hidden) $("#viewer").hidden=true;
-  showGate(2,(msg||"")+" 다시 로그인해 주세요.");
+  showGate(cloudSet()?2:1,(msg||"")+" 다시 로그인해 주세요.");
 }
 /* 다른 사람의 핀은 관리자만 고칠 수 있다(공유 중인 도면에서만). 남의 핀은 조치완료만 바꿀 수 있다 */
 function canEdit(p){
@@ -2664,7 +2702,7 @@ async function ensurePhoto(p,x,full){
   if(x.data&&(!full||!x.sz)) return true;
   if(!x.id||!cloudOn()) return !!x.data;
   const size=full?0:(QSET[myPref("photoQ","normal")]||QSET.normal)[0];
-  try{ const j=await api({action:"photo",id:x.id,size}); x.data=b64ToBuf(j.data); x.type="image/jpeg"; x.sz=+j.sz||0;
+  try{ const j=await api({action:"photo",id:x.id,drawingId:p.drawingId,size}); x.data=b64ToBuf(j.data); x.type="image/jpeg"; x.sz=+j.sz||0;
     const cur=await dbGet("pins",p.id); if(cur){ const c=[...cur.photos,...(cur.donePhotos||[])].find(y=>y.id===x.id); if(c){c.data=x.data;c.type=x.type;c.sz=x.sz||undefined;} await dbPut("pins",cur); }
     return true; }catch(e){ return !!x.data; }
 }
@@ -2676,10 +2714,11 @@ function openCloudSheet(){
   openSheet("#cloudSheet");
 }
 $("#cloudBtn").addEventListener("click",openCloudSheet);
-/* 자동 연결 링크: 주소 뒤 #c=… 에 URL·PIN을 담아 한 번 열면 이 휴대폰에 저장된다 */
-function inviteLink(){ return location.origin+location.pathname+"#c="+encodeURIComponent(btoa(JSON.stringify({u:cloud.url,p:cloud.pin}))); }
+/* 자동 연결 링크: 주소 뒤 #c=… 에 서버 주소와 7일짜리 초대 번호를 담는다 (4.85부터 PIN은 넣지 않는다. 예전 링크·QR의 PIN은 읽어 준다) */
+const inviteLink=inv=>location.origin+location.pathname+"#c="+encodeURIComponent(btoa(JSON.stringify({u:cloud.url,i:inv})));
 $("#cLink").addEventListener("click",async()=>{
-  const link=inviteLink();
+  const b=$("#cLink"); let link; b.disabled=true;
+  try{ link=inviteLink((await api({action:"mkInvite"})).inv); }catch(e){ toast("링크를 만들지 못했습니다: "+e.message,4000); return; } finally{ b.disabled=false; }
   try{ if(navigator.share){ await navigator.share({title:"핀톡",text:"핀톡 앱 자동 연결 링크",url:link}); return; } }catch(e){ if(e&&e.name==="AbortError") return; }
   try{ await navigator.clipboard.writeText(link); toast("링크를 복사했습니다"); }catch(e){ prompt("링크를 복사해 주세요",link); }
 });
@@ -2687,43 +2726,64 @@ function readInvite(){
   const m=/[#&]c=([^&]+)/.exec(location.hash||""); if(!m) return false;
   history.replaceState(null,"",location.pathname+location.search);
   let o; try{ o=JSON.parse(atob(decodeURIComponent(m[1]))); }catch(e){ toast("자동 연결 링크가 올바르지 않습니다",3000); return false; }
-  if(!o||!/^https:\/\/script\.google\.com\//.test(o.u||"")||!o.p) return false;
-  if(cloudOn()&&cloud.url===o.u&&cloud.pin===o.p) return false;   // 이미 같은 곳에 연결됨
-  if(cloud.url!==o.u||cloud.pin!==o.p){ cloud.url=o.u; cloud.pin=o.p; cloud.pw=""; cloud.admin=false; saveCloud(); }
+  if(!o||!/^https:\/\/script\.google\.com\//.test(o.u||"")||!(o.p||o.i)) return false;
+  if(cloudOn()&&cloud.url===o.u) return false;   // 이미 같은 곳에 연결됨
+  cloud.url=o.u; cloud.pin=String(o.p||""); cloud.inv=String(o.i||""); cloud.pw=""; cloud.tok=""; delete cloud.old; cloud.admin=false; saveCloud();
   closeSheets(); showGate(2,"");
   $("#gTip2").hidden=false;
   return true;
+}
+/* 로그인·가입 요청: 틀려도 로그인 창을 새로 열지 않게 api()를 거치지 않는다 */
+async function loginCall(more){
+  const r=await fetch(cloud.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...cred({...cloud,tok:""}),action:"login",wantTok:true,...more}),redirect:"follow"});
+  let j; try{ j=await r.json(); }catch(e){ throw new Error("서버 응답을 읽지 못했습니다"); }
+  if(!j.ok) throw new Error(j.error||"서버 오류"); return j;
 }
 /* 로그인: 성공하면 true. msg로 진행·오류 문구를 보여 준다 */
 async function loginAs(nw,msg){
   const old={...cloud};
   if(!/^https:\/\/script\.google\.com\//.test(nw.url)){ msg("서버 주소가 맞지 않습니다. 관리자에게 받은 주소를 그대로 넣어 주세요."); return false; }
-  if(!nw.pin||!nw.name){ msg("PIN과 이름을 넣어 주세요."); return false; }
+  if(!(nw.pin||nw.inv)){ showGate(1,"팀 PIN을 넣어 주세요."); return false; }
+  if(!nw.name){ msg("이름을 넣어 주세요."); return false; }
   if(nw.pw.length<4){ msg("비밀번호를 4자 이상으로 넣어 주세요."); return false; }
-  msg("로그인하는 중…"); cloud={...nw,admin:false};
+  msg("로그인하는 중…"); cloud={...nw,tok:"",admin:false};
   let j;
   try{
-    j=await api({action:"login"});
+    j=await loginCall();
     if(j.newUser){ cloud=old; msg(`'${nw.name}'(은)는 가입되지 않은 이름이에요. 이름을 확인하거나 아래 '회원가입'을 눌러 주세요.`); return false; }
   }catch(err){
     cloud=old;
-    msg(/PIN이/.test(err.message)?"팀 PIN이 맞지 않습니다. 관리자에게 받은 PIN을 넣어 주세요."
-      :/비밀번호|이름|4자/.test(err.message)?err.message
+    if(/PIN이 맞지|링크의 기간/.test(err.message)){ cloud.pin=cloud.inv=""; showGate(1,err.message); return false; }
+    msg(/비밀번호|이름|4자|승인|막혔/.test(err.message)?err.message
       :/알 수 없는 요청/.test(err.message)?"공유 서버가 예전 코드입니다. 관리자에게 서버 업데이트를 요청해 주세요."
       :"연결하지 못했습니다. 인터넷과 서버 주소를 확인해 주세요.");
     return false;
   }
+  cloud.tok=j.tok||""; if(!j.tok) cloud.old=true;   // 서버가 예전 코드면 예전 방식으로
   cloud.admin=!!(j.me&&j.me.admin); saveCloud(); renderMode();
   msg((j.created?"새로 등록했습니다.":"로그인했습니다.")+(cloud.admin?" 관리자입니다.":""));
   return true;
 }
 $("#cOn").addEventListener("click",()=>{ closeSheets(); showGate(cloudSet()?2:1); });
-$("#cOff").addEventListener("click",()=>{
-  if(!confirm("로그아웃할까요? 이 휴대폰의 도면과 핀은 그대로 남고, 다시 로그인하면 이어서 공유합니다.")) return;
-  pushOff().catch(()=>{});   // 3.95 로그아웃한 기기로는 알림을 보내지 않는다
-  cloud.pw=""; cloud.admin=false; saveCloud(); lockPws={}; saveLockPws();   // 넣어 둔 도면 비밀번호도 지운다
-  remoteOnly=[]; notes=[]; setSync("",""); closeSheets(); renderHome(); renderMode(); showGate(2);
+$("#cOff").addEventListener("click",async()=>{
+  const how=await chooseAction("로그아웃",[["keep","로그아웃만","이 휴대폰의 도면과 핀은 그대로 남아요. 다시 로그인하면 이어서 공유해요","lock"],["wipe","협업 도면까지 지우고 로그아웃","서버에 올라간 협업 도면·핀·사진을 이 휴대폰에서 지워요. 서버 자료는 그대로예요","people"]]); if(!how) return;
+  toast("로그아웃하는 중…",60000);
+  let left=0; if(how==="wipe") left=await wipeShared();
+  await pushOff().catch(()=>{});   // 3.95 로그아웃한 기기로는 알림을 보내지 않는다
+  if(cloud.tok) try{ await fetch(cloud.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({tok:cloud.tok,action:"logout"})}); }catch(e){}   // 서버에서도 토큰을 없앤다
+  toast(left?`아직 서버에 안 올라간 핀이 있는 도면 ${left}개는 남겨 뒀어요`:"로그아웃했어요",3500);
+  cloud.pw=""; cloud.tok=""; cloud.pin=""; cloud.inv=""; delete cloud.old; cloud.admin=false; saveCloud(); lockPws={}; saveLockPws();   // 넣어 둔 도면 비밀번호도 지운다
+  remoteOnly=[]; notes=[]; setSync("",""); closeSheets(); renderHome(); renderMode(); showGate(1);
 });
+/* 서버에 올라간 협업 도면을 이 휴대폰에서 지운다. 아직 안 보낸 핀이 있는 도면은 남기고 그 수를 돌려준다 */
+async function wipeShared(){
+  let left=0;
+  for(const d of await dbAll("drawings")){ if(!d.cloud||d.private||d.sample||d.id===DEMO_ID) continue;
+    if((await pinsOf(d.id)).some(p=>p.dirty)){ try{ await pushDirty(d.id); }catch(e){} }
+    if((await pinsOf(d.id)).some(p=>p.dirty)){ left++; continue; }
+    await removeLocalDrawing(d.id); }
+  return left;
+}
 
 /* ---------- 쪽 더하기·빼기 ---------- */
 // PE.items: [{src:0(원본)|1..(더한 PDF), n:그 PDF의 쪽 번호}], PE.srcs: [{name,data,pdf}]
@@ -2733,7 +2793,7 @@ async function editPages(d){
   if(cloudOn()&&d.cloud&&d.stale){ toast("먼저 도면을 열어 바뀐 도면을 받아 주세요",3000); return; }
   const f=await dbGet("files",d.id); if(!f){ toast("도면 파일이 없습니다"); return; }
   await loadPdfjs();
-  const pdf=await pdfjsLib.getDocument({data:f.data.slice(0)}).promise;
+  const pdf=await pdfjsLib.getDocument({data:f.data.slice(0),isEvalSupported:false}).promise;
   const pins=(await pinsOf(d.id)).filter(p=>!p.deleted);
   const auto=(d.pageNames||[]).some(x=>String(x||"").trim())?[]:await pdfPageNames(pdf);   // 쪽 이름이 하나도 없으면 PDF에 있던 이름을 채워 둔다
   PE={d,srcs:[{name:"원본",data:f.data,pdf}],items:Array.from({length:pdf.numPages},(_,i)=>({src:0,n:i+1,name:pgName(d,i+1)||auto[i]||"",pins:pins.filter(p=>p.page===i+1).length})),thumbs:{},changed:false,named:auto.some(Boolean)};
@@ -2784,7 +2844,7 @@ $("#pgAddInput").addEventListener("change",async e=>{
   const files=[...e.target.files]; e.target.value=""; if(!PE||!files.length) return;
   for(const f of files){
     if(!await fileKind(f)){ toast(notPdfMsg(f),5000); continue; }
-    try{ const src=await fileToPdf(f,t=>toast(`${f.name}: ${t}`,120000)), data=src.data, pdf=await pdfjsLib.getDocument({data:data.slice(0)}).promise;
+    try{ const src=await fileToPdf(f,t=>toast(`${f.name}: ${t}`,120000)), data=src.data, pdf=await pdfjsLib.getDocument({data:data.slice(0),isEvalSupported:false}).promise;
       if(src.dwg) $("#toast").hidden=true;
       PE.srcs.push({name:src.name,data,pdf});
       const an=await pdfPageNames(pdf);
@@ -2854,7 +2914,7 @@ async function openDrawing(id,pageNo){
   $("#vLoading").hidden=false; base.style.visibility="hidden"; pinLayer.innerHTML="";
   await loadPdfjs();
   if(V.pdf){V.pdf.destroy();V.pdf=null;}
-  V.pdf=await pdfjsLib.getDocument({data:f.data.slice(0)}).promise;
+  V.pdf=await pdfjsLib.getDocument({data:f.data.slice(0),isEvalSupported:false}).promise;
   if(V.pdf.numPages!==d.pages){ d.pages=V.pdf.numPages; dbPut("drawings",d); }
   V.pins=(await pinsOf(id)).filter(p=>!p.deleted);
   for(const p of V.pins) if(p.photos.some(x=>!x.k)){ p.photos.forEach(x=>{if(!x.k)x.k=uid();}); await dbPut("pins",p); }
@@ -4829,7 +4889,7 @@ function showPreview(bytes){
     $("#pvClose").onclick=()=>finish(false); $("#pvGo").onclick=()=>finish(true);
     try{
       await loadPdfjs();
-      pdf=await pdfjsLib.getDocument({data:bytes.slice(0)}).promise;
+      pdf=await pdfjsLib.getDocument({data:bytes.slice(0),isEvalSupported:false}).promise;
       $("#pvInfo").textContent=`${pdf.numPages}쪽`;
       const W=Math.min(box.clientWidth-24,900), dpr=Math.min(2,window.devicePixelRatio||1);
       for(let n=1;n<=pdf.numPages&&!done;n++){
@@ -4849,7 +4909,7 @@ let pdfLibReady=null, fontBytes=null;
 async function pageImages(drawing,pins,progress){
   await loadPdfjs();
   const file=await dbGet("files",drawing.id);
-  const pdf=await pdfjsLib.getDocument({data:file.data.slice(0)}).promise;
+  const pdf=await pdfjsLib.getDocument({data:file.data.slice(0),isEvalSupported:false}).promise;
   const out={};
   try{
     for(const n of [...new Set(pins.map(p=>p.page))]){
@@ -5456,7 +5516,8 @@ $("#gNext").addEventListener("click",async()=>{
     const r=await fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({pin,action:"login",user:"",pw:""}),redirect:"follow"});
     const j=await r.json();
     if(!j.ok&&/PIN이/.test(j.error||"")){ msg("팀 PIN이 맞지 않습니다. 관리자에게 받은 PIN을 넣어 주세요."); return; }
-    if(cloud.url!==url||cloud.pin!==pin){ cloud.url=url; cloud.pin=pin; cloud.pw=""; cloud.admin=false; saveCloud(); }
+    if(!j.ok&&/막혔/.test(j.error||"")){ msg(j.error); return; }
+    cloud.url=url; cloud.pin=pin; cloud.inv=""; cloud.pw=""; cloud.tok=""; delete cloud.old; cloud.admin=false; saveCloud();
     showGate(2); setTimeout(()=>$("#gName").focus(),50);
   }catch(err){ msg("서버에 연결하지 못했습니다. 인터넷과 서버 주소를 확인해 주세요. 인터넷이 안 되면 아래 '오프라인으로 들어가기'를 눌러 주세요."); $("#gOff").classList.add("hl"); }
   finally{ b.disabled=false; }
@@ -5464,7 +5525,7 @@ $("#gNext").addEventListener("click",async()=>{
 $("#gLogin").addEventListener("click",async()=>{
   if(navigator.onLine===false){ $("#gMsg2").textContent="인터넷이 연결되어 있지 않아요. 아래 '오프라인으로 들어가기'를 눌러 주세요."; $("#gOff").classList.add("hl"); return; }
   const b=$("#gLogin"); b.disabled=true;
-  const nw={url:cloud.url,pin:cloud.pin,name:$("#gName").value.trim(),pw:$("#gPw").value,remember:$("#gRemember").checked};
+  const nw={url:cloud.url,pin:cloud.pin,inv:cloud.inv,name:$("#gName").value.trim(),pw:$("#gPw").value,remember:$("#gRemember").checked};
   try{ if(await loginAs(nw,t=>{ $("#gMsg2").textContent=t; if(/연결하지 못했/.test(t)) $("#gOff").classList.add("hl"); })) enterApp(); } finally{ b.disabled=false; }
 });
 $("#gPw").addEventListener("keydown",e=>{ if(e.key==="Enter") $("#gLogin").click(); });
@@ -5479,18 +5540,20 @@ $("#jBack").addEventListener("click",()=>{ $("#gName").value=$("#jName").value.t
 $("#jGo").addEventListener("click",async()=>{
   const msg=t=>$("#gMsg3").textContent=t, name=$("#jName").value.trim(), pw=$("#jPw").value, pw2=$("#jPw2").value;
   if(!name) return msg("이름을 넣어 주세요.");
-  if(pw.length<4) return msg("비밀번호를 4자 이상으로 넣어 주세요.");
+  if(pw.length<8) return msg("비밀번호를 8자 이상으로 넣어 주세요.");
   if(pw!==pw2) return msg("비밀번호 확인이 다릅니다. 같은 비밀번호를 두 번 넣어 주세요.");
   const b=$("#jGo"); b.disabled=true; const old={...cloud};
   try{
-    cloud={url:old.url,pin:old.pin,name,pw,remember:true,admin:false}; msg("가입하는 중…");
+    cloud={url:old.url,pin:old.pin,inv:old.inv,name,pw,tok:"",remember:true,admin:false}; msg("가입하는 중…");
     let j;
-    try{ j=await api({action:"login"}); }
-    catch(err){ cloud=old; msg(/비밀번호가 맞지/.test(err.message)?"이미 가입된 이름이에요. 다른 이름을 쓰거나 로그인해 주세요.":/PIN이/.test(err.message)?"팀 PIN이 맞지 않습니다. 서버 연결 정보를 확인해 주세요.":"연결하지 못했습니다. 인터넷을 확인해 주세요."); return; }
-    if(j.newUser) j=await api({action:"login",register:true});
+    try{ j=await loginCall(); }
+    catch(err){ cloud=old; if(/PIN이 맞지|링크의 기간/.test(err.message)){ cloud.pin=cloud.inv=""; showGate(1,err.message); return; }
+      msg(/승인|막혔/.test(err.message)?err.message:/비밀번호가 맞지/.test(err.message)?"이미 가입된 이름이에요. 다른 이름을 쓰거나 로그인해 주세요.":/PIN이/.test(err.message)?"팀 PIN이 맞지 않습니다. 서버 연결 정보를 확인해 주세요.":"연결하지 못했습니다. 인터넷을 확인해 주세요."); return; }
+    if(j.newUser) j=await loginCall({register:true});
+    cloud.tok=j.tok||""; if(!j.tok) cloud.old=true;
     cloud.admin=!!(j.me&&j.me.admin); saveCloud(); if(jTeam) setPref("myTeam",jTeam);
     toast(j.created?`${name}님, 가입했어요`:"이미 가입된 이름이라 로그인했어요",3000); enterApp();
-  }catch(err){ cloud=old; msg("가입하지 못했습니다: "+err.message); }
+  }catch(err){ cloud=old; if(/가입 신청을 보냈/.test(err.message)){ if(jTeam) setPref("myTeam",jTeam); showGate(2,err.message); $("#gName").value=name; } else msg("가입하지 못했습니다: "+err.message); }
   finally{ b.disabled=false; }
 });
 /* 오프라인으로 들어가기: 로그인 없이 이 휴대폰에 저장된 개인 도면과 핀을 쓴다. 인터넷이 되면 위 연결 버튼으로 로그인 */
@@ -5526,6 +5589,7 @@ function noteHtml(n){ {
     if(n.type==="suggest"){ const [nm,lb]=String(n.text||"").split("\n"); let dn3=false; try{ dn3=localStorage.getItem("sug_"+n.id)==="1"; }catch(e){}
       return `<div class="nt${n.read?"":" unread"}"><div class="ni invite">${ICON.people}</div><div class="nx"><b>${esc(n.from)}</b>님이 ${dn} 도면 협업에 <b>${esc(String(nm||"").split(",").join(", "))}</b>님을 넣자고 제안했어요.${lb?`<br><span style="color:var(--sub)">${esc(lb)} 핀 호출</span>`:""}${t}
       ${n.gone?'<span class="nst">삭제된 도면</span>':dn3?'<span class="nst">✓ 협업 요청 보냄</span>':`<div class="nbt"><button class="yes" data-sug="${n.id}">협업 요청 보내기</button></div>`}</div></div>`; }
+    if(n.type==="join") return `<div class="nt${n.read?"":" unread"}" data-joinadm="1"><div class="ni invite">${ICON.people}</div><div class="nx"><b>${esc(n.from)}</b>님이 가입을 신청했어요. 눌러서 승인하거나 거절하세요.${t}</div></div>`;
     if(n.type==="feedback"){ const [k,...rest]=String(n.text||"").split("\n");
       return `<div class="nt${n.read?"":" unread"}" data-fbadm="1"><div class="ni invite">✉️</div><div class="nx"><b>${esc(n.from)}</b>님이 ${esc(k)} 사항을 보냈어요. 눌러서 읽고 답장하세요.<br><span style="color:var(--sub)">“${esc(rest.join(" "))}”</span>${t}</div></div>`; }
     if(n.type==="reply"){ const [q,...rest]=String(n.text||"").split("\n");
@@ -5548,6 +5612,7 @@ $("#noteBtn").addEventListener("click",async()=>{
 });
 $("#noteBody").addEventListener("click",async e=>{
   const x=e.target.closest("[data-del]"); if(x){ e.stopPropagation(); delNotes([x.dataset.del]); return; }
+  if(e.target.closest("[data-joinadm]")){ closeSheets(); $("#helpBtn").click(); $("#userBtn").click(); return; }
   const w=e.target.closest("[data-wel]");
   if(w){ try{ localStorage.setItem("welcome_"+w.dataset.id,"1"); }catch(err){}
     if(w.dataset.wel==="1"){ closeSheets(); startTour(); } else { renderNotes(); toast("설정 › 어플 사용법에서 언제든 시작할 수 있어요",3000); }

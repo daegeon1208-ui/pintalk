@@ -169,7 +169,7 @@ async function loadPdf(buf,name,key,pageNames){
   try{
     toast("도면 여는 중…",20000);
     if(S.pdf) S.pdf.destroy();
-    S.pdf=await pdfjsLib.getDocument({data:buf}).promise; S.name=name; S.key=key;
+    S.pdf=await pdfjsLib.getDocument({data:buf,isEvalSupported:false}).promise; S.name=name; S.key=key;
     $("#ttl").firstChild.textContent=name; $("#empty").hidden=true;
     const pg=$("#pg"); pg.innerHTML=""; for(let i=1;i<=S.pdf.numPages;i++){ const o=document.createElement("option"); o.value=i; o.textContent=(pageNames&&pageNames[i-1])||(i+"쪽"); pg.appendChild(o); }
     pg.hidden=S.pdf.numPages<2; layout();
