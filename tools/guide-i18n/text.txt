@@ -38,7 +38,7 @@ Drawing list
 Drawing settings and pages
 图纸设置与页面编辑
 
-도면 화면과 거르기
+도면 화면과 필터
 Drawing view and filters
 图纸画面与筛选
 
@@ -390,7 +390,7 @@ Give a page a <b>name</b> (e.g. B4F) and it appears on the drawing view and phot
 Use <b>Add another PDF·DWG</b> to append pages, ↑ ↓ to reorder them and ✕ to remove them. Pages with pins can't be removed.
 用<b>追加其他 PDF·DWG</b> 合并页面，用 ↑ ↓ 调整顺序，用 ✕ 去掉页面。有图钉的页面不能去掉。
 
-6{0}도면 화면과 거르기
+6{0}도면 화면과 필터
 6{0}Drawing view and filters
 6{0}图纸画面与筛选
 
@@ -402,7 +402,7 @@ Tap a drawing to open it. <b>Spread two fingers to zoom</b>, <b>drag one finger 
 Drawing view
 图纸画面
 
-거르기
+필터
 Filters
 筛选
 
@@ -430,7 +430,7 @@ After tapping View pins
 <b>Ruler button</b>: measure length, line spacing and area (section 7).
 <b>尺子按钮</b>：测量长度·线间距·面积（第 7 节）。
 
-<b>▲ 탭</b>: 위로 밀거나 한 번 누르면 팀·업체·공종 거르기 줄이 펼쳐지고, <b>▼</b>를 아래로 밀거나 다시 누르면 접혀요.
+<b>▲ 탭</b>: 위로 밀거나 한 번 누르면 팀·업체·공종 필터 줄이 펼쳐지고, <b>▼</b>를 아래로 밀거나 다시 누르면 접혀요.
 <b>▲ tab</b>: swipe up or tap to open the team, contractor and trade filter rows. Swipe <b>▼</b> down or tap again to close them.
 <b>▲ 标签</b>：向上滑或点一下，会展开团队·分包商·工种筛选行；把 <b>▼</b> 向下滑或再点一下就收起。
 
@@ -454,7 +454,7 @@ After tapping View pins
 <b>Export</b>: photo sheet PDF, drawing PDF, partial capture (section 12).
 <b>导出</b>：照片页 PDF、图纸 PDF、局部截图（第 12 节）。
 
-<b>거르기</b>
+<b>필터</b>
 <b>Filters</b>
 <b>筛选</b>
 
@@ -462,7 +462,7 @@ After tapping View pins
 <b>Team row</b>: each tap shows or hides that team's pins. You can show several teams together.
 <b>团队行</b>：每点一次，该团队的图钉就显示或隐藏。可以同时查看多个团队。
 
-<b>업체 줄</b>: 고른 팀의 핀에 있는 업체만 나와요. <b>전체</b>를 누르면 거르기가 풀려요.
+<b>업체 줄</b>: 고른 팀의 핀에 있는 업체만 나와요. <b>전체</b>를 누르면 필터가 풀려요.
 <b>Contractor row</b>: only contractors on the selected teams' pins. Tap <b>All</b> to clear the filter.
 <b>分包商行</b>：只列出所选团队图钉中的分包商。点<b>全部</b>解除筛选。
 
@@ -726,7 +726,7 @@ After tapping List
 <b>Select</b>: choose several pins to change their date, team, contractor or trade together, make a photo sheet of just those pins, or delete them.
 <b>选择</b>：选多个图钉，一次修改日期·团队·分包商·工种，或只用所选图钉做照片页，或删除。
 
-<b>팀</b>으로 거르기(여러 팀 가능).
+<b>팀</b>으로 필터링(여러 팀 가능).
 Filter by <b>team</b> (several allowed).
 按<b>团队</b>筛选（可多选）。
 
@@ -734,7 +734,7 @@ Filter by <b>team</b> (several allowed).
 <b>Search</b>: looks in descriptions, action comments, contractors, trades and comments.
 <b>内容搜索</b>：在内容·整改备注·分包商·工种·评论中查找。
 
-<b>전체 · 미조치 · 조치완료 · 기록</b>으로 거르기.
+<b>전체 · 미조치 · 조치완료 · 기록</b>으로 필터링.
 Filter by <b>All · Open · Done · Record</b>.
 按<b>全部 · 未整改 · 已整改 · 记录</b>筛选。
 
@@ -1290,7 +1290,7 @@ You only see drawings whose share request you accepted. Ask the uploader or an a
 My pins suddenly disappeared.
 图钉突然看不见了。
 
-아래 <b>보기 핀</b> 칸이 조치 전·조치 후·기록으로 되어 있거나 팀·업체·공종으로 거른 상태일 수 있어요. 보기 핀은 <b>전체</b>로, 거르기 줄도 <b>전체</b>로 바꿔 보세요.
+아래 <b>보기 핀</b> 칸이 조치 전·조치 후·기록으로 되어 있거나 팀·업체·공종 필터가 걸린 상태일 수 있어요. 보기 핀은 <b>전체</b>로, 필터 줄도 <b>전체</b>로 바꿔 보세요.
 <b>View pins</b> at the bottom may be set to Before, After or Record, or the drawing may be filtered by team, contractor or trade. Set both View pins and the filter rows to <b>All</b>.
 可能是下方的<b>查看图钉</b>设成了整改前·整改后·记录，或按团队·分包商·工种做了筛选。请把查看图钉和筛选行都改为<b>全部</b>。
 
@@ -1450,7 +1450,7 @@ Safety and Quality teams turned off
 <b>Ruler button</b>: measure length and area (section 8).
 <b>尺子按钮</b>：测量长度·面积（第 8 节）。
 
-<b>▲ 탭</b>: 누르거나 위로 밀면 <b>팀 · 업체 · 공종</b> 거르기 줄이 펼쳐지고, <b>▼</b>를 아래로 밀면 접혀요.
+<b>▲ 탭</b>: 누르거나 위로 밀면 <b>팀 · 업체 · 공종</b> 필터 줄이 펼쳐지고, <b>▼</b>를 아래로 밀면 접혀요.
 <b>▲ tab</b>: tap or swipe up to open the <b>team · contractor · trade</b> filter rows. Swipe <b>▼</b> down to close them.
 <b>▲ 标签</b>：点一下或向上滑，会展开<b>团队 · 分包商 · 工种</b>筛选行；把 <b>▼</b> 向下滑就收起。
 
@@ -1622,7 +1622,7 @@ Tap <b>Done</b> to record the time. The pin gets a ✓.
 <b>Completion photo</b> and <b>Comment after action</b> fields appear. Add a photo taken after the work and the photo sheet shows before and after side by side.
 会出现<b>完成照片</b>和<b>整改后备注</b>栏。放入整改后的照片，照片页里就会并排显示整改前后。
 
-<b>팀</b>으로 거르고(여러 팀 가능), <b>내용 검색</b>으로 내용·업체·공종을 찾아요.
+<b>팀</b>으로 필터링하고(여러 팀 가능), <b>내용 검색</b>으로 내용·업체·공종을 찾아요.
 Filter by <b>team</b> (several allowed) and use <b>Search</b> to find descriptions, contractors and trades.
 按<b>团队</b>筛选（可多选），用<b>内容搜索</b>查找内容·分包商·工种。
 
