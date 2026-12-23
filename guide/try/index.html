@@ -70,6 +70,9 @@ ol.flow li:not(:last-child)::after{content:"";position:absolute;left:13px;top:32
 ol.flow small{display:block;color:var(--sub);font-size:13.5px;margin-top:2px}
 .gi{width:20px;height:20px;vertical-align:-4px;fill:none;stroke:#2F6FEB;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;background:#EEF3FE;border-radius:6px;padding:2px}
 .gi circle{fill:#2F6FEB;stroke:none}
+.lang{display:inline-flex;gap:4px;margin-top:12px;background:rgba(0,0,0,.18);border-radius:999px;padding:4px}
+.lang a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;line-height:1;padding:9px 14px;border-radius:999px}
+.lang a[aria-current]{background:#fff;color:var(--ink)}
 footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 16px 30px}
 </style>
 
@@ -78,7 +81,8 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 16px 30px}
 <header><div class="in">
   <img src="../../icon-192.png" alt="핀톡">
   <div><h1>핀톡 체험판 사용 가이드</h1>
-  <p>도면 위 그 자리에 핀을 콕. 체험판에서 쓸 수 있는 기능을 견본 도면 화면으로 차례로 보여 드려요.</p></div>
+  <p>도면 위 그 자리에 핀을 콕. 체험판에서 쓸 수 있는 기능을 견본 도면 화면으로 차례로 보여 드려요.</p>
+  <!--lang--><div class="lang"><a href="./" lang="ko" aria-current="page">한국어</a><a href="en/" lang="en">English</a><a href="zh/" lang="zh">中文</a></div><!--/lang--></div>
 </div></header>
 <main>
   <div class="cta">
@@ -410,7 +414,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 16px 30px}
     </dl>
   </section>
 </main>
-<footer>핀톡 체험판 · 앱 버전 4.86 기준 (2026.12.23)</footer>
+<footer>핀톡 체험판 · 앱 버전 4.87 기준 (2026.12.23)</footer>
 <script>
 /* 열어 본 휴대폰이 아이폰인지 안드로이드인지 보고 맞는 설명을 먼저 보여 준다 */
 (function(){

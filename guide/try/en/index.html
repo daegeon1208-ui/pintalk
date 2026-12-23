@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PinTalk Trial Guide</title>
+<meta name="theme-color" content="#8E8E88">
+<link rel="icon" href="../../../icon-192.png">
+<style>
+@font-face{font-family:"Pretendard";src:url(../../../fonts/PretendardVariable.woff2) format("woff2");font-weight:45 920;font-display:swap}
+:root{--ink:#262624;--sub:#6F6F69;--line:#DCDCD8;--bg:#EDEDEB;--card:#fff;--red:#E31937;--gray:#8E8E88;--mark:#F59E0B;--soft:#F5F5F3}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}
+header{background:var(--gray);color:#fff;box-shadow:inset 0 -5px 0 var(--red);padding:calc(env(safe-area-inset-top) + 26px) max(18px,env(safe-area-inset-right)) 30px max(18px,env(safe-area-inset-left))}
+header .in{max-width:780px;margin:0 auto;display:flex;gap:16px;align-items:center}
+header img{width:64px;height:64px;border-radius:16px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.2);flex:none}
+header h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
+header p{margin:4px 0 0;color:rgba(255,255,255,.85);font-size:15px;line-height:1.5}
+main{max-width:780px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 6px}
+.cta a{flex:1 1 200px;text-align:center;text-decoration:none;font-weight:700;padding:14px 12px;border-radius:14px;background:var(--red);color:#fff}
+.cta a.sec{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+nav{background:var(--card);border-radius:16px;padding:14px 18px;margin:14px 0}
+nav b{display:block;margin-bottom:6px}
+nav ol{margin:0;padding-left:22px;columns:2;column-gap:24px}
+nav li{break-inside:avoid;font-size:15px}
+nav a{color:var(--ink)}
+@media (max-width:520px){ nav ol{columns:1} }
+section{background:var(--card);border-radius:18px;padding:20px 18px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+section h2{margin:0 0 8px;font-size:21px;display:flex;align-items:center;gap:10px;letter-spacing:-.02em}
+section h2 .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gray);color:#fff;font-size:15px;display:grid;place-items:center}
+section h3{font-size:16.5px;margin:18px 0 4px}
+section>p{margin:6px 0}
+.shots{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:14px 0 6px}
+figure{margin:0;flex:0 1 250px;text-align:center}
+figure img{width:100%;max-width:250px;border-radius:20px;border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);display:block;margin:0 auto}
+figure.doc{flex-basis:360px}
+figure.doc img{max-width:360px;border-radius:6px}
+figure.docv{flex-basis:250px}
+figure.docv img{border-radius:6px}
+figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+ol.marks{list-style:none;padding:0;margin:10px 0 0}
+ol.marks>li{position:relative;padding-left:34px;margin:8px 0}
+ol.marks>li::before{content:attr(data-n);position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:var(--mark);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.tip{background:#FEF3C7;border-radius:12px;padding:11px 13px;font-size:14.5px;margin-top:12px;line-height:1.6}
+.tip b{color:#92400E}
+.note{background:var(--soft);border-radius:12px;padding:11px 13px;font-size:14.5px;margin-top:12px;line-height:1.6}
+.steps{margin:6px 0 0;padding-left:22px}
+.steps li{margin:5px 0}
+.team{display:inline-flex;align-items:center;gap:4px;margin-right:8px;white-space:nowrap}
+.team i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.cmp{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 6px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.cmp th{background:#F0F0EE}
+.cmp td:first-child{color:var(--sub);white-space:nowrap}
+.tbl{overflow-x:auto}
+ul.plain{padding-left:18px;margin:8px 0}
+ul.plain li{margin:6px 0;line-height:1.6}
+dl.faq dt{font-weight:700;margin-top:14px}
+dl.faq dd{margin:4px 0 0;color:#3d3d3a}
+.addr{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:15px;word-break:break-all}
+.os{display:flex;gap:6px;background:#E4E4E1;border-radius:12px;padding:4px;margin:12px 0 4px}
+.os button{flex:1;border:0;background:none;font:inherit;font-weight:700;color:var(--sub);padding:9px 6px;border-radius:9px;cursor:pointer}
+.os button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.osHint{font-size:13.5px;color:var(--sub);margin:4px 2px 0}
+ol.flow{counter-reset:f;list-style:none;padding:0;margin:12px 0 0}
+ol.flow li{counter-increment:f;position:relative;padding:0 0 14px 40px;line-height:1.6}
+ol.flow li::before{content:counter(f);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+ol.flow li:not(:last-child)::after{content:"";position:absolute;left:13px;top:32px;bottom:2px;width:2px;background:var(--line)}
+ol.flow small{display:block;color:var(--sub);font-size:13.5px;margin-top:2px}
+.gi{width:20px;height:20px;vertical-align:-4px;fill:none;stroke:#2F6FEB;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;background:#EEF3FE;border-radius:6px;padding:2px}
+.gi circle{fill:#2F6FEB;stroke:none}
+.lang{display:inline-flex;gap:4px;margin-top:12px;background:rgba(0,0,0,.18);border-radius:999px;padding:4px}
+.lang a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;line-height:1;padding:9px 14px;border-radius:999px}
+.lang a[aria-current]{background:#fff;color:var(--ink)}
+footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 16px 30px}
+</style>
+
+</head>
+<body>
+<header><div class="in">
+  <img src="../../../icon-192.png" alt="PinTalk">
+  <div><h1>PinTalk Trial Guide</h1>
+  <p>Drop a pin right on the spot on your drawing. This guide shows everything you can do in the trial, using the sample drawing.</p>
+  <div class="lang"><a href="../" lang="ko">한국어</a><a href="./" lang="en" aria-current="page">English</a><a href="../zh/" lang="zh">中文</a></div></div>
+</div></header>
+<main>
+  <div class="cta">
+    <a href="../../../try/?lang=en">▶ Open the PinTalk trial</a>
+  </div>
+  <div class="note"><b>How the trial is different.</b> Drawings, pins and photos are stored <b>only on this phone</b> and are not shared with anyone. It has personal drawings only, so there is no login, shared drawings, comments, notifications or calling people. All screens in this guide use the trial's <b>sample drawing</b> with sample photos and contractors.</div>
+  <nav>
+    <b>Contents</b>
+    <ol>
+      <li><a href="#s1">What PinTalk does</a></li>
+      <li><a href="#s2">Install (add to home screen)</a></li>
+      <li><a href="#s3">Opening it for the first time</a></li>
+      <li><a href="#s4">Drawing list</a></li>
+      <li><a href="#s5">Drawing settings and pages</a></li>
+      <li><a href="#s6">Drawing view and filters</a></li>
+      <li><a href="#s7">Placing pins (point, shape, freehand, cloud)</a></li>
+      <li><a href="#s8">Measuring length and area</a></li>
+      <li><a href="#s9">Pin details and photos</a></li>
+      <li><a href="#s10">Marking a pin Done</a></li>
+      <li><a href="#s11">Pin list</a></li>
+      <li><a href="#s12">Export (photo sheet PDF)</a></li>
+      <li><a href="#crack">Crack control (Excel)</a></li>
+      <li><a href="#s14">Settings</a></li>
+      <li><a href="#s15">Practice with the tutorial</a></li>
+      <li><a href="#s16">FAQ</a></li>
+    </ol>
+  </nav>
+
+  <section id="s1">
+    <h2><span class="n">1</span>What PinTalk does</h2>
+    <p>PinTalk lets you place <b>numbered pins</b> on site drawings (PDF·DWG) and leave notes and photos at that exact spot. Use it for defects, site issues, things to check on the drawing and messages, all recorded with their location.</p>
+    <ul class="plain">
+      <li><b>Color pins by team</b>: <span class="team"><i style="background:#2563EB"></i>Construction</span><span class="team"><i style="background:#EA580C"></i>Safety</span><span class="team"><i style="background:#9333EA"></i>Quality</span><span class="team"><i style="background:#CA8A04"></i>Electrical</span><span class="team"><i style="background:#0D9488"></i>MEP</span> Each team has its own color and numbers. In lists, pins carry a team letter that stays in Korean: 공 Construction, 안 Safety, 품 Quality, 전 Electrical, 설 MEP (공1 is Construction pin 1).</li>
+      <li><b>Pin types</b>: from a single point to rectangle, circle and polygon areas, freehand lines and revision clouds.</li>
+      <li><b>Measuring</b>: measure distance, area and line spacing right on the drawing.</li>
+      <li><b>Photo sheet PDF</b>: creates the drawing with pins, status tables by team and contractor, and before/after photo sheets in one go.</li>
+      <li><b>Crack control Excel</b>: fills in the concrete crack control form from the Quality team's crack pins.</li>
+      <li><b>No signal? No problem</b>: pins and photos are saved on the phone without internet.</li>
+    </ul>
+  </section>
+
+  <section id="s2">
+    <h2><span class="n">2</span>Install (add to home screen)</h2>
+    <p>PinTalk is a <b>web app</b> you open from an internet address, with no app store needed. Add it to your home screen and it opens from an icon like any other app. In the trial, <b>open it from the home screen icon</b> so your records aren't cleared automatically (see section 16).</p>
+    <p class="addr">Trial address: <b>daegeon1208-ui.github.io/pintalk/try/</b></p>
+    <div class="os" role="tablist">
+      <button type="button" role="tab" data-os="ios">iPhone</button>
+      <button type="button" role="tab" data-os="and">Android</button>
+    </div>
+    <p class="osHint" id="osHint" hidden></p>
+    <div class="osPane" data-pane="ios">
+      <ol class="flow">
+        <li>Open the address above in <b>Safari</b>.<small>If the link opened inside another app, first tap <b>Open in Safari</b> at the bottom right or in the ⋯ menu.</small></li>
+        <li>Tap the <b>Share button</b> <svg class="gi" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg> at the bottom of the screen (or next to the address bar).<small>If you can't see it, tap <b>⋯</b> next to the address bar, then <b>Share</b>.</small></li>
+        <li>Swipe the list up and tap <b>Add to Home Screen</b> <svg class="gi" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>.<small>If it isn't there, look under <b>View More</b> or <b>Edit Actions</b> at the bottom.</small></li>
+        <li>Check that the name is <b>핀톡 체험</b> (PinTalk trial in Korean) and tap <b>Add</b> at the top right.<small>If you see an <b>Open as Web App</b> switch, leave it on.</small></li>
+        <li>Tap the new <b>PinTalk icon</b> on your home screen. From now on, just open it from this icon.</li>
+      </ol>
+      <div class="tip"><b>On iPhone, use the icon from the start.</b> Safari and the home screen app have separate storage, so records made in Safari don't appear in the app opened from the icon.</div>
+    </div>
+    <div class="osPane" data-pane="and">
+      <ol class="flow">
+        <li>Open the address above in <b>Chrome</b>.<small>If the link opened inside another app, first tap <b>Open in browser</b> or <b>Open in Chrome</b> in the ⋮ menu at the top right.</small></li>
+        <li>If an <b>Install app</b> message appears at the bottom, you can tap <b>Install</b> right away. If not, go to the next step.</li>
+        <li>Tap the <b>three-dot button</b> <svg class="gi" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg> at the top right.</li>
+        <li>Tap <b>Add to Home screen</b>, then <b>Install</b> (or <b>Add</b>).<small>The menu may say <b>Install app</b> instead. It does the same thing.</small></li>
+        <li>Tap the new <b>PinTalk icon</b> on your home screen (or in the app list).</li>
+      </ol>
+      <div class="tip"><b>Using Samsung Internet?</b> Tap <b>≡</b> at the bottom → <b>Add page to</b> → <b>Home screen</b>.</div>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2><span class="n">3</span>Opening it for the first time</h2>
+    <p>The trial opens right away without login. The first time, it asks whether you want the <b>tutorial</b>.</p>
+    <div class="shots"><figure><img src="../img/en/01-ask.jpg" alt="First screen of the trial" loading="lazy"><figcaption>Opening for the first time</figcaption></figure></div>
+    <ol class="steps">
+      <li><b>Start tutorial</b>: learn step by step on the sample drawing, from placing a pin to exporting (section 15).</li>
+      <li><b>I'll look around myself</b>: goes straight to the drawing list. You can start the tutorial any time from Settings.</li>
+    </ol>
+  </section>
+
+  <section id="s4">
+    <h2><span class="n">4</span>Drawing list</h2>
+    <div class="shots"><figure><img src="../img/en/02-home.jpg" alt="Drawing list" loading="lazy"><figcaption>Drawing list</figcaption></figure></div>
+    <ol class="marks">
+      <li data-n="1">The <b>Sample drawing (practice)</b> is already there, with 12 sample pins from each team (including before and after photos), so you can look around right away.</li>
+      <li data-n="2"><b>Search</b>: type any part of a drawing name. Cards show Open and Done pin counts and pages; tap <b>☆</b> to keep one at the top.</li>
+      <li data-n="3"><b>⋯</b>: opens drawing settings (section 5).</li>
+      <li data-n="4"><b>⚙ Settings</b> (section 14).</li>
+      <li data-n="5"><b>＋ Import drawing</b>: pick a <b>PDF</b> or CAD <b>DWG</b> you received in your mail or files app. DWG files are converted to PDF on your phone.</li>
+    </ol>
+  </section>
+
+  <section id="s5">
+    <h2><span class="n">5</span>Drawing settings and pages</h2>
+    <div class="shots">
+      <figure><img src="../img/en/03-actsheet.jpg" alt="Drawing settings" loading="lazy"><figcaption>⋯ Drawing settings</figcaption></figure>
+      <figure><img src="../img/en/04-pages.jpg" alt="Edit pages" loading="lazy"><figcaption>Edit pages</figcaption></figure>
+    </div>
+    <ul class="plain">
+      <li><b>Share</b>: makes a PDF of the drawing with pins and the photo sheet, and sends it.</li>
+      <li><b>Drawing info</b>: pins by team, recently changed pins.</li>
+      <li><b>Rename · Edit pages · Copy drawing</b> (with pins and photos, or drawing only).</li>
+      <li><b>Team·contractor·trade list</b>: edit the teams, contractors and trades you can choose on a pin (section 14).</li>
+      <li><b>Delete</b>: removes the drawing and all its pins. This can't be undone.</li>
+    </ul>
+    <p><b>Edit pages</b></p>
+    <ol class="marks">
+      <li data-n="1"><b>Tap a thumbnail to enlarge it.</b></li>
+      <li data-n="2">Give a page a <b>name</b> (e.g. B4F) and it appears on the drawing view and photo sheet. If the PDF has page names, they are filled in for you.</li>
+      <li data-n="3">Use <b>Add another PDF·DWG</b> to append pages, ↑ ↓ to reorder them and ✕ to remove them. Pages with pins can't be removed.</li>
+    </ol>
+  </section>
+
+  <section id="s6">
+    <h2><span class="n">6</span>Drawing view and filters</h2>
+    <p>Tap a drawing to open it. <b>Spread two fingers to zoom</b>, <b>drag one finger to pan</b>. Tap a pin once for a small preview card, and tap the card to open the pin window.</p>
+    <div class="shots">
+      <figure><img src="../img/en/05-viewer.jpg" alt="Drawing view" loading="lazy"><figcaption>Drawing view</figcaption></figure>
+      <figure><img src="../img/en/06-filter.jpg" alt="Filters" loading="lazy"><figcaption>Safety and Quality teams turned off</figcaption></figure>
+      <figure><img src="../img/en/25-cntmenu.jpg" alt="Choosing which pins to show" loading="lazy"><figcaption>After tapping View pins</figcaption></figure>
+    </div>
+    <ol class="marks">
+      <li data-n="1"><b>Drawing name (ⓘ)</b>: tap to see drawing info.</li>
+      <li data-n="2"><b>Ruler button</b>: measure length and area (section 8).</li>
+      <li data-n="3"><b>▲ tab</b>: tap or swipe up to open the <b>team · contractor · trade</b> filter rows. Swipe <b>▼</b> down to close them.</li>
+      <li data-n="4"><b>‹ page name ›</b>: moves between pages of a multi-page drawing.</li>
+      <li data-n="5"><b>View pins</b>: how many pins are shown now. Tap to choose which pins to show.</li>
+      <li data-n="6"><b>List</b> (section 11).</li>
+      <li data-n="7"><b>Pin button</b> (section 7).</li>
+      <li data-n="8"><b>Export</b> (section 12).</li>
+    </ol>
+    <p><b>Filters</b></p>
+    <ol class="marks">
+      <li data-n="1"><b>Team row</b>: each tap shows or hides that team's pins.</li>
+      <li data-n="2"><b>Contractor row</b>: only contractors on the selected teams' pins. Tap <b>All</b> to clear the filter.</li>
+      <li data-n="3"><b>Trade row</b>: only trades of the selected contractor.</li>
+    </ol>
+    <p><b>Choosing which pins to show</b></p>
+    <ol class="marks">
+      <li data-n="1">Pick one of <b>All · Before · After · Record</b> and only those pins appear on the drawing.</li>
+      <li data-n="2">Tap it again and choose <b>All</b> to show everything.</li>
+    </ol>
+    <div class="note">Done pins look faded with a ✓, and record-only pins look hollow.</div>
+  </section>
+
+  <section id="s7">
+    <h2><span class="n">7</span>Placing pins (point, shape, freehand, cloud)</h2>
+    <div class="shots">
+      <figure><img src="../img/en/07-addmode.jpg" alt="Start placing a pin" loading="lazy"><figcaption>① After tapping the pin button</figcaption></figure>
+      <figure><img src="../img/en/08-temppin.jpg" alt="Temporary pin" loading="lazy"><figcaption>② After tapping a spot</figcaption></figure>
+      <figure><img src="../img/en/09-shapes.jpg" alt="Shape with cloud border" loading="lazy"><figcaption>③ Circle + cloud border</figcaption></figure>
+    </div>
+    <ol class="steps">
+      <li>Tap the red <b>pin button</b> in the middle to start. <b>● Point · ◇ Shape · ✎ Freehand</b> appear at the bottom. Usually <b>Point</b> is all you need.</li>
+      <li>Tap a spot on the drawing to put down a red <b>＋ temporary pin</b>. Tap elsewhere to move it, or press and hold to drag it into place.</li>
+      <li><b>Tap the pin button once more</b> to fix it and open the pin window. To stop, tap <b>Cancel</b>.</li>
+    </ol>
+    <h3>Marking an area</h3>
+    <ul class="plain">
+      <li>Choose <b>Shape</b>, then <b>Rectangle · Circle · Polygon</b> in the row below. Drag to draw a rectangle or circle and adjust it with the corner handles. For a polygon, tap each corner and fix it with the pin button.</li>
+      <li>Draw <b>Freehand</b> with one finger (two fingers zoom and pan). You can draw in several strokes and use <b>Undo</b>.</li>
+      <li>Turn on the <b>Cloud border</b> switch to draw shapes like a revision cloud. A freehand line becomes a cloud if you go around and <b>close it near the start</b>; otherwise it stays a line. The switch stays the way you left it.</li>
+    </ul>
+  </section>
+
+  <section id="s8">
+    <h2><span class="n">8</span>Measuring length and area</h2>
+    <p>Tap the <b>ruler button</b> at the top of the drawing view to open the same drawing and page in the measuring screen. The drawing and pins don't change while you measure.</p>
+    <div class="shots">
+      <figure><img src="../img/en/15-measure.jpg" alt="Measuring screen" loading="lazy"><figcaption>Measuring screen (distance, area)</figcaption></figure>
+      <figure><img src="../img/en/15b-measview.jpg" alt="Measurements shown on the drawing" loading="lazy"><figcaption>Measurements on the drawing view</figcaption></figure>
+    </div>
+    <ol class="steps">
+      <li>The first time, tap the <b>Scale</b> chip at the top to set the scale. The most accurate way is to tap <b>two points whose distance you know</b>, such as the ends of a dimension line, and enter the real length (mm). You can also enter a ratio (such as 1/50), with up to three decimal places.</li>
+      <li>Choose a tool at the bottom. <b>Distance</b>: tap two points. <b>Line spacing</b>: tap one line, then the next, for the perpendicular gap. <b>Area</b>: tap the corners in order, then the first point again or the red <b>✓</b>, for m² and the perimeter.</li>
+      <li>Tap a measured value (red label) to <b>move points, delete it or add a memo</b>. For a distance you can <b>type a new length</b> to change it (choosing whether point A, point B or the middle stays fixed), and while you move a point a dotted guide snaps to the original direction. The first point is marked <b>A</b> and the second <b>B</b>. For an area, enter a <b>depth (mm)</b> to get the volume (m³).</li>
+      <li>With PDFs exported from CAD, points <b>snap</b> to line ends, intersections and lines (turn it on or off with the Snap chip at the top). Use the crosshair and magnifier above your finger to aim. ↶ ↷ undo and redo; tap <b>Close</b> when finished.</li>
+    </ol>
+    <div class="note">Measurements and scale are saved for each drawing and page. The <b>Dimensions</b> switch at the top of the drawing view shows or hides them.</div>
+  </section>
+
+  <section id="s9">
+    <h2><span class="n">9</span>Pin details and photos</h2>
+    <p>The pin window shows the drawing on top and the details below. Pull the handle up to enlarge it or down to close it. <b>Everything is saved as you type</b>, and ‹ › at the top moves to the next pin.</p>
+    <div class="shots">
+      <figure><img src="../img/en/10-pinsheet.jpg" alt="Pin window, top" loading="lazy"><figcaption>Pin window, top</figcaption></figure>
+      <figure><img src="../img/en/11-pinsheet2.jpg" alt="Pin window, further down" loading="lazy"><figcaption>Pin window, further down</figcaption></figure>
+      <figure><img src="../img/en/13-photo.jpg" alt="Photo enlarged" loading="lazy"><figcaption>After tapping a photo</figcaption></figure>
+    </div>
+    <ol class="marks">
+      <li data-n="1"><b>Before/after action / Record only (memo·photo)</b>: use <b>Record only</b> for checks and messages that need no action.</li>
+      <li data-n="2"><b>Status</b>: starts as Open. Set it to Done when the work is finished (section 10).</li>
+      <li data-n="3"><b>Team</b>: choosing the team in charge changes the pin's color and number to that team's. For the <b>Quality team</b> you choose a <b>type (crack, etc.)</b> instead of contractor and trade (section 13).</li>
+      <li data-n="4"><b>Contractor</b>: choose from the list or <b>Enter manually</b>. Edit the list with <b>⚙ Edit list</b>. The trial comes with sample contractors (Square Windows, Triangle Waterproof, Circle Frame).</li>
+      <li data-n="5"><b>Trade</b>: only the selected contractor's trades. If there is just one it is chosen for you; if yours isn't listed, type it in.</li>
+      <li data-n="6"><b>Description and photos</b>, just below this screen: add several photos with <b>Camera</b> or <b>Album</b>. On a computer you can also drag them in or paste them.</li>
+    </ol>
+    <p><b>Photo enlarged</b>: spread two fingers or double-tap to zoom, swipe sideways for the next photo. You also have <b>↻ Rotate</b>, <b>☆ Main photo</b> (the one used in the photo sheet) and <b>Delete photo</b>.</p>
+    <div class="note">Use <b>Move position</b> at the bottom of the pin window to move the pin. You can also change the date taken there; that team's pins are then renumbered in date order.</div>
+  </section>
+
+  <section id="s10">
+    <h2><span class="n">10</span>Marking a pin Done</h2>
+    <div class="shots">
+      <figure><img src="../img/en/12-done.jpg" alt="Marking a pin Done" loading="lazy"><figcaption>A pin set to Done</figcaption></figure>
+      <figure><img src="../img/en/12b-done2.jpg" alt="Photo after the work" loading="lazy"><figcaption>Completion photo and comment</figcaption></figure>
+    </div>
+    <ol class="marks">
+      <li data-n="1">Tap <b>Done</b> to record the time. The pin gets a ✓.</li>
+      <li data-n="2"><b>Completion photo</b> and <b>Comment after action</b> fields appear. Add a photo taken after the work and the photo sheet shows before and after side by side.</li>
+    </ol>
+  </section>
+
+  <section id="s11">
+    <h2><span class="n">11</span>Pin list</h2>
+    <div class="shots"><figure><img src="../img/en/14-list.jpg" alt="Pin list" loading="lazy"><figcaption>After tapping List</figcaption></figure></div>
+    <ol class="marks">
+      <li data-n="1">Filter by <b>team</b> (several allowed) and use <b>Search</b> to find descriptions, contractors and trades.</li>
+      <li data-n="2">Switch between <b>All · Open · Done · Record</b>.</li>
+      <li data-n="3">Shows photo, description, action comment, contractor and date. Tap to go to that pin on the drawing.</li>
+      <li data-n="4"><b>Select</b>: choose several pins to change their date, team, contractor or trade together, make a photo sheet of just those pins, or delete them. Multi-page drawings also have <b>⇄ Move to another page</b>.</li>
+    </ol>
+  </section>
+
+  <section id="s12">
+    <h2><span class="n">12</span>Export (photo sheet PDF)</h2>
+    <div class="shots">
+      <figure><img src="../img/en/16-export.jpg" alt="Export" loading="lazy"><figcaption>After tapping Export</figcaption></figure>
+      <figure><img src="../img/en/17-export2.jpg" alt="Create PDF" loading="lazy"><figcaption>Create PDF</figcaption></figure>
+      <figure><img src="../img/en/26-plain.jpg" alt="Choosing pins for the drawing PDF" loading="lazy"><figcaption>Drawing PDF</figcaption></figure>
+    </div>
+    <p><b>After tapping Export</b></p>
+    <ol class="marks">
+      <li data-n="1"><b>Partial capture</b>: drag over an area to save it as an image (you can mark it with a pen).</li>
+      <li data-n="2"><b>Create PDF</b>: drawing with pins + photo sheet.</li>
+      <li data-n="3"><b>Drawing PDF</b>: just the drawing, without a photo sheet. You choose which pins to include.</li>
+    </ol>
+    <p><b>Create PDF</b></p>
+    <ol class="marks">
+      <li data-n="1"><b>Photo sheet form</b>: <b>Internal status</b> (status table and pin list), <b>Defect action request</b> (Construction team, grouped by contractor), <b>Crack control photo sheet</b> (Quality team).</li>
+      <li data-n="2">Choose the <b>teams · contractors · trades</b>, the pins to include (All, Open only, Done only) and the period, check with <b>Preview</b>, then <b>Create PDF</b> → <b>Send</b> by mail or messenger, or save it to your files.</li>
+    </ol>
+    <p><b>Drawing PDF</b></p>
+    <ol class="marks">
+      <li data-n="1"><b>Include pins / Exclude pins</b>: without pins you get the drawing exactly as imported.</li>
+      <li data-n="2"><b>Pins to include</b>: choose from All · Before · After · Record.</li>
+      <li data-n="3"><b>Teams · contractors · trades</b>: choose only what you want.</li>
+    </ol>
+    <p>This is what the PDF looks like (Internal status). Exported PDF and Excel files are always in Korean, because they are the site's official forms.</p>
+    <div class="shots">
+      <figure class="doc"><img src="../img/pdf-1.jpg" alt="Drawing with pins" loading="lazy"><figcaption>First page: drawing with pins</figcaption></figure>
+      <figure class="docv"><img src="../img/pdf-2.jpg" alt="Status table" loading="lazy"><figcaption>Status table and pin list</figcaption></figure>
+      <figure class="docv"><img src="../img/pdf-3.jpg" alt="Photo sheet" loading="lazy"><figcaption>Photo sheet (before and after)</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="crack">
+    <h2><span class="n">13</span>Crack control (Excel)</h2>
+    <p>When the Quality team pins concrete cracks, PinTalk fills in a <b>concrete crack control Excel form</b> and gives you the finished file.</p>
+    <div class="shots">
+      <figure><img src="../img/en/18-crack.jpg" alt="Crack fields" loading="lazy"><figcaption>① Crack fields in the pin window</figcaption></figure>
+      <figure><img src="../img/en/19-crackphoto.jpg" alt="Crack line button" loading="lazy"><figcaption>② Photo enlarged</figcaption></figure>
+      <figure><img src="../img/en/20-crackline.jpg" alt="Drawing a crack line" loading="lazy"><figcaption>③ Drawing the crack line</figcaption></figure>
+      <figure><img src="../img/en/21-crackexport.jpg" alt="Exporting the crack Excel" loading="lazy"><figcaption>④ Creating the Excel file</figcaption></figure>
+    </div>
+    <ol class="steps">
+      <li>In the pin window choose the <b>Quality team</b> and the type <b>Crack</b>, and the <b>crack fields</b> appear. Enter crack width (mm), length (m), pour date and pour temperature, and choose <b>General crack · Penetration crack · Leaking penetration crack</b>. You can also enter the cause, monitoring method and repair method.</li>
+      <li>Open the photo and tap <b>✎ Crack line</b>.</li>
+      <li>Drag along the crack on the photo to draw a red line. Use <b>Undo · Clear all</b> if needed, and tap <b>Done</b> to save.</li>
+      <li>Choose <b>Export → Create PDF → Crack control photo sheet</b> and set the file format to <b>Excel (original form)</b>. Enter the <b>Inspector · Checked by</b> names and tap <b>Create Excel</b>. Change the file format to <b>PDF</b> to get the same form as a PDF.</li>
+    </ol>
+    <p>The Excel file contains a <b>crack register · plan · photo sheet · photo ledger</b>. In the legend all lines are red: one line for a general crack, two for a penetration crack, two with hatching for a leaking penetration crack.</p>
+    <div class="shots">
+      <figure class="docv" style="flex-basis:100%"><img src="../img/crack-sheet.jpg" alt="Crack control photo sheet" loading="lazy"><figcaption>Photo sheet</figcaption></figure>
+      <figure class="docv" style="flex-basis:100%"><img src="../img/crack-ledger.jpg" alt="Crack register" loading="lazy"><figcaption>Crack register sheet</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="s14">
+    <h2><span class="n">14</span>Settings</h2>
+    <div class="shots">
+      <figure><img src="../img/en/22-settings.jpg" alt="Settings" loading="lazy"><figcaption>⚙ Settings</figcaption></figure>
+      <figure><img src="../img/en/23-settings2.jpg" alt="Further down in Settings" loading="lazy"><figcaption>Further down in Settings</figcaption></figure>
+      <figure><img src="../img/en/27-lists.jpg" alt="Team·contractor·trade management" loading="lazy"><figcaption>Team·contractor·trade management</figcaption></figure>
+    </div>
+    <ol class="marks">
+      <li data-n="1"><b>How to use</b>: practice with a sample drawing, open this guide, app version.</li>
+      <li data-n="2"><b>My default team</b>: the team selected first when you place a new pin (you can also use the last one you used).</li>
+      <li data-n="3"><b>Photo viewing quality</b>: Low about 0.2MB · Normal about 0.6MB · High about 2MB. Use <b>Compare photo quality</b> to compare them on a sample photo. Below it, set the default export form and which photos go in the photo sheet (main photo only / all photos).</li>
+      <li data-n="4"><b>Phone storage</b>: view and clean up.</li>
+      <li data-n="5"><b>Team·contractor·trade management</b>: edit the lists you choose from on a pin.</li>
+      <li data-n="6"><b>Language</b>: 한국어 · English · 中文.</li>
+    </ol>
+    <p><b>Team·contractor·trade management</b></p>
+    <ol class="marks">
+      <li data-n="1"><b>Team · Contractor · Trade</b> tabs. You can change a team's name, color and pin letter, or hide it.</li>
+      <li data-n="2">Tap a contractor to edit its trades (several), the teams it is shown for and its contact.</li>
+      <li data-n="3"><b>＋ Add contractor</b>.</li>
+      <li data-n="4">Tap <b>Save</b> after editing to apply it. (The button reads "No changes" until you edit something.)</li>
+    </ol>
+  </section>
+
+  <section id="s15">
+    <h2><span class="n">15</span>Practice with the tutorial</h2>
+    <p>The tutorial opens the sample drawing (apartment 1F plan A-101), and you learn by tapping the highlighted buttons yourself. Its 25 steps cover placing pins, choosing contractor and trade, choosing which pins to show, the list, export, drawing management and settings.</p>
+    <div class="shots"><figure><img src="../img/en/24-tour.jpg" alt="Tutorial" loading="lazy"><figcaption>During the tutorial</figcaption></figure></div>
+    <p>Start it again any time from Settings → <b>▶ Practice with a sample drawing</b>. Go back with <b>‹ Previous</b> or end it with <b>Stop</b>.</p>
+  </section>
+
+  <section id="s16">
+    <h2><span class="n">16</span>FAQ</h2>
+    <dl class="faq">
+      <dt>Where are trial records stored? Can they be deleted?</dt>
+      <dd>Drawings, pins and photos are stored <b>only on this phone</b>. If you delete the app or clear browsing history or site data, they are deleted too and can't be recovered. On iPhone, if you only use Safari they may be cleared after 7 days without use, so open the trial from the <b>home screen icon</b> (section 2).</dd>
+      <dt>Can I view it together with others?</dt>
+      <dd>The trial isn't shared with anyone and has personal drawings only. To pass on results, use <b>Export</b> to make a PDF or Excel file and send it.</dd>
+      <dt>Does it work where there is no signal?</dt>
+      <dd>Yes. Once you have opened the trial it also opens without internet, and pins and photos are saved right on the phone.</dd>
+      <dt>My pin's number changed.</dt>
+      <dd>Pins are numbered by date taken, per drawing and team. If an earlier pin is deleted or a date is changed, later numbers shift.</dd>
+      <dt>I was adding a photo and got sent back to the drawing list.</dt>
+      <dd>On a large drawing with a lot of pins, the phone can run out of memory and PinTalk may restart. Within 10 minutes the same drawing and pin open again, so just add the photo once more. If it happens often, set Settings → Photo viewing quality to Low.</dd>
+      <dt>A measured length is slightly different from the dimension on the drawing.</dt>
+      <dd>Even a small offset in the two points used to set the scale makes a difference. Use a <b>long dimension line</b>, zoom in on both ends when you tap them, and keep Snap on for CAD PDFs.</dd>
+      <dt>Lines in my DWG drawing look thin.</dt>
+      <dd>When a DWG is converted to PDF on the phone, every line is drawn thin. If line weight matters, export a PDF from CAD and import that.</dd>
+    </dl>
+  </section>
+</main>
+<footer>PinTalk trial · based on app version 4.87 (2026.12.23)</footer>
+<script>
+/* 열어 본 휴대폰이 아이폰인지 안드로이드인지 보고 맞는 설명을 먼저 보여 준다 */
+(function(){
+  var ua=navigator.userAgent||"", ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1), and=/Android/i.test(ua);
+  var cur=ios?"ios":and?"and":"ios", tabs=document.querySelectorAll("[data-os]"), panes=document.querySelectorAll("[data-pane]");
+  function show(o){ for(var i=0;i<tabs.length;i++) tabs[i].setAttribute("aria-selected",tabs[i].getAttribute("data-os")===o?"true":"false");
+    for(var j=0;j<panes.length;j++) panes[j].hidden=panes[j].getAttribute("data-pane")!==o; }
+  for(var i=0;i<tabs.length;i++) tabs[i].addEventListener("click",function(){ show(this.getAttribute("data-os")); });
+  show(cur);
+  var h=document.getElementById("osHint"), sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;
+  if(sa){ h.textContent="You opened this from the PinTalk icon on your home screen. It is already installed."; h.hidden=false; }
+  else if(ios||and){ h.textContent=ios?"This phone is an iPhone, so the iPhone steps are shown first.":"This is an Android phone, so the Android steps are shown first."; h.hidden=false; }
+})();
+</script>
+</body>
+</html>

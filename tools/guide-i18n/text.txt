@@ -1,0 +1,1807 @@
+핀톡 사용 가이드
+PinTalk User Guide
+PinTalk 使用指南
+
+핀톡
+PinTalk
+PinTalk
+
+이슈·하자·전달사항을 도면 위 그 자리에 콕. 처음 연결부터 핀 찍기, 댓글, 사진대지 PDF, 균열관리 엑셀까지 화면 사진으로 차례로 보여 드려요.
+Pin issues, defects and notes right on the spot on your drawing. From the first connection to placing pins, comments, photo sheet PDFs and the crack control Excel, this guide walks you through each screen.
+把问题、缺陷、通知事项直接钉在图纸上的对应位置。从首次连接到打图钉、评论、照片页 PDF、裂缝管理 Excel，用实际画面一步一步说明。
+
+▶ 앱에서 직접 따라하기{0} {1}핀톡 열기
+▶ Try it in the app (tutorial){0} {1}Open PinTalk
+▶ 在应用中跟着做{0} {1}打开 PinTalk
+
+<b>목차</b>
+<b>Contents</b>
+<b>目录</b>
+
+핀톡은 이런 앱이에요
+What PinTalk does
+PinTalk 是什么
+
+설치 (홈 화면에 추가)
+Install (add to home screen)
+安装（添加到主屏幕）
+
+처음 연결과 로그인
+First connection and login
+首次连接与登录
+
+도면 목록
+Drawing list
+图纸列表
+
+도면 설정과 쪽 편집
+Drawing settings and pages
+图纸设置与页面编辑
+
+도면 화면과 거르기
+Drawing view and filters
+图纸画面与筛选
+
+핀 찍기
+Placing pins
+打图钉
+
+핀 내용과 사진
+Pin details and photos
+图钉内容与照片
+
+조치완료
+Marking a pin Done
+标记为已整改
+
+댓글
+Comments
+评论
+
+핀 목록
+Pin list
+图钉列表
+
+내보내기 (사진대지 PDF)
+Export (photo sheet PDF)
+导出（照片页 PDF）
+
+균열 관리 (품질팀 엑셀)
+Crack control (Quality team Excel)
+裂缝管理（质量团队 Excel）
+
+알림
+Notifications
+通知
+
+함께 쓰기 (공유)
+Working together (sharing)
+协作使用（共享）
+
+설정
+Settings
+设置
+
+따라하기로 연습
+Practice with the tutorial
+用“跟着做”练习
+
+자주 묻는 질문
+FAQ
+常见问题
+
+1{0}핀톡은 이런 앱이에요
+1{0}What PinTalk does
+1{0}PinTalk 是什么
+
+현장 도면(PDF·DWG) 위에 <b>번호 핀</b>을 찍고, 그 자리에 내용·사진·댓글을 남기는 앱이에요. 하자뿐 아니라 현장 이슈, 도면 확인 요청, 협력업체 전달사항까지 위치와 함께 기록해요.
+PinTalk lets you place <b>numbered pins</b> on site drawings (PDF·DWG) and leave notes, photos and comments at that exact spot. Use it for defects, site issues, drawing questions and messages to contractors, all recorded with their location.
+在施工图纸（PDF·DWG）上打<b>带编号的图钉</b>，并在该位置留下内容、照片和评论的应用。不仅是缺陷，现场问题、图纸确认请求、给分包商的通知事项，都能连同位置一起记录。
+
+<b>팀별 색 핀</b>: {0}{1}{2}공사{3}{4}{5}{6}안전{7}{8}{9}{10}품질{11}{12}{13}{14}전기{15}{16}{17}{18}설비{19}. 핀 이름은 팀 글자 + 팀 안 번호예요(공1, 안2 …). 번호는 도면·팀마다 <b>찍은 날짜 순서</b>로 매겨져요.
+<b>Color pins by team</b>: {0}{1}{2}Construction{3}{4}{5}{6}Safety{7}{8}{9}{10}Quality{11}{12}{13}{14}Electrical{15}{16}{17}{18}MEP{19}. A pin is named with a team letter + a number within that team. The letters stay in Korean on every screen: 공 Construction, 안 Safety, 품 Quality, 전 Electrical, 설 MEP (so 공1 is Construction pin 1). Numbers follow <b>the date taken</b>, per drawing and team.
+<b>按团队区分颜色的图钉</b>：{0}{1}{2}施工{3}{4}{5}{6}安全{7}{8}{9}{10}质量{11}{12}{13}{14}电气{15}{16}{17}{18}设备{19}。图钉名称 = 团队字母 + 团队内编号。这个字母在任何语言下都显示韩文：공＝施工、안＝安全、품＝质量、전＝电气、설＝设备（例如 공1 是施工团队 1 号图钉）。编号按图纸和团队，依<b>拍摄日期顺序</b>排列。
+
+<b>함께 쓰기</b>: 협업에 초대된 사람끼리 협업 도면의 핀·사진·댓글이 몇 초 안에 서로 들어가요.
+<b>Working together</b>: people invited to a shared drawing see each other's pins, photos and comments within seconds.
+<b>协作使用</b>：受邀协作的人之间，协作图纸的图钉、照片、评论几秒内就会互相同步。
+
+<b>사진대지 PDF</b>: 핀 표시 도면, 팀·업체별 현황표, 조치 전·후 사진대지를 한 번에 만들어 바로 보내요.
+<b>Photo sheet PDF</b>: creates the drawing with pins, status tables by team and contractor, and before/after photo sheets in one go, ready to send.
+<b>照片页 PDF</b>：一次生成带图钉的图纸、按团队·分包商统计的现况表、整改前后照片页，并可直接发送。
+
+<b>균열관리 엑셀</b>: 품질팀 균열 핀으로 「콘크리트 구조물 균열관리 현황」 양식(대장·평면도·사진대지·사진장부)을 그대로 채워요.
+<b>Crack control Excel</b>: fills in the site's concrete crack control form (register, plan, photo sheet, photo ledger) from the Quality team's crack pins.
+<b>裂缝管理 Excel</b>：用质量团队的裂缝图钉，自动填好现场使用的混凝土裂缝管理表格（台账、平面图、照片页、照片台账）。
+
+<b>신호가 없어도</b>: 지하층처럼 인터넷이 끊겨도 핀과 사진은 휴대폰에 보관됐다가 다시 연결되면 자동으로 올라가요.
+<b>No signal? No problem</b>: in basements and other places without internet, pins and photos are kept on your phone and uploaded automatically once you reconnect.
+<b>没有信号也能用</b>：在地下室等没有网络的地方，图钉和照片先保存在手机里，重新联网后自动上传。
+
+2{0}설치 (홈 화면에 추가)
+2{0}Install (add to home screen)
+2{0}安装（添加到主屏幕）
+
+핀톡은 앱스토어 없이 인터넷 주소로 여는 <b>웹앱</b>이에요. 한 번 홈 화면에 추가해 두면 일반 앱처럼 아이콘을 눌러 바로 열리고, 주소창 없이 화면을 넓게 써요.
+PinTalk is a <b>web app</b> you open from an internet address, with no app store needed. Add it to your home screen once and it opens from an icon like any other app, full screen without the address bar.
+PinTalk 是通过网址打开的<b>网页应用</b>，不需要应用商店。添加到主屏幕后，就能像普通应用一样点图标打开，没有地址栏，画面更大。
+
+주소: <b>daegeon1208-ui.github.io/pintalk/</b>
+Address: <b>daegeon1208-ui.github.io/pintalk/</b>
+网址：<b>daegeon1208-ui.github.io/pintalk/</b>
+
+아이폰
+iPhone
+iPhone
+
+안드로이드
+Android
+安卓
+
+<b>사파리</b>로 위 주소를 열어요.<small>다른 앱 안에서 링크를 눌러 열렸다면, 화면 오른쪽 아래나 ⋯ 메뉴의 <b>Safari로 열기</b>를 먼저 눌러 주세요.</small>
+Open the address above in <b>Safari</b>.<small>If the link opened inside another app, first tap <b>Open in Safari</b> at the bottom right or in the ⋯ menu.</small>
+用 <b>Safari</b> 打开上面的网址。<small>如果是在其他应用里点链接打开的，请先点右下角或 ⋯ 菜单中的<b>在 Safari 中打开</b>。</small>
+
+화면 아래(또는 주소창 옆)의 <b>공유 버튼</b> {0} 을 눌러요.<small>공유 버튼이 안 보이면 주소창 옆 <b>⋯</b> 를 누른 뒤 <b>공유</b>를 눌러요.</small>
+Tap the <b>Share button</b> {0} at the bottom of the screen (or next to the address bar).<small>If you can't see it, tap <b>⋯</b> next to the address bar, then <b>Share</b>.</small>
+点屏幕下方（或地址栏旁边）的<b>共享按钮</b> {0}。<small>看不到共享按钮时，点地址栏旁边的 <b>⋯</b>，再点<b>共享</b>。</small>
+
+올라온 목록을 위로 밀어 <b>홈 화면에 추가</b> {0} 를 눌러요.<small>목록에 없으면 맨 아래 <b>더 보기</b>나 <b>작업 편집</b>에서 찾을 수 있어요.</small>
+Swipe the list up and tap <b>Add to Home Screen</b> {0}.<small>If it isn't there, look under <b>View More</b> or <b>Edit Actions</b> at the bottom.</small>
+把弹出的列表向上滑，点<b>添加到主屏幕</b> {0}。<small>列表里没有时，可以在最下面的<b>更多</b>或<b>编辑操作</b>中找到。</small>
+
+이름이 <b>핀톡</b>인지 보고 오른쪽 위 <b>추가</b>를 눌러요.<small><b>웹 앱으로 열기</b> 스위치가 보이면 켜 둔 채로 추가하세요.</small>
+Check that the name is <b>핀톡</b> (PinTalk in Korean) and tap <b>Add</b> at the top right.<small>If you see an <b>Open as Web App</b> switch, leave it on.</small>
+确认名称是<b>핀톡</b>（PinTalk 的韩文名），然后点右上角的<b>添加</b>。<small>如果看到<b>作为网页 App 打开</b>开关，请保持开启。</small>
+
+홈 화면에 생긴 <b>핀톡 아이콘</b>을 눌러 열어요. 다음부터는 이 아이콘으로 열면 돼요.
+Tap the new <b>PinTalk icon</b> on your home screen. From now on, just open it from this icon.
+点主屏幕上新出现的 <b>PinTalk 图标</b>打开。以后都用这个图标打开即可。
+
+<b>아이폰은 사파리를 권장해요.</b> 크롬에서도 공유 버튼으로 추가할 수 있지만, 사파리에서 추가해야 가장 안정적으로 열려요.
+<b>On iPhone we recommend Safari.</b> You can also add it from Chrome's share button, but adding it from Safari works most reliably.
+<b>iPhone 建议使用 Safari。</b>在 Chrome 中也可以用共享按钮添加，但用 Safari 添加最稳定。
+
+<b>크롬</b>으로 위 주소를 열어요.<small>다른 앱 안에서 열렸다면 오른쪽 위 ⋮ 메뉴의 <b>다른 브라우저로 열기</b>나 <b>Chrome으로 열기</b>를 먼저 눌러 주세요.</small>
+Open the address above in <b>Chrome</b>.<small>If the link opened inside another app, first tap <b>Open in browser</b> or <b>Open in Chrome</b> in the ⋮ menu at the top right.</small>
+用 <b>Chrome</b> 打开上面的网址。<small>如果是在其他应用里打开的，请先点右上角 ⋮ 菜单中的<b>在其他浏览器中打开</b>或<b>在 Chrome 中打开</b>。</small>
+
+화면 아래에 <b>앱 설치</b> 안내가 뜨면 바로 <b>설치</b>를 눌러도 돼요. 안 뜨면 다음 단계로.
+If an <b>Install app</b> message appears at the bottom, you can tap <b>Install</b> right away. If not, go to the next step.
+如果屏幕下方出现<b>安装应用</b>提示，直接点<b>安装</b>即可。没有出现就看下一步。
+
+오른쪽 위 <b>점 세 개 버튼</b> {0} 를 눌러요.
+Tap the <b>three-dot button</b> {0} at the top right.
+点右上角的<b>三点按钮</b> {0}。
+
+<b>홈 화면에 추가</b>를 누르고, 이어서 <b>설치</b>(또는 <b>추가</b>)를 눌러요.<small>메뉴에 <b>앱 설치</b>로 나오기도 해요. 같은 기능이에요.</small>
+Tap <b>Add to Home screen</b>, then <b>Install</b> (or <b>Add</b>).<small>The menu may say <b>Install app</b> instead. It does the same thing.</small>
+点<b>添加到主屏幕</b>，再点<b>安装</b>（或<b>添加</b>）。<small>菜单里也可能显示为<b>安装应用</b>，功能相同。</small>
+
+홈 화면(또는 앱 목록)에 생긴 <b>핀톡 아이콘</b>을 눌러 열어요.
+Tap the new <b>PinTalk icon</b> on your home screen (or in the app list).
+点主屏幕（或应用列表）里新出现的 <b>PinTalk 图标</b>打开。
+
+<b>삼성 인터넷을 쓴다면</b> 화면 아래 <b>≡</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b>을 눌러요.
+<b>Using Samsung Internet?</b> Tap <b>≡</b> at the bottom → <b>Add page to</b> → <b>Home screen</b>.
+<b>如果使用三星浏览器</b>，点屏幕下方的 <b>≡</b> → <b>添加页面至</b> → <b>主屏幕</b>。
+
+<b>아이콘이나 이름이 예전 그대로라면</b> 홈 화면에서 앱을 지우고 다시 추가하세요. 앱 내용은 열 때마다 자동으로 최신이 돼요. 홈 화면의 앱을 지우면 <b>개인 도면</b>은 로그인 후 다시 받을 수 있지만, 서버에 아직 올라가지 않은 핀은 사라질 수 있으니 인터넷이 연결된 상태에서 지워 주세요.
+<b>If the icon or name still looks old</b>, delete the app from your home screen and add it again. The app itself updates every time you open it. After deleting, <b>personal drawings</b> can be downloaded again when you log in, but pins not yet uploaded may be lost, so delete it only while you are online.
+<b>如果图标或名称还是旧的</b>，请从主屏幕删除应用后重新添加。应用内容每次打开都会自动更新。删除后，<b>个人图纸</b>可在登录后重新下载，但尚未上传到服务器的图钉可能会丢失，所以请在联网状态下删除。
+
+3{0}처음 연결과 로그인
+3{0}First connection and login
+3{0}首次连接与登录
+
+처음 열면 <b>① 서버 연결 → ② 로그인</b> 두 단계가 나와요. 관리자가 보낸 <b>자동 연결 링크</b>로 열면 서버 연결이 저절로 끝나서 ② 로그인부터 시작해요. (링크는 보낸 날부터 7일 동안 쓸 수 있어요) 위쪽에서 <b>한국어 · English · 中文</b>을 고를 수 있어요.
+The first time you open PinTalk there are two steps: <b>① Server connection → ② Log in</b>. If you open the <b>auto-connect link</b> your admin sent, the server connection is done for you and you start at ② Log in. (The link works for 7 days after it is sent.) You can choose <b>한국어 · English · 中文</b> at the top.
+第一次打开时有两步：<b>① 服务器连接 → ② 登录</b>。如果用管理员发来的<b>自动连接链接</b>打开，服务器连接会自动完成，直接从 ② 登录开始。（链接自发送之日起 7 天内有效）在上方可以选择<b>한국어 · English · 中文</b>。
+
+서버 연결 화면
+Server connection screen
+服务器连接画面
+
+① 서버 연결
+① Server connection
+① 服务器连接
+
+로그인 화면
+Log in screen
+登录画面
+
+② 로그인
+② Log in
+② 登录
+
+회원가입 화면
+Sign up screen
+注册画面
+
+처음 쓰는 사람: 회원가입
+New here: Sign up
+第一次使用：注册
+
+<b>① 서버 연결</b>
+<b>① Server connection</b>
+<b>① 服务器连接</b>
+
+<b>서버 주소</b>: 관리자에게 받은 주소를 그대로 넣어요.
+<b>Server address</b>: enter the address from your admin exactly as given.
+<b>服务器地址</b>：原样输入管理员给你的地址。
+
+<b>팀 PIN</b>: 관리자에게 받은 번호예요.
+<b>Team PIN</b>: the number from your admin.
+<b>团队 PIN</b>：管理员给你的号码。
+
+<b>다음</b>을 누르면 로그인 화면으로 넘어가요.
+Tap <b>Next</b> to go to the login screen.
+点<b>下一步</b>进入登录画面。
+
+<b>② 로그인</b>
+<b>② Log in</b>
+<b>② 登录</b>
+
+<b>이름</b>: 실명으로 넣어 주세요. 핀·댓글에 이 이름이 표시돼요.
+<b>Name</b>: use your real name. It is shown on your pins and comments.
+<b>姓名</b>：请输入真实姓名。图钉和评论上会显示这个名字。
+
+<b>비밀번호</b>: 가입할 때 정한 비밀번호예요. 잊었으면 관리자에게 초기화를 부탁하세요.
+<b>Password</b>: the one you set when signing up. If you forgot it, ask an admin to reset it.
+<b>密码</b>：注册时设置的密码。忘记时请让管理员重置。
+
+<b>로그인 유지</b>를 켜 두면 다음부터 바로 열려요. 비밀번호는 휴대폰에 저장하지 않아요. 함께 쓰는 기기에서는 꺼 두세요.
+Turn on <b>Stay signed in</b> to go straight in next time. Your password is not stored on the phone. Turn it off on a shared device.
+开启<b>保持登录</b>后，下次会直接打开。密码不会保存在手机里。在共用设备上请关闭。
+
+<b>회원가입</b>
+<b>Sign up</b>
+<b>注册</b>
+
+<b>이름</b>(실명)과 <b>비밀번호</b>(8자 이상)를 두 번 넣어요.
+Enter your <b>name</b> (real name) and a <b>password</b> (8 characters or more) twice.
+输入<b>姓名</b>（真实姓名），再输入两次<b>密码</b>（8 位以上）。
+
+<b>내 팀</b>: 새 핀을 찍을 때 먼저 골라질 팀이에요.
+<b>My team</b>: the team selected first when you place a new pin.
+<b>我的团队</b>：打新图钉时默认选中的团队。
+
+<b>가입 신청하기</b>를 누르면 관리자에게 알림이 가고, 관리자가 <b>승인하면</b> 로그인할 수 있어요.
+Tap <b>Request sign-up</b> and the admins are notified. You can log in once an admin <b>approves</b> it.
+点<b>申请注册</b>后会通知管理员，管理员<b>批准后</b>就可以登录。
+
+인터넷이 안 될 때는 맨 아래 <b>오프라인으로 들어가기</b>를 누르면 휴대폰에 저장된 개인 도면과 핀을 바로 볼 수 있어요. 휴대폰을 가로로 눕히면 아이콘·이름과 입력 칸이 화면 가운데에 함께 놓여요.
+Without internet, tap <b>Enter offline</b> at the bottom to see the personal drawings and pins saved on your phone. If you turn the phone sideways, the logo and input fields are shown together in the center.
+没有网络时，点最下面的<b>离线进入</b>，就能直接查看保存在手机里的个人图纸和图钉。手机横过来时，图标·名称和输入框会一起显示在画面中间。
+
+4{0}도면 목록
+4{0}Drawing list
+4{0}图纸列表
+
+로그인한 뒤 첫 화면
+First screen after login
+登录后的第一个画面
+
+<b>검색</b>: 도면 이름 일부만 넣어도 바로 찾아요.
+<b>Search</b>: type any part of a drawing name to find it.
+<b>搜索</b>：输入图纸名称的一部分就能找到。
+
+<b>개인 도면 / 협업 도면</b> 탭으로 나눠 봐요(15번 참고). 카드에는 미조치·완료 핀 수, 쪽 수, 올린 날짜, 참가자가 보여요. <b>☆</b>를 누르면 즐겨찾기가 되어 목록 맨 위에 고정돼요.
+Switch between the <b>Personal drawings / Shared drawings</b> tabs (see section 15). Each card shows Open and Done pin counts, pages, upload date and members. Tap <b>☆</b> to keep a drawing at the top of the list.
+用<b>个人图纸 / 协作图纸</b>标签分开查看（参见第 15 节）。卡片上显示未整改·完成图钉数、页数、上传日期和参与人数。点 <b>☆</b> 可收藏并固定在列表最上方。
+
+<b>⋯</b>: 도면 설정을 열어요(5번). 남이 비밀번호를 건 도면은 비밀번호를 넣기 전까지 ⋯ 이 흐리게 보이고 열리지 않아요.
+<b>⋯</b>: opens drawing settings (section 5). If someone else set a password on a drawing, ⋯ is faded and won't open until you enter the password.
+<b>⋯</b>：打开图纸设置（第 5 节）。别人设置了密码的图纸，在输入密码之前 ⋯ 显示为浅色，无法打开。
+
+<b>연결 점</b>: 초록이면 서버와 연결됨, 빨강이면 끊김이에요. 누르면 자동 연결 링크 보내기와 로그아웃이 있어요(15번).
+<b>Connection dot</b>: green means connected to the server, red means disconnected. Tap it to send an auto-connect link or log out (section 15).
+<b>连接指示点</b>：绿色表示已连接服务器，红色表示已断开。点它可以发送自动连接链接或退出登录（第 15 节）。
+
+<b>🔔 알림</b>: 빨간 숫자는 아직 안 읽은 알림이에요(14번).
+<b>🔔 Notifications</b>: the red number shows unread notifications (section 14).
+<b>🔔 通知</b>：红色数字是未读通知数（第 14 节）。
+
+<b>⚙️ 설정</b>(16번).
+<b>⚙️ Settings</b> (section 16).
+<b>⚙️ 设置</b>（第 16 节）。
+
+<b>＋ 도면 불러오기</b>: 메일·파일 앱에 받은 <b>PDF</b>나 캐드 <b>DWG</b>를 골라요. DWG는 휴대폰 안에서 PDF로 바꿔 넣어요.
+<b>＋ Import drawing</b>: pick a <b>PDF</b> or CAD <b>DWG</b> you received in your mail or files app. DWG files are converted to PDF on your phone.
+<b>＋ 导入图纸</b>：选择在邮件·文件应用中收到的 <b>PDF</b> 或 CAD <b>DWG</b>。DWG 会在手机里转换成 PDF。
+
+점선 테두리 카드의 <b>받기</b>는 협업 도면이 아직 이 휴대폰에 없다는 뜻이에요. 누르면 받아서 열려요.
+<b>Download</b> on a card with a dashed border means the shared drawing isn't on this phone yet. Tap it to download and open.
+虚线边框卡片上的<b>下载</b>表示这张协作图纸还不在本手机上。点它就会下载并打开。
+
+관리자에게는 맨 위에 <b>관리자</b> 버튼이 보여요. 누르면 「이름(테스트)」 임시 계정으로 바뀌어 일반 사용자 화면을 확인할 수 있어요.
+Admins see an <b>Admin</b> button at the top. It switches to a temporary "name (test)" account so you can check what regular users see.
+管理员在最上方会看到<b>管理员</b>按钮。点它会切换到“姓名(测试)”临时账号，可以确认普通用户看到的画面。
+
+5{0}도면 설정과 쪽 편집
+5{0}Drawing settings and pages
+5{0}图纸设置与页面编辑
+
+도면 설정
+Drawing settings
+图纸设置
+
+⋯ 도면 설정
+⋯ Drawing settings
+⋯ 图纸设置
+
+쪽 편집
+Edit pages
+编辑页面
+
+쪽 크게 보기
+Page enlarged
+放大查看页面
+
+작은 도면을 눌러 크게 보기
+Tap a thumbnail to enlarge it
+点小图放大查看
+
+<b>도면 설정</b>에 있는 것들:
+What's in <b>drawing settings</b>:
+<b>图纸设置</b>中的功能：
+
+<b>공유하기</b>: 핀 표시 도면과 사진대지를 PDF로 만들어 보내요.
+<b>Share</b>: makes a PDF of the drawing with pins and the photo sheet, and sends it.
+<b>分享</b>：把带图钉的图纸和照片页做成 PDF 发送。
+
+<b>도면 정보</b>: 올린 사람, 팀별 핀 수, 참가자, 최근 바뀐 핀.
+<b>Drawing info</b>: uploader, pins by team, members, recently changed pins.
+<b>图纸信息</b>：上传人、各团队图钉数、参与人、最近修改的图钉。
+
+<b>이름 바꾸기 · 쪽 편집 · 도면 복사</b>(핀·사진까지 또는 도면만). 협업 도면은 <b>올린 사람과 관리자만</b> 할 수 있어요.
+<b>Rename · Edit pages · Copy drawing</b> (with pins and photos, or drawing only). On shared drawings <b>only the uploader and admins</b> can do this.
+<b>重命名 · 编辑页面 · 复制图纸</b>（连同图钉·照片，或仅图纸）。协作图纸<b>只有上传人和管理员</b>可以操作。
+
+<b>개인 도면으로 바꾸기 / 협업 도면으로 바꾸기</b>. 협업으로 바꾸면 먼저 도면 파일(MB)을 올리고, 이어서 핀이 <b>“핀 올리는 중 42% (32/75개)”</b>처럼 진행률로 보여요. 사진이 많으면 몇 분 걸리니 100%가 될 때까지 핀톡을 켜 두세요.
+<b>Make personal drawing / Make shared drawing</b>. When you make it shared, the drawing file (MB) is uploaded first, then the pins with progress like <b>"Uploading pins 42% (32/75)"</b>. With many photos this can take a few minutes, so keep PinTalk open until it reaches 100%.
+<b>改为个人图纸 / 改为协作图纸</b>。改为协作时，先上传图纸文件（MB），然后像<b>“正在上传图钉 42% (32/75个)”</b>这样显示图钉上传进度。照片多时需要几分钟，到 100% 之前请保持 PinTalk 打开。
+
+<b>팀·업체·공종 목록</b>: 현장 전체가 함께 쓰는 목록이에요(관리자, 16번).
+<b>Team·contractor·trade list</b>: one list used by the whole site (admin, section 16).
+<b>团队·分包商·工种列表</b>：整个现场共用的列表（管理员，第 16 节）。
+
+<b>협업 요청 보내기</b>, <b>비밀번호 걸기</b> (협업 도면, 올린 사람·관리자).
+<b>Send share request</b>, <b>Set password</b> (shared drawings; uploader and admins).
+<b>发送协作请求</b>、<b>设置密码</b>（协作图纸，上传人·管理员）。
+
+<b>삭제</b>: 협업 도면은 함께 쓰는 사람 모두에게서 지워지니 조심하세요.
+<b>Delete</b>: a shared drawing is deleted for everyone who uses it, so be careful.
+<b>删除</b>：协作图纸会从所有共用的人那里删除，请小心。
+
+<b>쪽 편집</b>
+<b>Edit pages</b>
+<b>编辑页面</b>
+
+<b>작은 도면을 누르면 크게</b> 볼 수 있어요. 두 손가락으로 확대하고, ‹ › 로 다른 쪽을 넘겨 봐요.
+<b>Tap a thumbnail to enlarge it.</b> Zoom with two fingers and use ‹ › to see other pages.
+<b>点小图可以放大查看。</b>用两根手指缩放，用 ‹ › 翻看其他页。
+
+<b>쪽 이름</b>(예: 지하 4층)을 붙이면 도면 화면과 사진대지에 이 이름이 나와요. PDF에 미리 쪽 이름이 들어 있으면 불러올 때 저절로 채워져요.
+Give a page a <b>name</b> (e.g. B4F) and it appears on the drawing view and photo sheet. If the PDF already has page names, they are filled in when you import it.
+给页面起<b>名称</b>（例如：地下4层），图纸画面和照片页上就会显示这个名称。如果 PDF 里已有页面名称，导入时会自动填好。
+
+<b>다른 PDF·DWG 더하기</b>로 쪽을 합치고, ↑ ↓ 로 순서를, ✕ 로 쪽을 빼요. 핀이 있는 쪽은 뺄 수 없어요.
+Use <b>Add another PDF·DWG</b> to append pages, ↑ ↓ to reorder them and ✕ to remove them. Pages with pins can't be removed.
+用<b>追加其他 PDF·DWG</b> 合并页面，用 ↑ ↓ 调整顺序，用 ✕ 去掉页面。有图钉的页面不能去掉。
+
+6{0}도면 화면과 거르기
+6{0}Drawing view and filters
+6{0}图纸画面与筛选
+
+도면을 누르면 열려요. <b>두 손가락으로 벌리면 확대</b>, <b>한 손가락으로 끌면 이동</b>이에요.
+Tap a drawing to open it. <b>Spread two fingers to zoom</b>, <b>drag one finger to pan</b>.
+点图纸就会打开。<b>双指张开可放大</b>，<b>单指拖动可移动</b>。
+
+도면 화면
+Drawing view
+图纸画面
+
+거르기
+Filters
+筛选
+
+안전팀·전기팀을 끈 모습
+Safety and Electrical teams turned off
+关闭安全团队·电气团队后的画面
+
+보일 핀 고르기
+Choosing which pins to show
+选择要显示的图钉
+
+보기 핀을 누른 모습
+After tapping View pins
+点“查看图钉”后的画面
+
+<b>도면 화면</b>
+<b>Drawing view</b>
+<b>图纸画面</b>
+
+<b>도면 이름(ⓘ)</b>: 누르면 도면 정보가 나와요.
+<b>Drawing name (ⓘ)</b>: tap to see drawing info.
+<b>图纸名称（ⓘ）</b>：点它查看图纸信息。
+
+<b>자 모양 버튼</b>: 길이·선 간격·면적 재기(7번).
+<b>Ruler button</b>: measure length, line spacing and area (section 7).
+<b>尺子按钮</b>：测量长度·线间距·面积（第 7 节）。
+
+<b>▲ 탭</b>: 위로 밀거나 한 번 누르면 팀·업체·공종 거르기 줄이 펼쳐지고, <b>▼</b>를 아래로 밀거나 다시 누르면 접혀요.
+<b>▲ tab</b>: swipe up or tap to open the team, contractor and trade filter rows. Swipe <b>▼</b> down or tap again to close them.
+<b>▲ 标签</b>：向上滑或点一下，会展开团队·分包商·工种筛选行；把 <b>▼</b> 向下滑或再点一下就收起。
+
+<b>‹ 쪽 이름 ›</b>: 쪽이 여러 개인 도면을 넘겨요.
+<b>‹ page name ›</b>: moves between pages of a multi-page drawing.
+<b>‹ 页面名称 ›</b>：在多页图纸中翻页。
+
+<b>보기 핀</b>: 지금 보이는 핀 수(전체 · 이 쪽)예요. 누르면 보일 핀을 골라요.
+<b>View pins</b>: how many pins are shown now (all · this page). Tap to choose which pins to show.
+<b>查看图钉</b>：当前显示的图钉数（全部 · 本页）。点它可以选择要显示的图钉。
+
+<b>목록</b>: 찍은 핀과 댓글을 한눈에(11번).
+<b>List</b>: all pins and comments at a glance (section 11).
+<b>列表</b>：一览所有图钉和评论（第 11 节）。
+
+<b>핀 버튼</b>: 핀을 찍고 고정하는 가운데 빨간 버튼(7번).
+<b>Pin button</b>: the red button in the middle that places and fixes a pin (section 7).
+<b>图钉按钮</b>：中间的红色按钮，用来打图钉并固定（第 7 节）。
+
+<b>내보내기</b>: 사진대지 PDF, 도면 PDF, 부분 캡처(12번).
+<b>Export</b>: photo sheet PDF, drawing PDF, partial capture (section 12).
+<b>导出</b>：照片页 PDF、图纸 PDF、局部截图（第 12 节）。
+
+<b>거르기</b>
+<b>Filters</b>
+<b>筛选</b>
+
+<b>팀 줄</b>: 누를 때마다 그 팀 핀이 보였다 숨었다 해요. 여러 팀을 함께 볼 수 있어요.
+<b>Team row</b>: each tap shows or hides that team's pins. You can show several teams together.
+<b>团队行</b>：每点一次，该团队的图钉就显示或隐藏。可以同时查看多个团队。
+
+<b>업체 줄</b>: 고른 팀의 핀에 있는 업체만 나와요. <b>전체</b>를 누르면 거르기가 풀려요.
+<b>Contractor row</b>: only contractors on the selected teams' pins. Tap <b>All</b> to clear the filter.
+<b>分包商行</b>：只列出所选团队图钉中的分包商。点<b>全部</b>解除筛选。
+
+<b>공종 줄</b>: 고른 업체의 공종만 나와요.
+<b>Trade row</b>: only trades of the selected contractor.
+<b>工种行</b>：只列出所选分包商的工种。
+
+<b>보일 핀 고르기</b>
+<b>Choosing which pins to show</b>
+<b>选择要显示的图钉</b>
+
+<b>전체 · 조치 전 · 조치 후 · 기록</b> 가운데 하나를 고르면 그 핀만 도면에 보여요. 오른쪽 숫자는 핀 수예요.
+Pick one of <b>All · Before · After · Record</b> and only those pins appear on the drawing. The number on the right is the pin count.
+在<b>全部 · 整改前 · 整改后 · 记录</b>中选一个，图纸上就只显示这些图钉。右边的数字是图钉数。
+
+고르고 나면 아래 칸 이름이 <b>조치 전</b>처럼 바뀌어요. 다시 눌러 <b>전체</b>를 고르면 모두 보여요.
+After you choose, the label at the bottom changes, for example to <b>Before</b>. Tap it again and choose <b>All</b> to show everything.
+选好后，下方的文字会变成<b>整改前</b>等。再点一次并选<b>全部</b>，就会全部显示。
+
+조치완료 핀은 흐리게 ✓ 로, 기록만 핀은 속이 빈 모양으로 보여요. 핀이 겹칠 만큼 축소하면 작은 점으로 보이고, 확대하면 번호가 나와요.
+Done pins look faded with a ✓, and record-only pins look hollow. When you zoom out far enough for pins to overlap they become small dots; zoom in to see the numbers.
+已整改的图钉显示为浅色并带 ✓，仅记录的图钉显示为空心。缩小到图钉会重叠时，图钉变成小圆点，放大后就能看到编号。
+
+7{0}핀 찍기
+7{0}Placing pins
+7{0}打图钉
+
+핀 찍기 시작
+Start placing a pin
+开始打图钉
+
+① 핀 버튼을 누른 모습
+① After tapping the pin button
+① 点图钉按钮后
+
+임시 핀
+Temporary pin
+临时图钉
+
+② 위치를 누른 모습
+② After tapping a spot
+② 点位置后
+
+가운데 <b>핀 버튼</b>을 누르면 핀 찍기가 시작되고 아래에 핀 모양(<b>점·도형·자유</b>)이 나와요. 도형을 고르면 아래 줄에서 <b>사각형·원형·다각형</b>을 고를 수 있어요. 보통은 <b>점</b>이면 돼요.
+Tap the <b>pin button</b> in the middle to start. The pin types (<b>Point · Shape · Freehand</b>) appear at the bottom. With Shape you can choose <b>Rectangle · Circle · Polygon</b> in the row below. Usually <b>Point</b> is all you need.
+点中间的<b>图钉按钮</b>就开始打图钉，下方出现图钉类型（<b>点·图形·自由</b>）。选图形时，可在下一行选择<b>矩形·圆形·多边形</b>。一般用<b>点</b>就可以。
+
+도면에서 위치를 한 번 누르면 빨간 <b>＋ 임시 핀</b>이 놓여요. 다른 곳을 누르면 옮겨지고, 꾹 누르면 끌어서 맞출 수 있어요.
+Tap a spot on the drawing to put down a red <b>＋ temporary pin</b>. Tap elsewhere to move it, or press and hold to drag it into place.
+在图纸上点一下位置，就会放上红色的<b>＋ 临时图钉</b>。点别处会移过去，长按后可以拖动调整。
+
+<b>핀 버튼을 한 번 더</b> 누르면 고정되고 핀 창이 열려요. 그만두려면 <b>취소</b>.
+<b>Tap the pin button once more</b> to fix it and open the pin window. To stop, tap <b>Cancel</b>.
+<b>再点一次图钉按钮</b>就会固定并打开图钉窗口。不想继续时点<b>取消</b>。
+
+<b>구역 핀:</b> 사각형·원형은 끌어서 그리고, 다각형은 꼭짓점을 차례로 누른 뒤 핀 버튼으로 고정해요. <b>자유</b>는 한 손가락으로 그려요(두 손가락은 확대·이동). 아래 줄의 <b>구름 테두리</b>를 켜면 도형이 도면 수정 구름처럼 표시되고(수정·재시공 구역 표시에 좋아요), 자유 그리기는 한 바퀴 돌려 처음 자리 근처에서 닫으면 구름이 돼요. 스위치는 다음에도 켜진 채로 기억돼요.
+<b>Area pins:</b> drag to draw a rectangle or circle; for a polygon, tap each corner and then the pin button. Draw <b>Freehand</b> with one finger (two fingers zoom and pan). Turn on <b>Cloud border</b> to draw shapes like a revision cloud, which is handy for areas to correct or redo. A freehand line becomes a cloud if you go all the way around and close it near the start. The switch stays the way you left it.
+<b>区域图钉：</b>矩形·圆形用拖动来画；多边形依次点各个角，再用图钉按钮固定。<b>自由</b>用一根手指画（两根手指是缩放·移动）。打开下一行的<b>云线边框</b>，图形会像图纸修改云线一样显示（适合标出要修改·返工的区域）；自由画线时绕一圈并在起点附近闭合，就会变成云线。开关状态下次也会保留。
+
+길이·선 간격·면적 재기
+Measuring length, line spacing and area
+测量长度·线间距·面积
+
+도면 화면 위쪽 <b>자 모양 버튼</b>을 누르면 보던 도면·쪽이 측정 화면으로 열려요. 도면과 핀은 바뀌지 않아요.
+Tap the <b>ruler button</b> at the top of the drawing view to open the same drawing and page in the measuring screen. The drawing and pins are not changed.
+点图纸画面上方的<b>尺子按钮</b>，正在看的图纸和页面会在测量画面中打开。图纸和图钉不会改变。
+
+처음 한 번 위쪽 <b>눈금</b> 칩을 눌러 눈금을 맞춰요. 치수선 양 끝처럼 길이를 아는 두 점을 찍고 실제 치수(mm)를 넣는 게 가장 정확해요. 축척(1/50 등)으로 맞출 수도 있어요.
+The first time, tap the <b>Scale</b> chip at the top to set the scale. The most accurate way is to tap two points whose distance you know, such as the ends of a dimension line, and enter the real length (mm). You can also enter a ratio (such as 1/50).
+第一次先点上方的<b>比例</b>按钮设置比例。最准确的方法是点两个已知距离的点（例如尺寸线两端），再输入实际尺寸（mm）。也可以按比例尺（1/50 等）设置。
+
+<b>거리</b>는 두 점을 차례로 찍고, <b>선 간격</b>은 첫 번째 선을 찍은 뒤 다음 선을 찍으면 수직 간격이 나와요.
+For <b>Distance</b>, tap two points. For <b>Line spacing</b>, tap the first line and then the next one to get the perpendicular gap.
+<b>距离</b>：依次点两个点。<b>线间距</b>：点第一条线，再点下一条线，就得到垂直间距。
+
+<b>면적</b>은 모서리를 차례로 찍고 첫 점을 다시 찍거나 아래 가운데 빨간 <b>✓ 버튼</b>을 누르면 m²와 둘레가 나와요.
+For <b>Area</b>, tap the corners in order, then tap the first point again or the red <b>✓ button</b> at the bottom center to get m² and the perimeter.
+<b>面积</b>：依次点各个角，再点一次第一个点，或点下方中间的红色 <b>✓ 按钮</b>，就会得到 m² 和周长。
+
+아래 ↶ ↷ 아이콘으로 되돌리기·다시 하기를 할 수 있어요. 하나를 다 재면 <b>이동</b>으로 돌아가요. 눈금·거리의 두 번째 점은 선에 <b>직각</b>인 자리(⊥ 표시)에도 붙어요. 위쪽 <b>목록</b>에서 면적·부피 합계와 잰 값을 모아 보고, 누르면 그 자리로 가요.
+Use ↶ ↷ at the bottom to undo and redo. After each measurement the tool returns to <b>Pan</b>. When setting the scale or measuring distance, the second point also snaps where it is <b>perpendicular</b> to a line (marked ⊥). <b>List</b> at the top collects your measurements with total area and volume; tap one to go to it.
+用下方的 ↶ ↷ 图标撤销·重做。每测完一项会回到<b>移动</b>。设置比例或测距离时，第二个点也会吸附到与线<b>垂直</b>的位置（显示 ⊥）。上方的<b>列表</b>汇总面积·体积合计和测量值，点一下就跳到该位置。
+
+잰 값(빨간 글자)을 누르면 창이 열려요. <b>점 옮기기</b>로 흰 점(또는 그 아래)을 끌어 고치거나(점은 손가락 위로 따라오고 값이 바로 바뀌어요) <b>삭제</b>할 수 있고, 면적은 <b>깊이(mm)</b>를 넣으면 부피(m³)도 나와요. 면적의 점 옮기기에서는 변 가운데 <b>＋</b>를 끌거나 눌러 점을 더하고, 점을 눌러 고른 뒤 <b>점 지우기</b>로 뺄 수 있어요.
+Tap a measured value (red label) to open its window. With <b>Move points</b>, drag the white point (or just below it) to adjust; the point follows above your finger and the value updates as you drag. You can also <b>delete</b> it. For an area, enter a <b>depth (mm)</b> to get the volume (m³). While moving points of an area, drag or tap the <b>＋</b> in the middle of a side to add a point, or select a point and tap <b>Delete point</b>.
+点测量值（红色文字）会打开窗口。用<b>移动点</b>拖动白点（或它的下方）来调整（点会显示在手指上方，数值随之变化），也可以<b>删除</b>。面积输入<b>深度(mm)</b> 后还会算出体积（m³）。移动面积的点时，拖动或点击边中间的 <b>＋</b> 可以加点，选中某个点后用<b>删除点</b>去掉。
+
+캐드에서 뽑은 PDF는 선 끝·교차점·선 위에 <b>스냅</b>이 붙어요(위쪽 스냅 칩으로 켜고 끔). 잰 값을 누르면 <b>메모</b>를 남길 수 있어요. 찍을 때는 손가락 위 십자선과 돋보기를 보고 맞추세요. 다 쓰면 <b>닫기</b>.
+With PDFs exported from CAD, points <b>snap</b> to line ends, intersections and lines (turn it on or off with the Snap chip at the top). Tap a value to add a <b>memo</b>. Use the crosshair and magnifier above your finger to aim. Tap <b>Close</b> when finished.
+由 CAD 导出的 PDF，会<b>捕捉</b>线端·交点·线上的点（用上方的捕捉按钮开关）。点测量值可以留<b>备注</b>。点位置时，请看手指上方的十字线和放大镜对准。用完点<b>关闭</b>。
+
+잰 치수와 눈금은 이 휴대폰에 도면·쪽마다 저장돼요. 측정을 닫아도 남아 있고, 핀 화면 위쪽 <b>치수</b> 스위치로 도면 위에 보이거나 숨길 수 있어요. 여러 쪽 도면은 눈금을 맞출 때 다른 쪽에도 쓸지 물어보고, 쪽마다 따로 고칠 수도 있어요. 스캔한 도면은 선 정보가 없어 스냅 없이 손으로 찍어 재요.
+Measurements and scale are saved on this phone for each drawing and page. They stay after you close the measuring screen, and the <b>Dimensions</b> switch at the top of the drawing view shows or hides them. For multi-page drawings you are asked whether to use the scale on the other pages too, and you can change each page separately. Scanned drawings have no line data, so you measure by hand without snapping.
+测量的尺寸和比例按图纸·页面保存在本手机。关闭测量后仍会保留，用图纸画面上方的<b>尺寸</b>开关可以在图纸上显示或隐藏。多页图纸设置比例时会询问是否也用于其他页，也可以每页单独修改。扫描的图纸没有线条信息，只能不用捕捉、手动点选测量。
+
+8{0}핀 내용과 사진
+8{0}Pin details and photos
+8{0}图钉内容与照片
+
+핀 창은 위에 도면, 아래에 내용이 반씩 보여요. 손잡이를 올리면 크게, 내리면 닫혀요. <b>적는 즉시 저장</b>되고, 창 위 ‹ › 로 다음 핀으로 넘어가요.
+The pin window shows the drawing on top and the details below. Pull the handle up to enlarge it or down to close it. <b>Everything is saved as you type</b>, and ‹ › at the top moves to the next pin.
+图钉窗口上半是图纸，下半是内容。把手柄向上拉会变大，向下拉会关闭。<b>输入后立即保存</b>，用窗口上方的 ‹ › 切换到下一个图钉。
+
+핀 창 위쪽
+Pin window, top
+图钉窗口上部
+
+핀 창 아래쪽
+Pin window, further down
+图钉窗口下部
+
+사진 크게 보기
+Photo enlarged
+放大查看照片
+
+사진을 눌러 크게 본 모습
+After tapping a photo
+点照片放大后的画面
+
+<b>핀 창 위쪽</b>
+<b>Pin window, top</b>
+<b>图钉窗口上部</b>
+
+<b>기록 방식</b>: 조치가 필요한 하자·이슈는 <b>조치 전·후 관리</b>, 확인 내용·전달사항은 <b>기록만</b>을 골라요.
+<b>Record type</b>: choose <b>Before/after action</b> for defects and issues that need action, or <b>Record only</b> for checks and messages.
+<b>记录方式</b>：需要整改的缺陷·问题选<b>整改前后管理</b>；确认内容·通知事项选<b>仅记录</b>。
+
+<b>상태</b>: 처음엔 미조치예요. 조치가 끝나면 조치완료(9번).
+<b>Status</b>: starts as Open. Set it to Done when the work is finished (section 9).
+<b>状态</b>：一开始是未整改。整改结束后改为已整改（第 9 节）。
+
+<b>팀</b>: 담당 팀을 고르면 핀 색과 번호가 그 팀 것으로 바뀌어요. 설정에서 <b>내 기본 팀</b>을 정해 두면 처음부터 골라져 있어요. <b>품질팀</b>은 업체·공종 대신 <b>종류(균열 등)</b>를 골라요(13번).
+<b>Team</b>: choosing the team in charge changes the pin's color and number to that team's. If you set <b>My default team</b> in settings, it is already selected. For the <b>Quality team</b> you choose a <b>type (crack, etc.)</b> instead of contractor and trade (section 13).
+<b>团队</b>：选择负责团队后，图钉的颜色和编号会变成该团队的。在设置中选好<b>我的默认团队</b>，打开时就已选中。<b>质量团队</b>不选分包商·工种，而是选<b>类型（裂缝等）</b>（第 13 节）。
+
+<b>업체</b>: 고른 팀의 업체가 나와요.
+<b>Contractor</b>: shows the selected team's contractors.
+<b>分包商</b>：显示所选团队的分包商。
+
+<b>핀 창 아래쪽</b>
+<b>Pin window, further down</b>
+<b>图钉窗口下部</b>
+
+<b>업체</b>: 목록에서 고르거나 <b>직접 입력</b>. 모르면 <b>미분류</b>. 목록은 현장 전체가 함께 쓰고, 관리자가 <b>⚙ 목록 편집</b>이나 설정 › <b>팀·업체·공종 관리</b>에서 고쳐요(16번).
+<b>Contractor</b>: choose from the list or <b>Enter manually</b>. If you don't know, use <b>Unassigned</b>. The whole site uses one list; admins edit it with <b>⚙ Edit list</b> or in Settings › <b>Team·contractor·trade management</b> (section 16).
+<b>分包商</b>：从列表中选择或<b>直接输入</b>。不清楚时选<b>未分类</b>。列表由整个现场共用，管理员可在 <b>⚙ 编辑列表</b>或设置 › <b>团队·分包商·工种管理</b>中修改（第 16 节）。
+
+<b>공종</b>: 고른 업체의 공종만 나와요. 목록에 없으면 아래 칸에 직접 적어요.
+<b>Trade</b>: only the selected contractor's trades. If it isn't listed, type it in the box below.
+<b>工种</b>：只显示所选分包商的工种。列表里没有时，直接写在下面的框里。
+
+<b>내용</b>: 이슈·하자·전달사항을 적어요.
+<b>Description</b>: write the issue, defect or message.
+<b>内容</b>：填写问题·缺陷·通知事项。
+
+<b>사진(조치 전)</b>: <b>촬영</b> 또는 <b>앨범</b>을 눌러 넣어요. 여러 장 넣을 수 있고, 찍은 날짜별로 묶여 보여요. 컴퓨터에서는 사진을 핀 창에 끌어다 놓거나 붙여넣기 해도 돼요(아이폰 HEIC 사진도 돼요).
+<b>Photo (before)</b>, just below this screen: tap <b>Camera</b> or <b>Album</b>. You can add several photos, grouped by the date taken. On a computer you can also drag photos into the pin window or paste them (iPhone HEIC photos work too).
+<b>照片（整改前）</b>（稍微往下滑）：点<b>拍摄</b>或<b>相册</b>添加。可以放多张，按拍摄日期分组显示。在电脑上也可以把照片拖进图钉窗口或粘贴（iPhone 的 HEIC 照片也可以）。
+
+<b>사진 크게 보기</b>: 두 손가락으로 벌리거나 두 번 누르면 확대, 옆으로 밀면 다음 사진이에요.
+<b>Photo enlarged</b>: spread two fingers or double-tap to zoom, swipe sideways for the next photo.
+<b>放大查看照片</b>：双指张开或点两下放大，左右滑动看下一张。
+
+<b>↻ 회전</b>: 누를 때마다 시계 방향 90°.
+<b>↻ Rotate</b>: 90° clockwise with each tap.
+<b>↻ 旋转</b>：每点一次顺时针转 90°。
+
+<b>☆ 대표 사진</b>: 사진이 두 장 이상일 때 사진대지에 들어갈 사진을 정해요.
+<b>☆ Main photo</b>: when there are two or more photos, choose the one that goes in the photo sheet.
+<b>☆ 代表照片</b>：有两张以上照片时，决定哪一张放进照片页。
+
+<b>찍은 날짜 고치기</b>: 핀 창 아래 날짜 칸에서 찍은 날짜·시각을 고칠 수 있어요. 고치면 그 팀 핀 번호가 날짜 순서대로 다시 매겨져요.<br><b>컴퓨터에서는</b> 핀을 누르면 핀 창이 화면 오른쪽에 붙어 열려서 도면을 가리지 않아요.
+<b>Changing the date taken</b>: edit the date and time in the date field at the bottom of the pin window. That team's pins are then renumbered in date order.<br><b>On a computer</b>, the pin window opens on the right side of the screen so it doesn't cover the drawing.
+<b>修改拍摄日期</b>：在图钉窗口下方的日期栏可以修改拍摄日期和时间。修改后，该团队的图钉会按日期顺序重新编号。<br><b>在电脑上</b>，图钉窗口会贴在画面右侧打开，不会挡住图纸。
+
+핀 창 맨 아래 <b>위치 옮기기</b>로 핀 자리를 바꿔요(이미 찍은 핀은 꾹 눌러도 움직이지 않아요). 내용 수정·삭제·이동은 만든 사람과 관리자만 할 수 있어요.
+Use <b>Move position</b> at the bottom of the pin window to move a pin (a pin that is already placed doesn't move when you press and hold it). Only the person who made the pin and admins can edit, delete or move it.
+用图钉窗口最下方的<b>移动位置</b>改变图钉位置（已经打好的图钉长按也不会移动）。内容修改·删除·移动只有创建者和管理员可以操作。
+
+9{0}조치완료
+9{0}Marking a pin Done
+9{0}标记为已整改
+
+조치완료로 바꾼 핀
+A pin set to Done
+改为已整改的图钉
+
+<b>조치완료</b>를 누르면 누른 사람과 시각이 기록되고, 핀을 만든 사람에게 알림이 가요.
+Tap <b>Done</b> to record who did it and when. The person who made the pin is notified.
+点<b>已整改</b>会记录操作人和时间，并通知图钉的创建者。
+
+<b>완료 사진</b>과 <b>조치 후 코멘트</b> 칸이 생겨요. 조치 후 사진을 넣으면 사진대지에 조치 전·후가 나란히 들어가요.
+<b>Completion photo</b> and <b>Comment after action</b> fields appear (scroll down a little). Add a photo taken after the work and the photo sheet shows before and after side by side.
+会出现<b>完成照片</b>和<b>整改后备注</b>栏（稍微往下滑）。放入整改后的照片，照片页里就会并排显示整改前后。
+
+다른 사람이 만든 핀도 <b>조치완료, 조치 후 사진과 코멘트</b>는 협업에 있는 누구나 넣을 수 있고, 핀을 만든 사람에게 알림이 가요.
+On pins made by others, anyone the drawing is shared with can <b>mark Done and add completion photos and comments</b>. The person who made the pin is notified.
+别人创建的图钉，协作中的任何人都可以<b>标记已整改、添加完成照片和备注</b>，并会通知图钉的创建者。
+
+10{0}댓글
+10{0}Comments
+10{0}评论
+
+협업 도면의 핀에는 댓글을 달 수 있어요. 질문, 확인 요청, "오늘 오후까지 하겠습니다" 같은 답을 핀 위치와 함께 남겨요.
+You can comment on pins in shared drawings. Leave questions, requests to check, or replies like "Will do by this afternoon" right at the pin.
+协作图纸的图钉可以评论。提问、确认请求、“今天下午之前完成”这样的回复，都能和图钉位置一起留下。
+
+핀 댓글
+Pin comments
+图钉评论
+
+핀 창의 댓글
+Comments in the pin window
+图钉窗口中的评论
+
+댓글 목록
+Comment list
+评论列表
+
+목록 › 댓글 탭
+List › Comments tab
+列表 › 评论标签
+
+<b>핀 창의 댓글</b>
+<b>Comments in the pin window</b>
+<b>图钉窗口中的评论</b>
+
+댓글은 오래된 것부터 쌓여요. 내 댓글은 <b>수정</b>(‘수정됨’ 표시)·<b>삭제</b>할 수 있어요.
+Comments are listed oldest first. You can <b>edit</b> your own (marked "edited") or <b>delete</b> them.
+评论从旧到新排列。自己的评论可以<b>修改</b>（会显示“已修改”）或<b>删除</b>。
+
+댓글 칸에 적고 <b>등록</b>. 핀을 만든 사람과 그 핀에 댓글 단 사람에게 알림이 가요.
+Write in the comment box and tap <b>Post</b>. The person who made the pin and everyone who commented on it are notified.
+在评论框里输入后点<b>发布</b>。会通知图钉的创建者和在该图钉上评论过的人。
+
+<b>📣 이 핀 봐 달라고 호출하기</b>: 이름을 골라 이 핀을 봐 달라는 알림을 보내요(15번).
+<b>📣 Call someone to check this pin</b>: choose names and they get a notification asking them to look at this pin (section 15).
+<b>📣 呼叫他人查看此图钉</b>：选择姓名，向对方发送查看此图钉的通知（第 15 节）。
+
+<b>목록 › 댓글 탭</b>
+<b>List › Comments tab</b>
+<b>列表 › 评论标签</b>
+
+그 도면의 댓글을 최신순으로 모아 봐요. 누르면 그 핀으로 바로 가요.
+All comments on the drawing, newest first. Tap one to go straight to its pin.
+按最新顺序汇总这张图纸的评论。点一下就直接到该图钉。
+
+11{0}핀 목록
+11{0}Pin list
+11{0}图钉列表
+
+목록을 누른 모습
+After tapping List
+点列表后的画面
+
+<b>핀 · 댓글</b> 탭(협업 도면).
+<b>Pin · Comments</b> tabs (shared drawings).
+<b>图钉 · 评论</b>标签（协作图纸）。
+
+<b>선택</b>: 여러 핀을 골라 날짜·팀·업체·공종을 한꺼번에 바꾸거나, 고른 핀만 사진대지로 만들거나, 지워요.
+<b>Select</b>: choose several pins to change their date, team, contractor or trade together, make a photo sheet of just those pins, or delete them.
+<b>选择</b>：选多个图钉，一次修改日期·团队·分包商·工种，或只用所选图钉做照片页，或删除。
+
+<b>팀</b>으로 거르기(여러 팀 가능).
+Filter by <b>team</b> (several allowed).
+按<b>团队</b>筛选（可多选）。
+
+<b>내용 검색</b>: 내용·조치 코멘트·업체·공종·댓글에서 찾아요.
+<b>Search</b>: looks in descriptions, action comments, contractors, trades and comments.
+<b>内容搜索</b>：在内容·整改备注·分包商·工种·评论中查找。
+
+<b>전체 · 미조치 · 조치완료 · 기록</b>으로 거르기.
+Filter by <b>All · Open · Done · Record</b>.
+按<b>全部 · 未整改 · 已整改 · 记录</b>筛选。
+
+사진, 내용, 조치 코멘트, 업체, 쪽, 날짜, 댓글 수가 보여요. 누르면 도면에서 그 핀으로 이동해요.
+Shows photo, description, action comment, contractor, page, date and number of comments. Tap to go to that pin on the drawing.
+显示照片、内容、整改备注、分包商、页面、日期、评论数。点一下就在图纸上移到该图钉。
+
+도면이 바뀌어 쪽이 새로 생겼으면 목록 위쪽(제목 옆) <b>⇄ 다른 쪽으로 옮기기</b>로 일부 또는 전체 핀을 다른 쪽으로 옮겨요. 조치완료 핀도 목록에서는 팀 색 그대로에 ✓ 표시가 붙어요.
+If the drawing was revised and has a new page, use <b>⇄ Move to another page</b> at the top of the list to move some or all pins to it. In the list, Done pins keep their team color and get a ✓ mark.
+图纸改版后有了新页面时，用列表上方的 <b>⇄ 移到其他页</b>，把部分或全部图钉移到其他页。在列表里，已整改的图钉保持团队颜色并带 ✓ 标记。
+
+12{0}내보내기 (사진대지 PDF)
+12{0}Export (photo sheet PDF)
+12{0}导出（照片页 PDF）
+
+내보내기
+Export
+导出
+
+내보내기를 누른 모습
+After tapping Export
+点导出后的画面
+
+PDF 만들기
+Create PDF
+生成 PDF
+
+도면 PDF 핀 고르기
+Choosing pins for the drawing PDF
+选择放入图纸 PDF 的图钉
+
+도면 PDF
+Drawing PDF
+图纸 PDF
+
+<b>내보내기를 누른 모습</b>
+<b>After tapping Export</b>
+<b>点导出后的画面</b>
+
+<b>부분 캡처</b>: 도면 일부를 그림으로 만들어요(펜으로 표시 가능).
+<b>Partial capture</b>: saves part of the drawing as an image (you can mark it with a pen).
+<b>局部截图</b>：把图纸的一部分做成图片（可以用笔标记）。
+
+<b>PDF 만들기</b>: 핀 표시 도면 + 사진대지.
+<b>Create PDF</b>: drawing with pins + photo sheet.
+<b>生成 PDF</b>：带图钉的图纸 + 照片页。
+
+<b>도면 PDF</b>: 사진대지 없이 도면만. 핀을 골라 넣을 수 있어요.
+<b>Drawing PDF</b>: just the drawing, without a photo sheet. You choose which pins to include.
+<b>图纸 PDF</b>：没有照片页，只有图纸。可以选择要放入的图钉。
+
+<b>PDF 만들기</b>
+<b>Create PDF</b>
+<b>生成 PDF</b>
+
+<b>사진대지 양식</b>: <b>내부 관리 현황</b>(전체 현황표와 핀 목록), <b>하자조치요청서</b>(공사팀, 업체별로 묶음), <b>균열관리사진대지</b>(품질팀, 균열 관리 대장). 팀을 하나만 고르면 그 팀 양식이 저절로 골라져요.
+<b>Photo sheet form</b>: <b>Internal status</b> (full status table and pin list), <b>Defect action request</b> (Construction team, grouped by contractor), <b>Crack control photo sheet</b> (Quality team, crack register). If you select a single team, its form is chosen for you.
+<b>照片页模板</b>：<b>内部管理现况</b>（整体现况表和图钉列表）、<b>缺陷整改申请书</b>（施工团队，按分包商汇总）、<b>裂缝管理照片页</b>（质量团队，裂缝管理台账）。只选一个团队时，会自动选中该团队的模板。
+
+넣을 <b>팀 · 업체 · 공종</b>은 도면 화면에서 골라 둔 그대로 시작해요(품질팀만 고르면 업체·공종 대신 <b>종류</b>). <b>넣을 핀</b>은 전체·미조치만·조치완료만에서 골라요. <b>하자조치요청서</b>는 처음부터 <b>미조치만</b>이고, 핀 번호를 팀 글자 없이 <b>1, 2, 3</b>처럼 숫자로만 넣어요. <b>기간</b>(오늘·최근 7일·이번 달·직접)으로 그 기간에 만든 핀만 넣을 수 있고, 넣을 사진(대표 사진만 / 사진 전부)도 골라요.
+The <b>teams · contractors · trades</b> start with whatever you had filtered on the drawing view (with only the Quality team, you get <b>type</b> instead of contractor and trade). For <b>Pins to include</b>, choose All, Open only or Done only. <b>Defect action request</b> starts with <b>Open only</b> and numbers pins simply <b>1, 2, 3</b> without a team letter. Use <b>Period</b> (Today · Last 7 days · This month · Custom) to include only pins made in that time, and choose which photos to include (main photo only / all photos).
+要放入的<b>团队 · 分包商 · 工种</b>，默认与图纸画面上选的一样（只选质量团队时，用<b>类型</b>代替分包商·工种）。<b>放入的图钉</b>可选全部·仅未整改·仅已整改。<b>缺陷整改申请书</b>默认<b>仅未整改</b>，图钉编号不带团队字母，只用 <b>1、2、3</b> 这样的数字。用<b>期间</b>（今天·最近7天·本月·直接输入）可以只放入该期间内创建的图钉，还可以选择放入的照片（仅代表照片 / 全部照片）。
+
+아래로 내리면 나오는 <b>미리보기</b>로 먼저 확인하고, <b>PDF 만들기</b> → 파일 이름 확인 → <b>보내기</b>로 메일·메신저 등에 바로 보내거나 파일에 저장해요.
+Scroll down, check with <b>Preview</b>, then <b>Create PDF</b> → confirm the file name → <b>Send</b> by mail or messenger, or save it to your files.
+往下滑，先用<b>预览</b>确认，再点<b>生成 PDF</b> → 确认文件名 → <b>发送</b>，直接用邮件·聊天软件等发出，或保存到文件。
+
+<b>도면 PDF</b>
+<b>Drawing PDF</b>
+<b>图纸 PDF</b>
+
+<b>핀 넣기 / 핀 빼기</b>: 핀을 빼면 불러온 도면 그대로 나와요.
+<b>Include pins / Exclude pins</b>: without pins you get the drawing exactly as imported.
+<b>放入图钉 / 不放图钉</b>：不放图钉时，输出的就是导入时的原图。
+
+<b>넣을 핀</b>: 전체 · 조치 전 · 조치 후 · 기록에서 골라요. 숫자는 핀 수예요.
+<b>Pins to include</b>: choose from All · Before · After · Record. The numbers are pin counts.
+<b>放入的图钉</b>：从全部 · 整改前 · 整改后 · 记录中选择。数字是图钉数。
+
+<b>팀 · 업체 · 공종</b>: 넣고 싶은 것만 골라요. 처음엔 도면 화면에서 보던 그대로 골라져 있어요.
+<b>Teams · contractors · trades</b>: choose only what you want. At first it matches what you had on the drawing view.
+<b>团队 · 分包商 · 工种</b>：只选想放入的。默认与图纸画面上看到的一样。
+
+<b>미리보기</b>로 확인하고,
+Scroll down and check with <b>Preview</b>,
+用<b>预览</b>确认，
+
+<b>PDF 만들기</b>를 눌러요.
+then tap <b>Create PDF</b>.
+再点<b>生成 PDF</b>（稍微往下滑）。
+
+만들어지는 PDF는 이렇게 생겼어요(내부 관리 현황).
+This is what the PDF looks like (Internal status). Exported PDF and Excel files are always in Korean, because they are the site's official forms.
+生成的 PDF 是这个样子（内部管理现况）。导出的 PDF·Excel 是现场提交用的表格，所以始终是韩文。
+
+핀 표시 도면
+Drawing with pins
+带图钉的图纸
+
+첫 쪽: 핀 표시 도면
+First page: drawing with pins
+第一页：带图钉的图纸
+
+현황표
+Status table
+现况表
+
+사진대지
+Photo sheet
+照片页
+
+사진대지 (A4 한 쪽에 핀 2개)
+Photo sheet (2 pins per A4 page)
+照片页（A4 一页放 2 个图钉）
+
+13{0}균열 관리 (품질팀 엑셀)
+13{0}Crack control (Quality team Excel)
+13{0}裂缝管理（质量团队 Excel）
+
+품질팀이 콘크리트 균열을 핀으로 찍어 두면, 현장에서 쓰던 <b>「콘크리트 구조물 균열관리 현황」 엑셀 양식</b>을 그대로 채운 파일이 한 번에 나와요.
+When the Quality team pins concrete cracks, PinTalk fills in the site's own <b>concrete crack control Excel form</b> and gives you the finished file.
+质量团队用图钉标出混凝土裂缝后，就能一次生成按现场原有<b>混凝土裂缝管理 Excel 表格</b>填好的文件。
+
+균열 칸
+Crack fields
+裂缝栏
+
+① 핀 창의 균열 칸
+① Crack fields in the pin window
+① 图钉窗口的裂缝栏
+
+균열선 버튼
+Crack line button
+裂缝线按钮
+
+② 사진 크게 보기
+② Photo enlarged
+② 放大查看照片
+
+균열선 그리기
+Drawing a crack line
+画裂缝线
+
+③ 균열선 그리기
+③ Drawing the crack line
+③ 画裂缝线
+
+균열 엑셀 내보내기
+Exporting the crack Excel
+导出裂缝 Excel
+
+④ 엑셀 만들기
+④ Creating the Excel file
+④ 生成 Excel
+
+핀 창에서 팀을 <b>품질팀</b>, 종류를 <b>균열</b>로 고르면 <b>균열 칸</b>이 생겨요. <b>균열폭(mm) · 길이(m) · 타설일 · 타설 온도</b>를 넣고, <b>일반균열 · 관통균열 · 누수관통균열</b> 중 하나를 골라요. 원인(처음엔 건조수축균열), 관리 방법(예: 크랙게이지), 보수 방법(조치완료 때)도 적어요.
+In the pin window choose the <b>Quality team</b> and the type <b>Crack</b>, and the <b>crack fields</b> appear. Enter <b>crack width (mm) · length (m) · pour date · pour temperature</b>, and choose <b>General crack · Penetration crack · Leaking penetration crack</b>. You can also enter the cause (drying shrinkage crack by default), monitoring method (e.g. crack gauge) and repair method (when Done).
+在图钉窗口把团队选为<b>质量团队</b>、类型选为<b>裂缝</b>，就会出现<b>裂缝栏</b>。输入<b>裂缝宽度(mm) · 长度(m) · 浇筑日 · 浇筑温度</b>，再从<b>普通裂缝 · 贯通裂缝 · 渗漏贯通裂缝</b>中选一个。还可以填写原因（默认为干缩裂缝）、管理方法（例如：裂缝计）、修补方法（已整改时）。
+
+사진을 크게 열고 <b>✎ 균열선</b>을 눌러요.
+Open the photo and tap <b>✎ Crack line</b>.
+放大照片后点 <b>✎ 裂缝线</b>。
+
+사진 위에서 균열을 따라 손가락으로 끌면 빨간 직선이 그려져요. 여러 줄 그릴 수 있고 <b>되돌리기 · 모두 지우기</b>가 있어요. <b>완료</b>를 누르면 저장돼요.
+Drag your finger along the crack on the photo to draw a red straight line. You can draw several, and use <b>Undo · Clear all</b>. Tap <b>Done</b> to save.
+在照片上用手指沿裂缝拖动，就会画出红色直线。可以画多条，也有<b>撤销 · 全部清除</b>。点<b>完成</b>保存。
+
+<b>내보내기 → PDF 만들기 → 균열관리사진대지</b>를 고르고 파일 형식을 <b>엑셀 (원본 양식)</b>으로 둬요. 팀·조치 상태는 고르지 않아도 품질팀 균열 핀이 모두 들어가요. <b>조사자 · 확인자</b> 이름을 넣고 <b>엑셀 만들기</b>.
+Choose <b>Export → Create PDF → Crack control photo sheet</b> and set the file format to <b>Excel (original form)</b>. All the Quality team's crack pins are included without choosing team or status. Enter the <b>Inspector · Checked by</b> names and tap <b>Create Excel</b>.
+选择<b>导出 → 生成 PDF → 裂缝管理照片页</b>，文件格式选 <b>Excel (原模板)</b>。不选团队·整改状态，也会放入质量团队的全部裂缝图钉。输入<b>调查人 · 确认人</b>姓名，点<b>生成 Excel</b>。
+
+만들어지는 엑셀에는 이런 시트가 들어가요.
+The Excel file contains these sheets.
+生成的 Excel 包含以下工作表。
+
+<b>균열관리대장</b>: 25개씩 한 장. 번호·타설일·온도·발생 현황·1차 조사(일자·폭·길이)·보수(일자·방법)와 조사자·확인자.
+<b>Crack register</b> (균열관리대장): 25 cracks per sheet, with number, pour date, temperature, occurrence, first inspection (date, width, length), repair (date, method), inspector and checker.
+<b>裂缝管理台账</b>（균열관리대장）：每张 25 条。编号·浇筑日·温度·发生情况·第 1 次调查（日期·宽度·长度）·修补（日期·方法）以及调查人·确认人。
+
+<b>평면도</b>: 균열 핀을 표시한 도면(쪽마다).
+<b>Plan</b> (평면도): the drawing with crack pins (each page).
+<b>平面图</b>（평면도）：标出裂缝图钉的图纸（每页）。
+
+<b>사진대지</b>: 원본 양식 그대로 한 장에 균열 5개. 대표 사진에 그린 균열선이 들어가고, 아래 조사표가 채워져요.
+<b>Photo sheet</b> (사진대지): 5 cracks per sheet in the original layout. The main photo includes the crack lines you drew, and the inspection table below is filled in.
+<b>照片页</b>（사진대지）：按原模板每张 5 条裂缝。代表照片上带有画好的裂缝线，下面的调查表也会填好。
+
+<b>사진장부</b>: 같은 사진대지 양식에 그 균열 핀의 <b>사진 전부</b>(발생 사진 + 보수 후 사진)를 5장씩.
+<b>Photo ledger</b> (사진장부): <b>all photos</b> of each crack pin (found + repaired), 5 per sheet in the same layout.
+<b>照片台账</b>（사진장부）：用同样的照片页模板，放入该裂缝图钉的<b>全部照片</b>（发现时 + 修补后），每张 5 幅。
+
+범례도 원본 양식 그대로예요. 모두 빨간색으로, <b>일반균열은 한 줄</b>, <b>관통균열은 두 줄</b>, <b>누수관통균열은 두 줄에 빗금</b>으로 그려져요.
+The legend also follows the original form. All lines are red: <b>one line for a general crack</b>, <b>two lines for a penetration crack</b>, and <b>two lines with hatching for a leaking penetration crack</b>.
+图例也与原模板一致，全部为红色：<b>普通裂缝一条线</b>，<b>贯通裂缝两条线</b>，<b>渗漏贯通裂缝两条线加斜线</b>。
+
+균열관리 사진대지
+Crack control photo sheet
+裂缝管理照片页
+
+엑셀 사진대지 시트 (균열 5개 · 범례 · 조사표)
+Excel photo sheet (5 cracks · legend · inspection table)
+Excel 照片页工作表（5 条裂缝 · 图例 · 调查表）
+
+균열관리대장
+Crack register
+裂缝管理台账
+
+균열관리대장 시트
+Crack register sheet
+裂缝管理台账工作表
+
+파일 형식을 <b>PDF</b>로 바꾸면 예전처럼 핀 표시 도면 + 균열관리 사진대지 PDF로 나와요.
+If you change the file format to <b>PDF</b>, you get the drawing with pins + crack control photo sheet as a PDF.
+把文件格式改为 <b>PDF</b>，就会输出带图钉的图纸 + 裂缝管理照片页 PDF。
+
+14{0}알림
+14{0}Notifications
+14{0}通知
+
+🔔 알림
+🔔 Notifications
+🔔 通知
+
+이럴 때 알림이 와요: 내 핀이 <b>조치완료</b>됐거나 조치 후 사진·코멘트가 달렸을 때, <b>협업 요청</b>을 받았을 때(수락·거절), 내 핀이나 내가 댓글 단 핀에 <b>새 댓글</b>이 달렸을 때, 누가 핀을 <b>📣 호출</b>했을 때, 보낸 문의에 <b>답장</b>이 왔을 때. 내가 올린 도면에 <b>협업 제안</b>이 왔을 때. 관리자는 <b>가입 신청</b>도 받아요(누르면 승인·거절). 알림을 누르면 그 도면·핀으로 가요. ✕ 로 하나씩, <b>모두 지우기</b>로 한 번에 지워요.
+You are notified when: your pin is marked <b>Done</b> or gets a completion photo or comment; you receive a <b>share request</b> (accept or decline); there is a <b>new comment</b> on your pin or one you commented on; someone <b>📣 calls</b> you to a pin; your question gets a <b>reply</b>; or someone sends a <b>sharing suggestion</b> for a drawing you uploaded. Admins also get <b>sign-up requests</b> (tap to approve or decline). Tap a notification to go to that drawing or pin. Remove them one by one with ✕ or all at once with <b>Clear all</b>.
+以下情况会收到通知：自己的图钉被标记为<b>已整改</b>，或添加了整改后照片·备注；收到<b>协作请求</b>（接受·拒绝）；自己的图钉或评论过的图钉有<b>新评论</b>；有人<b>📣 呼叫</b>你查看图钉；自己的咨询有了<b>回复</b>；自己上传的图纸收到<b>协作建议</b>。管理员还会收到<b>注册申请</b>（点开后批准·拒绝）。点通知就会到该图纸·图钉。用 ✕ 逐条删除，用<b>全部清除</b>一次删除。
+
+15{0}함께 쓰기 (공유)
+15{0}Working together (sharing)
+15{0}协作使用（共享）
+
+공유 연결
+Share connection
+共享连接
+
+연결 점을 누른 모습
+After tapping the connection dot
+点连接指示点后的画面
+
+<b>자동 연결 링크 보내기</b>: 링크를 문자 등으로 보내요. 받은 사람은 링크를 열면 서버 연결이 끝나고, 이름·비밀번호만 넣으면 돼요. 링크는 <b>7일 동안</b> 쓸 수 있고, 처음 가입하는 사람은 관리자가 승인해야 들어올 수 있어요. PIN은 링크에 들어 있지 않아요.
+<b>Send auto-connect link</b>: send the link by text message or another way. When people open it, the server connection is done and they only enter a name and password. The link works for <b>7 days</b>, and new members need an admin's approval. The link does not contain the PIN.
+<b>发送自动连接链接</b>：用短信等方式发送链接。对方打开链接后服务器连接就完成，只需输入姓名和密码。链接<b>7 天内</b>有效，第一次注册的人需要管理员批准才能进入。链接中不包含 PIN。
+
+<b>로그아웃</b>: <b>로그아웃만</b> 하거나 <b>협업 도면까지 지우고 로그아웃</b>해요. 다시 들어올 때는 서버 연결(PIN)부터 해요.
+<b>Log out</b>: choose <b>Sign out only</b> or <b>Remove shared drawings and sign out</b>. To come back, start again from the server connection (PIN).
+<b>退出登录</b>：可以<b>仅退出登录</b>，或<b>删除协作图纸并退出</b>。再次进入时要从服务器连接（PIN）开始。
+
+협업 도면
+Shared drawings
+协作图纸
+
+개인 도면
+Personal drawings
+个人图纸
+
+저장 위치
+Stored in
+保存位置
+
+공유 서버 + 내 휴대폰
+Shared server + my phone
+共享服务器 + 我的手机
+
+내 휴대폰 + 내 계정(서버) · 앱을 지워도 로그인하면 다시 받음
+My phone + my account (server) · download again after login even if you delete the app
+我的手机 + 我的账号（服务器）· 删除应用后登录即可重新下载
+
+누가 보나
+Who can see it
+谁能看到
+
+올린 사람, 협업 요청을 수락한 사람, 핀을 올린 사람, 관리자 (비밀번호를 건 도면은 초대받지 않았으면 비밀번호도 필요)
+The uploader, people who accepted a share request, people who placed pins, and admins (a password-protected drawing also needs its password unless you were invited)
+上传人、接受协作请求的人、打过图钉的人、管理员（设置了密码的图纸，没有受邀时还需要密码）
+
+나만
+Only me
+只有我
+
+핀·사진·댓글
+Pins, photos, comments
+图钉·照片·评论
+
+몇 초 안에 서로 들어가요
+Reach each other within seconds
+几秒内互相同步
+
+나만 보고, 댓글은 없어요
+Only I see them; no comments
+只有我能看到，没有评论
+
+인터넷
+Internet
+网络
+
+필요 (끊기면 휴대폰에 모아 두었다가 연결되면 보냄 · 연결 표시등에 “보낼 것 N”)
+Needed (if it drops, changes are kept on the phone and sent after reconnecting · the connection dot shows "To send N")
+需要（断网时先存在手机，联网后发送 · 连接指示点显示“待发送 N”）
+
+없어도 돼요 (연결되면 서버에 보관)
+Not needed (backed up to the server when connected)
+没有也可以（联网后保存到服务器）
+
+쓰면 좋은 때
+Good for
+适合用于
+
+팀과 이슈·하자·전달사항을 함께 관리
+Managing issues, defects and messages with the team
+与团队一起管理问题·缺陷·通知事项
+
+개인 메모, 연습, 아직 공유하기 이른 도면
+Personal notes, practice, drawings not ready to share
+个人备注、练习、暂时不便共享的图纸
+
+<b>협업 요청</b>: 도면 ⋯ → 협업 요청 보내기에서 이름을 검색해 고르면, 받은 사람이 알림에서 <b>수락하면</b> 그 도면이 목록에 나오고 비밀번호 없이 열 수 있어요. 올린 사람과 관리자만 보낼 수 있어요.
+<b>Share request</b>: in ⋯ → Send share request, search for names and choose them. Once they <b>accept</b> in their notifications, the drawing appears in their list and opens without a password. Only the uploader and admins can send requests.
+<b>协作请求</b>：在图纸 ⋯ → 发送协作请求中搜索并选择姓名，对方在通知中<b>接受后</b>，图纸就会出现在对方的列表里，不用密码即可打开。只有上传人和管理员可以发送。
+
+<b>참가자</b>: 그 도면에 핀을 올렸거나 조치완료한 사람이 도면 정보와 목록 카드에 나와요.
+<b>Members</b>: people who placed or completed pins on the drawing are shown in drawing info and on the list card.
+<b>参与人</b>：在该图纸上打过图钉或标记过已整改的人，会显示在图纸信息和列表卡片上。
+
+<b>권한</b>: 남의 핀 내용 수정·삭제·이동은 관리자만, 조치완료와 조치 후 사진은 누구나. 협업 도면의 이름·쪽 편집·복사·삭제는 올린 사람과 관리자만.
+<b>Permissions</b>: only admins can edit, delete or move other people's pins; anyone can mark Done and add completion photos. Only the uploader and admins can rename, edit pages, copy or delete a shared drawing.
+<b>权限</b>：修改·删除·移动别人的图钉只有管理员可以；标记已整改和添加整改后照片任何人都可以。协作图纸的重命名·编辑页面·复制·删除只有上传人和管理员可以。
+
+<b>📣 핀 호출</b>: 핀 창 댓글 아래 <b>이 핀 봐 달라고 호출하기</b>로 이름을 골라 알림을 보내요. 받은 사람이 알림을 누르면 그 핀이 바로 열려요. 그 도면 협업에 없는 사람을 고르면 알려 주고, <b>협업 요청</b>(올린 사람·관리자)이나 올린 사람에게 <b>협업 제안</b>을 보낼 수 있어요.
+<b>📣 Calling people to a pin</b>: tap <b>Call someone to check this pin</b> below the comments and choose names. When they tap the notification, that pin opens. If you choose someone the drawing isn't shared with, PinTalk tells you and lets you send a <b>share request</b> (uploader and admins) or a <b>sharing suggestion</b> to the uploader.
+<b>📣 呼叫查看图钉</b>：在图钉窗口评论下方的<b>呼叫他人查看此图钉</b>中选择姓名，发送通知。对方点通知就会直接打开该图钉。如果选了不在该图纸协作中的人，应用会提示，并可发送<b>协作请求</b>（上传人·管理员），或向上传人发送<b>协作建议</b>。
+
+16{0}설정
+16{0}Settings
+16{0}设置
+
+⚙️ 설정
+⚙️ Settings
+⚙️ 设置
+
+설정 아래쪽
+Further down in Settings
+设置下方
+
+조금 내린 모습
+Scrolled down a little
+稍微往下滑
+
+관리자 설정
+Admin settings
+管理员设置
+
+맨 아래 (관리자)
+At the bottom (admin)
+最下面（管理员）
+
+<b>설정</b>
+<b>Settings</b>
+<b>设置</b>
+
+<b>어플 사용법</b>: 연습 도면으로 따라하기, 이 가이드 열기.
+<b>How to use</b>: practice with a sample drawing, open this guide.
+<b>使用方法</b>：用练习图纸跟着做、打开本指南。
+
+<b>내 기본 팀</b>: 새 핀을 찍을 때 먼저 골라지는 팀.
+<b>My default team</b>: the team selected first when you place a new pin.
+<b>我的默认团队</b>：打新图钉时默认选中的团队。
+
+<b>사진 보기 화질</b>: 공유 서버에서 사진을 받아 볼 때의 화질이에요. 한 장 기준 <b>저화질 약 0.2MB · 보통 약 0.6MB · 고화질 약 2MB</b>. 올릴 때와 사진대지는 늘 고화질이에요.
+<b>Photo viewing quality</b>: the quality used when loading photos from the shared server. Per photo: <b>Low about 0.2MB · Normal about 0.6MB · High about 2MB</b>. Uploads and photo sheets are always high quality.
+<b>照片查看画质</b>：从共享服务器接收照片查看时的画质。每张约为<b>低画质 0.2MB · 普通 0.6MB · 高画质 2MB</b>。上传和照片页始终是高画质。
+
+<b>내보내기 기본 양식</b>과 그 아래 <b>사진대지에 넣을 사진</b>(대표 사진만 / 사진 전부).
+<b>Default export form</b> and, below it, <b>Photos to include in photo sheet</b> (main photo only / all photos).
+<b>默认导出模板</b>，以及下面的<b>照片页中放入的照片</b>（仅代表照片 / 全部照片）。
+
+<b>조금 내린 모습</b>
+<b>Scrolled down a little</b>
+<b>稍微往下滑</b>
+
+<b>휴대폰 저장 공간 보기·정리</b>.
+<b>View · clean up phone storage</b>.
+<b>查看·清理手机存储空间</b>。
+
+<b>휴대폰 알림 켜기</b>: 핀톡을 열지 않아도 알림을 받아요. 관리자가 알림 서버 설정을 마친 뒤에 켤 수 있어요.
+<b>Turn on phone notifications</b>: get notifications even when PinTalk isn't open. Available once an admin has finished the notification server settings.
+<b>开启手机通知</b>：不打开 PinTalk 也能收到通知。管理员完成通知服务器设置后才能开启。
+
+<b>팀·업체·공종 관리</b>(관리자): 아래에서 따로 설명해요.
+<b>Team·contractor·trade management</b> (admin): explained below.
+<b>团队·分包商·工种管理</b>（管理员）：下面单独说明。
+
+<b>앱 문의·개선사항 보내기</b>: 문의·개선 요청·오류 신고. 답장은 알림으로 와요.
+<b>Send app question·suggestion</b>: questions, ideas and bug reports. Replies arrive as notifications.
+<b>发送应用咨询·改进建议</b>：咨询·改进请求·错误报告。回复会以通知送达。
+
+<b>비밀번호 변경</b>: 지금 비밀번호를 확인한 뒤 새 비밀번호(8자 이상)를 두 번 넣어요.
+<b>Change password</b>: confirm your current password, then enter the new one (8 characters or more) twice.
+<b>修改密码</b>：确认当前密码后，输入两次新密码（8 位以上）。
+
+<b>관리자</b>
+<b>Admin</b>
+<b>管理员</b>
+
+<b>현장 이름 바꾸기</b>(사진대지 맨 위), <b>사용자 관리</b>(가입 승인·관리자 지정·비밀번호 초기화), <b>PIN 바꾸기</b>(6자 이상. 이미 로그인한 사람은 그대로 쓰고, 예전 PIN으로는 새로 연결할 수 없어요), <b>휴대폰 알림 서버 설정</b>, <b>모든 사용자에게 따라하기 알림</b>, <b>테스트 도면 만들기</b>(핀 50개 · 개인 도면), <b>화면마다 분류 라벨 보기</b>(화면 구석에 A1·C2 같은 번호가 나와 고칠 화면을 알려 주기 쉬워요)·<b>화면 분류표</b>, <b>받은 문의·개선사항</b>(답장하면 보낸 사람에게 알림).
+<b>Rename site</b> (top of the photo sheet), <b>User management</b> (approve sign-ups, assign admins, reset passwords), <b>Change PIN</b> (6 characters or more; people already logged in are not affected, but the old PIN no longer works for new connections), <b>Phone notification server settings</b>, <b>Send tutorial notification to all users</b>, <b>Create test drawing</b> (50 pins · personal), <b>Show screen labels</b> (shows codes like A1 or C2 in the corner so you can say which screen needs a fix) · <b>Screen label table</b>, <b>Received questions·suggestions</b> (the sender is notified when you reply).
+<b>修改现场名称</b>（照片页最上方）、<b>用户管理</b>（批准注册·指定管理员·重置密码）、<b>更改PIN</b>（6 位以上。已登录的人不受影响，但不能再用旧 PIN 新建连接）、<b>手机通知服务器设置</b>、<b>向所有用户发送“跟着做”通知</b>、<b>创建测试图纸</b>（50 个图钉 · 个人图纸）、<b>显示各画面分类标签</b>（画面角落显示 A1·C2 这样的编号，方便说明要修改哪个画面）·<b>画面分类表</b>、<b>收到的咨询·改进建议</b>（回复后会通知发送人）。
+
+맨 아래 <b>언어</b>에서 <b>한국어 · English · 中文</b>을 골라요. 영어·중국어 화면에서는 핀 내용·조치 코멘트·댓글을 <b>번역</b>해서 볼 수 있어요. 내보내는 PDF·엑셀은 한국어 그대로예요.
+At the very bottom, choose <b>한국어 · English · 中文</b> under <b>Language</b>. In English or Chinese, tap <b>Show translation</b> to see pin descriptions, action comments and comments translated. Exported PDF and Excel files stay in Korean.
+在最下面的<b>语言</b>中选择<b>한국어 · English · 中文</b>。在英文·中文画面中，点<b>显示翻译</b>可以查看图钉内容·整改备注·评论的翻译。导出的 PDF·Excel 仍为韩文。
+
+팀·업체·공종 관리와 가입 승인 (관리자)
+Team·contractor·trade management and sign-up approval (admin)
+团队·分包商·工种管理和注册批准（管理员）
+
+팀·업체·공종 관리
+Team·contractor·trade management
+团队·分包商·工种管理
+
+사용자 관리
+User management
+用户管理
+
+<b>팀 · 업체 · 공종</b> 탭: 현장 전체가 함께 쓰는 목록이에요. 팀은 이름·색·핀 글자를 바꾸거나 숨길 수 있어요.
+<b>Team · Contractor · Trade</b> tabs: one list used by the whole site. You can change a team's name, color and pin letter, or hide it.
+<b>团队 · 分包商 · 工种</b>标签：整个现场共用的列表。团队可以修改名称·颜色·图钉字母，或隐藏。
+
+업체를 누르면 <b>맡은 공종</b>(여러 개), <b>나오는 팀</b>, <b>담당자·연락처</b>를 고쳐요. 공사가 끝난 업체는 <b>현장에서 사용 중</b>을 끄면 새 핀에 안 나오고, 예전 핀은 그대로예요.
+Tap a contractor to edit its <b>trades</b> (several), <b>the teams it is shown for</b> and its <b>contact</b>. When a contractor has finished, turn off <b>In use on site</b>: it no longer appears for new pins, and existing pins stay the same.
+点分包商可以修改<b>负责工种</b>（可多个）、<b>显示的团队</b>、<b>负责人·联系方式</b>。工程结束的分包商，关闭<b>现场使用中</b>后就不会出现在新图钉中，以前的图钉保持不变。
+
+<b>＋ 업체 추가</b>. 이름을 바꾸면 그 업체로 적힌 핀도 함께 바뀌어요.
+<b>＋ Add contractor</b>. If you rename a contractor, pins that use it are updated too.
+<b>＋ 添加分包商</b>。修改名称后，写有该分包商的图钉也会一起改变。
+
+고친 뒤 <b>저장</b>을 눌러야 모든 사람에게 적용돼요.
+Tap <b>Save</b> after editing to apply it for everyone. (The button reads "No changes" until you edit something.)
+修改后要点<b>保存</b>，才会对所有人生效。（没有修改时，按钮显示为没有更改）
+
+<b>가입 승인</b>: 새 사람이 가입을 신청하면 관리자에게 알림이 와요. 알림을 누르거나 설정 → 사용자 관리에서 <b>승인</b> 또는 <b>거절</b>을 눌러요.
+<b>Approving sign-ups</b>: admins are notified when someone requests to sign up. Tap the notification, or go to Settings → User management, and tap <b>Approve</b> or <b>Decline</b>.
+<b>批准注册</b>：有新人申请注册时会通知管理员。点通知，或在设置 → 用户管理中点<b>批准</b>或<b>拒绝</b>。
+
+17{0}따라하기로 연습
+17{0}Practice with the tutorial
+17{0}用“跟着做”练习
+
+앱 안에서 <b>견본 도면</b>(공동주택 1층 평면도 A-101, 1쪽)을 열고, 테두리가 가리키는 버튼을 직접 눌러 가며 배워요. 28단계로 핀 찍기, 업체·공종 고르기, 보일 핀 고르기부터 목록·내보내기·도면 관리·알림·설정까지 다뤄요. 견본 도면은 개인 도면이라 다른 사람에게 보이지 않아요.
+The tutorial opens a <b>sample drawing</b> (apartment 1F plan A-101, one page) in the app, and you learn by tapping the highlighted buttons yourself. Its 28 steps cover placing pins, choosing contractor and trade, choosing which pins to show, the list, export, drawing management, notifications and settings. The sample is a personal drawing, so nobody else sees it.
+在应用里打开<b>样例图纸</b>（公寓 1 层平面图 A-101，共 1 页），亲手点边框指示的按钮来学习。共 28 步，从打图钉、选择分包商·工种、选择要显示的图钉，到列表·导出·图纸管理·通知·设置。样例图纸是个人图纸，别人看不到。
+
+따라하기
+Tutorial
+跟着做
+
+따라하기 중인 모습
+During the tutorial
+“跟着做”进行中的画面
+
+설정 → <b>▶ 연습 도면으로 따라하기</b>로 언제든 다시 시작해요. 중간에 <b>‹ 이전</b>으로 돌아가거나 <b>그만하기</b>로 끝낼 수 있어요.
+Start it again any time from Settings → <b>▶ Practice with a sample drawing</b>. Go back with <b>‹ Previous</b> or end it with <b>Stop</b>.
+随时可以在设置 → <b>▶ 用练习图纸跟着做</b>中重新开始。中途可以用<b>‹ 上一步</b>返回，或用<b>停止</b>结束。
+
+▶ 지금 따라하기 시작
+▶ Start the tutorial now
+▶ 现在开始跟着做
+
+18{0}자주 묻는 질문
+18{0}FAQ
+18{0}常见问题
+
+지하층처럼 신호가 안 터지는 곳에서도 되나요?
+Does it work where there is no signal, such as a basement?
+在地下室等没有信号的地方也能用吗？
+
+네. 한 번 열어 본 도면은 휴대폰에 저장돼 있어서 열리고, 그때 찍은 핀과 사진은 휴대폰에 보관돼요. 위쪽 점이 빨간색으로 바뀌고, 신호가 잡히면 자동으로 올라가요. 로그인 화면에서는 <b>오프라인으로 들어가기</b>로 바로 들어갈 수 있어요.
+Yes. A drawing you have opened once is saved on your phone, so it opens, and pins and photos you add are kept on the phone. The dot at the top turns red, and everything is uploaded automatically when the signal returns. From the login screen, tap <b>Enter offline</b> to go straight in.
+可以。打开过一次的图纸保存在手机里，所以能打开；当时打的图钉和照片也保存在手机里。上方的圆点会变成红色，有信号后自动上传。在登录画面点<b>离线进入</b>可以直接进入。
+
+인터넷이 끊긴 채 협업 도면에 찍은 핀은 없어지나요?
+Are pins lost if I place them on a shared drawing while offline?
+断网时在协作图纸上打的图钉会丢失吗？
+
+아니요. 먼저 휴대폰에 저장되고 “보낼 것”으로 남았다가, 다시 연결되어 그 도면이나 도면 목록을 열면 자동으로 올라가요. 올라가기 전에 핀톡 앱(또는 사파리 웹사이트 데이터)을 지우거나 그 도면을 휴대폰에서 지우면 사라질 수 있으니 조심하세요.
+No. They are saved on the phone and marked "To send", then uploaded when you are connected again and open that drawing or the drawing list. They can be lost if you delete the PinTalk app (or Safari website data) or remove that drawing from the phone before they are uploaded.
+不会。先保存在手机里并标为“待发送”，重新联网后打开该图纸或图纸列表时会自动上传。上传之前如果删除 PinTalk 应用（或 Safari 网站数据），或从手机中删除该图纸，图钉可能会丢失，请注意。
+
+핀 번호가 바뀌었어요.
+My pin's number changed.
+图钉编号变了。
+
+핀 번호는 도면·팀마다 찍은 날짜 순서로 매겨져요. 앞쪽 핀을 지우거나 찍은 날짜를 고치면 뒤 번호가 당겨지거나 바뀌어요.
+Pins are numbered by date taken, per drawing and team. If an earlier pin is deleted or a date is changed, later numbers shift.
+图钉编号按图纸·团队，依拍摄日期顺序排列。删除前面的图钉或修改拍摄日期后，后面的编号会随之改变。
+
+사진을 찍거나 고르다가 도면 목록으로 돌아갔어요.
+I was adding a photo and got sent back to the drawing list.
+拍照或选照片时，回到了图纸列表。
+
+핀이 아주 많은 큰 도면에서는 휴대폰 메모리가 모자라 핀톡이 다시 시작될 수 있어요. 10분 안이면 보던 도면과 핀이 저절로 다시 열리니 사진만 한 번 더 넣어 주세요. 자주 그러면 설정 → 사진 보기 화질을 ‘저화질’로 바꿔 보세요.
+On a large drawing with a lot of pins, the phone can run out of memory and PinTalk may restart. Within 10 minutes it reopens the same drawing and pin, so just add the photo again. If it happens often, set Settings → Photo viewing quality to Low.
+在图钉非常多的大图纸上，手机内存不足时 PinTalk 可能会重新启动。10 分钟内会自动重新打开刚才的图纸和图钉，只需再放一次照片。如果经常发生，请把设置 → 照片查看画质改为“低画质”。
+
+사진이 많아 휴대폰 용량이 걱정돼요.
+I'm worried photos will fill up my phone.
+照片很多，担心手机容量不够。
+
+설정 → 휴대폰 저장 공간에서 공유 서버에 이미 올라간 사진을 휴대폰에서 지울 수 있어요. 필요할 때 다시 받아요. 사진 보기 화질을 ‘저화질’로 두면 받는 용량이 1/3로 줄어요.
+In Settings → phone storage you can remove photos from the phone that are already on the shared server. They are downloaded again when needed. Setting photo viewing quality to Low cuts downloads to about a third.
+在设置 → 手机存储空间中，可以把已上传到共享服务器的照片从手机里删除，需要时会重新下载。把照片查看画质设为“低画质”，下载量会减少到约 1/3。
+
+DWG 도면 선이 얇아요.
+Lines in my DWG drawing look thin.
+DWG 图纸的线很细。
+
+DWG는 휴대폰 안에서 PDF로 바꿀 때 모든 선을 얇은 선으로 그려요. 선 굵기가 중요하면 캐드에서 PDF로 뽑아 올려 주세요.
+When a DWG is converted to PDF on the phone, every line is drawn thin. If line weight matters, export a PDF from CAD and import that.
+DWG 在手机里转换成 PDF 时，所有线都画成细线。如果线宽很重要，请在 CAD 中导出 PDF 后再上传。
+
+다른 사람 핀을 고칠 수 없어요.
+I can't edit someone else's pin.
+不能修改别人的图钉。
+
+내용 수정·삭제·이동은 만든 사람과 관리자만 할 수 있어요. 대신 댓글로 요청하거나, 조치완료와 조치 후 사진은 누구나 넣을 수 있어요.
+Only the person who made it and admins can edit, delete or move it. You can ask in a comment, and anyone can mark it Done and add completion photos.
+内容修改·删除·移动只有创建者和管理员可以操作。可以用评论提出请求；标记已整改和添加整改后照片任何人都可以。
+
+가입했는데 로그인이 안 돼요.
+I signed up but can't log in.
+注册了却不能登录。
+
+“가입 승인을 기다리고 있어요”가 나오면 관리자가 아직 승인하지 않은 거예요. 관리자에게 승인을 부탁하세요. 비밀번호를 10번 틀리면 10분 동안 막히니, 잊었으면 관리자에게 초기화를 부탁하세요.
+If you see "Waiting for approval", an admin hasn't approved you yet, so ask them to. After 10 wrong passwords you are locked out for 10 minutes; if you forgot it, ask an admin to reset it.
+如果显示“正在等待批准”，说明管理员还没有批准，请联系管理员。密码输错 10 次会锁定 10 分钟；忘记密码时请让管理员重置。
+
+받은 연결 링크가 안 열려요.
+The connection link I received doesn't open.
+收到的连接链接打不开。
+
+링크는 보낸 날부터 7일까지만 쓸 수 있어요. 관리자나 이미 쓰는 사람에게 새 링크를 받으세요.
+Links work for only 7 days after they are sent. Ask an admin or someone already using PinTalk for a new one.
+链接自发送之日起只能使用 7 天。请向管理员或已在使用的人要新的链接。
+
+협업 도면이 목록에 안 보여요.
+A shared drawing isn't in my list.
+协作图纸不在列表里。
+
+협업 요청을 받아 수락한 도면만 보여요. 도면을 올린 사람이나 관리자에게 협업 요청을 보내 달라고 하세요.
+You only see drawings whose share request you accepted. Ask the uploader or an admin to send you one.
+只显示已接受协作请求的图纸。请让图纸的上传人或管理员发送协作请求。
+
+핀이 갑자기 안 보여요.
+My pins suddenly disappeared.
+图钉突然看不见了。
+
+아래 <b>보기 핀</b> 칸이 조치 전·조치 후·기록으로 되어 있거나 팀·업체·공종으로 거른 상태일 수 있어요. 보기 핀은 <b>전체</b>로, 거르기 줄도 <b>전체</b>로 바꿔 보세요.
+<b>View pins</b> at the bottom may be set to Before, After or Record, or the drawing may be filtered by team, contractor or trade. Set both View pins and the filter rows to <b>All</b>.
+可能是下方的<b>查看图钉</b>设成了整改前·整改后·记录，或按团队·分包商·工种做了筛选。请把查看图钉和筛选行都改为<b>全部</b>。
+
+핀톡 · 앱 버전 4.87 기준 (2026.12.23)
+PinTalk · based on app version 4.87 (2026.12.23)
+PinTalk · 以应用版本 4.87 为准 (2026.12.23)
+
+핀톡 체험판 사용 가이드
+PinTalk Trial Guide
+PinTalk 体验版使用指南
+
+도면 위 그 자리에 핀을 콕. 체험판에서 쓸 수 있는 기능을 견본 도면 화면으로 차례로 보여 드려요.
+Drop a pin right on the spot on your drawing. This guide shows everything you can do in the trial, using the sample drawing.
+把图钉直接钉在图纸的对应位置。用样例图纸的画面，依次介绍体验版可以使用的功能。
+
+▶ 핀톡 체험판 열기
+▶ Open the PinTalk trial
+▶ 打开 PinTalk 体验版
+
+<b>체험판은 이런 점이 달라요.</b> 도면·핀·사진은 <b>이 휴대폰에만</b> 저장되고, 다른 사람과 공유되지 않아요. 개인 도면으로만 쓸 수 있어서 로그인·협업 도면·댓글·알림·핀 호출은 없어요. 가이드의 화면은 모두 체험판의 <b>견본 도면</b>과 예시 사진·예시 업체로 찍었어요.
+<b>How the trial is different.</b> Drawings, pins and photos are stored <b>only on this phone</b> and are not shared with anyone. It has personal drawings only, so there is no login, shared drawings, comments, notifications or calling people. All screens in this guide use the trial's <b>sample drawing</b> with sample photos and contractors.
+<b>体验版有这些不同。</b>图纸·图钉·照片<b>仅保存在本手机</b>，不会与他人共享。只能使用个人图纸，所以没有登录·协作图纸·评论·通知·呼叫。本指南的画面都是用体验版的<b>样例图纸</b>和示例照片·示例分包商拍的。
+
+처음 열기
+Opening it for the first time
+第一次打开
+
+핀 찍기 (점·도형·자유·구름)
+Placing pins (point, shape, freehand, cloud)
+打图钉（点·图形·自由·云线）
+
+길이·면적 재기
+Measuring length and area
+测量长度·面积
+
+균열 관리 (엑셀)
+Crack control (Excel)
+裂缝管理（Excel）
+
+현장 도면(PDF·DWG) 위에 <b>번호 핀</b>을 찍고, 그 자리에 내용·사진을 남기는 앱이에요. 하자뿐 아니라 현장 이슈, 도면 확인 사항, 전달사항까지 위치와 함께 기록해요.
+PinTalk lets you place <b>numbered pins</b> on site drawings (PDF·DWG) and leave notes and photos at that exact spot. Use it for defects, site issues, things to check on the drawing and messages, all recorded with their location.
+在施工图纸（PDF·DWG）上打<b>带编号的图钉</b>，并在该位置留下内容和照片的应用。不仅是缺陷，现场问题、图纸确认事项、通知事项都能连同位置一起记录。
+
+<b>팀별 색 핀</b>: {0}{1}{2}공사{3}{4}{5}{6}안전{7}{8}{9}{10}품질{11}{12}{13}{14}전기{15}{16}{17}{18}설비{19} 팀마다 색과 번호가 따로 매겨져요.
+<b>Color pins by team</b>: {0}{1}{2}Construction{3}{4}{5}{6}Safety{7}{8}{9}{10}Quality{11}{12}{13}{14}Electrical{15}{16}{17}{18}MEP{19} Each team has its own color and numbers. In lists, pins carry a team letter that stays in Korean: 공 Construction, 안 Safety, 품 Quality, 전 Electrical, 설 MEP (공1 is Construction pin 1).
+<b>按团队区分颜色的图钉</b>：{0}{1}{2}施工{3}{4}{5}{6}安全{7}{8}{9}{10}质量{11}{12}{13}{14}电气{15}{16}{17}{18}设备{19} 每个团队的颜色和编号各自独立。列表中图钉前的团队字母始终是韩文：공＝施工、안＝安全、품＝质量、전＝电气、설＝设备（例如 공1 是施工团队 1 号图钉）。
+
+<b>핀 모양</b>: 점 하나부터 사각형·원형·다각형 구역, 손으로 그리는 자유 선, 도면 수정 구름까지.
+<b>Pin types</b>: from a single point to rectangle, circle and polygon areas, freehand lines and revision clouds.
+<b>图钉类型</b>：从一个点，到矩形·圆形·多边形区域、手画的自由线、图纸修改云线。
+
+<b>길이·면적 재기</b>: 도면에서 바로 거리·면적·선 간격을 재요.
+<b>Measuring</b>: measure distance, area and line spacing right on the drawing.
+<b>测量长度·面积</b>：直接在图纸上测量距离·面积·线间距。
+
+<b>사진대지 PDF</b>: 핀 표시 도면, 팀·업체별 현황표, 조치 전·후 사진대지를 한 번에 만들어요.
+<b>Photo sheet PDF</b>: creates the drawing with pins, status tables by team and contractor, and before/after photo sheets in one go.
+<b>照片页 PDF</b>：一次生成带图钉的图纸、按团队·分包商统计的现况表、整改前后照片页。
+
+<b>균열관리 엑셀</b>: 품질팀 균열 핀으로 「콘크리트 구조물 균열관리 현황」 양식을 채워요.
+<b>Crack control Excel</b>: fills in the concrete crack control form from the Quality team's crack pins.
+<b>裂缝管理 Excel</b>：用质量团队的裂缝图钉填好混凝土裂缝管理表格。
+
+<b>신호가 없어도</b>: 인터넷 없이도 핀과 사진이 휴대폰에 저장돼요.
+<b>No signal? No problem</b>: pins and photos are saved on the phone without internet.
+<b>没有信号也能用</b>：没有网络时，图钉和照片也会保存在手机里。
+
+핀톡은 앱스토어 없이 인터넷 주소로 여는 <b>웹앱</b>이에요. 홈 화면에 추가해 두면 아이콘을 눌러 일반 앱처럼 열려요. 체험판은 <b>홈 화면 아이콘으로 열어 써야</b> 기록이 저절로 지워지지 않아요(16번 참고).
+PinTalk is a <b>web app</b> you open from an internet address, with no app store needed. Add it to your home screen and it opens from an icon like any other app. In the trial, <b>open it from the home screen icon</b> so your records aren't cleared automatically (see section 16).
+PinTalk 是通过网址打开的<b>网页应用</b>，不需要应用商店。添加到主屏幕后，点图标就能像普通应用一样打开。体验版<b>要从主屏幕图标打开使用</b>，记录才不会自动被清除（参见第 16 节）。
+
+체험판 주소: <b>daegeon1208-ui.github.io/pintalk/try/</b>
+Trial address: <b>daegeon1208-ui.github.io/pintalk/try/</b>
+体验版网址：<b>daegeon1208-ui.github.io/pintalk/try/</b>
+
+이름이 <b>핀톡 체험</b>인지 보고 오른쪽 위 <b>추가</b>를 눌러요.<small><b>웹 앱으로 열기</b> 스위치가 보이면 켜 둔 채로 추가하세요.</small>
+Check that the name is <b>핀톡 체험</b> (PinTalk trial in Korean) and tap <b>Add</b> at the top right.<small>If you see an <b>Open as Web App</b> switch, leave it on.</small>
+确认名称是<b>핀톡 체험</b>（PinTalk 体验版的韩文名），然后点右上角的<b>添加</b>。<small>如果看到<b>作为网页 App 打开</b>开关，请保持开启。</small>
+
+<b>아이폰은 처음부터 아이콘으로 여세요.</b> 사파리와 홈 화면 앱은 저장 공간이 따로라서, 사파리에서 만든 기록은 아이콘으로 연 앱에 보이지 않아요.
+<b>On iPhone, use the icon from the start.</b> Safari and the home screen app have separate storage, so records made in Safari don't appear in the app opened from the icon.
+<b>iPhone 请从一开始就用图标打开。</b>Safari 和主屏幕应用的存储空间是分开的，所以在 Safari 中做的记录，用图标打开的应用里看不到。
+
+3{0}처음 열기
+3{0}Opening it for the first time
+3{0}第一次打开
+
+체험판은 로그인 없이 바로 열려요. 처음 열면 <b>따라하기</b>를 할지 물어봐요.
+The trial opens right away without login. The first time, it asks whether you want the <b>tutorial</b>.
+体验版无需登录，直接打开。第一次打开时会问你要不要<b>跟着做</b>。
+
+체험판 첫 화면
+First screen of the trial
+体验版的第一个画面
+
+처음 열었을 때
+Opening for the first time
+第一次打开时
+
+<b>따라하기 시작</b>: 견본 도면으로 핀 찍기부터 내보내기까지 단계별로 직접 눌러 보며 배워요(15번).
+<b>Start tutorial</b>: learn step by step on the sample drawing, from placing a pin to exporting (section 15).
+<b>开始跟着做</b>：用样例图纸，从打图钉到导出，一步一步亲手操作学习（第 15 节）。
+
+<b>혼자 둘러볼게요</b>: 바로 도면 목록으로 가요. 따라하기는 설정에서 언제든 다시 시작할 수 있어요.
+<b>I'll look around myself</b>: goes straight to the drawing list. You can start the tutorial any time from Settings.
+<b>我自己看看</b>：直接进入图纸列表。随时可以在设置中重新开始“跟着做”。
+
+<b>견본 도면 (연습용)</b>이 미리 들어 있어요. 팀별 예시 핀 12개(조치 전·후 사진 포함)가 찍혀 있어서 바로 둘러볼 수 있어요.
+The <b>Sample drawing (practice)</b> is already there, with 12 sample pins from each team (including before and after photos), so you can look around right away.
+<b>样例图纸 (练习用)</b>已经准备好了。上面有各团队的 12 个示例图钉（含整改前后照片），可以马上浏览。
+
+<b>검색</b>: 도면 이름 일부만 넣어도 찾아요. 카드에는 미조치·완료 핀 수, 쪽 수가 보이고, <b>☆</b>를 누르면 맨 위에 고정돼요.
+<b>Search</b>: type any part of a drawing name. Cards show Open and Done pin counts and pages; tap <b>☆</b> to keep one at the top.
+<b>搜索</b>：输入图纸名称的一部分就能找到。卡片上显示未整改·完成图钉数和页数，点 <b>☆</b> 可固定在最上方。
+
+<b>⋯</b>: 도면 설정을 열어요(5번).
+<b>⋯</b>: opens drawing settings (section 5).
+<b>⋯</b>：打开图纸设置（第 5 节）。
+
+<b>⚙ 설정</b>(14번).
+<b>⚙ Settings</b> (section 14).
+<b>⚙ 设置</b>（第 14 节）。
+
+<b>도면 정보</b>: 팀별 핀 수, 최근 바뀐 핀.
+<b>Drawing info</b>: pins by team, recently changed pins.
+<b>图纸信息</b>：各团队图钉数、最近修改的图钉。
+
+<b>이름 바꾸기 · 쪽 편집 · 도면 복사</b>(핀·사진까지 또는 도면만).
+<b>Rename · Edit pages · Copy drawing</b> (with pins and photos, or drawing only).
+<b>重命名 · 编辑页面 · 复制图纸</b>（连同图钉·照片，或仅图纸）。
+
+<b>팀·업체·공종 목록</b>: 핀에서 고를 팀·업체·공종을 고쳐요(14번).
+<b>Team·contractor·trade list</b>: edit the teams, contractors and trades you can choose on a pin (section 14).
+<b>团队·分包商·工种列表</b>：修改图钉上可选的团队·分包商·工种（第 14 节）。
+
+<b>삭제</b>: 도면과 핀이 모두 지워지고 되돌릴 수 없어요.
+<b>Delete</b>: removes the drawing and all its pins. This can't be undone.
+<b>删除</b>：图纸和图钉全部删除，无法恢复。
+
+<b>작은 도면을 누르면 크게</b> 볼 수 있어요.
+<b>Tap a thumbnail to enlarge it.</b>
+<b>点小图可以放大查看。</b>
+
+<b>쪽 이름</b>(예: 지하 4층)을 붙이면 도면 화면과 사진대지에 이 이름이 나와요. PDF에 쪽 이름이 들어 있으면 저절로 채워져요.
+Give a page a <b>name</b> (e.g. B4F) and it appears on the drawing view and photo sheet. If the PDF has page names, they are filled in for you.
+给页面起<b>名称</b>（例如：地下4层），图纸画面和照片页上就会显示这个名称。PDF 里有页面名称时会自动填好。
+
+도면을 누르면 열려요. <b>두 손가락으로 벌리면 확대</b>, <b>한 손가락으로 끌면 이동</b>이에요. 핀을 한 번 누르면 작은 미리보기 카드가 뜨고, 카드를 누르면 핀 창이 열려요.
+Tap a drawing to open it. <b>Spread two fingers to zoom</b>, <b>drag one finger to pan</b>. Tap a pin once for a small preview card, and tap the card to open the pin window.
+点图纸就会打开。<b>双指张开可放大</b>，<b>单指拖动可移动</b>。点一下图钉会出现小的预览卡片，再点卡片就打开图钉窗口。
+
+안전팀·품질팀을 끈 모습
+Safety and Quality teams turned off
+关闭安全团队·质量团队后的画面
+
+<b>자 모양 버튼</b>: 길이·면적 재기(8번).
+<b>Ruler button</b>: measure length and area (section 8).
+<b>尺子按钮</b>：测量长度·面积（第 8 节）。
+
+<b>▲ 탭</b>: 누르거나 위로 밀면 <b>팀 · 업체 · 공종</b> 거르기 줄이 펼쳐지고, <b>▼</b>를 아래로 밀면 접혀요.
+<b>▲ tab</b>: tap or swipe up to open the <b>team · contractor · trade</b> filter rows. Swipe <b>▼</b> down to close them.
+<b>▲ 标签</b>：点一下或向上滑，会展开<b>团队 · 分包商 · 工种</b>筛选行；把 <b>▼</b> 向下滑就收起。
+
+<b>보기 핀</b>: 지금 보이는 핀 수예요. 누르면 보일 핀을 골라요.
+<b>View pins</b>: how many pins are shown now. Tap to choose which pins to show.
+<b>查看图钉</b>：当前显示的图钉数。点它可以选择要显示的图钉。
+
+<b>목록</b>(11번).
+<b>List</b> (section 11).
+<b>列表</b>（第 11 节）。
+
+<b>핀 버튼</b>(7번).
+<b>Pin button</b> (section 7).
+<b>图钉按钮</b>（第 7 节）。
+
+<b>내보내기</b>(12번).
+<b>Export</b> (section 12).
+<b>导出</b>（第 12 节）。
+
+<b>팀 줄</b>: 누를 때마다 그 팀 핀이 보였다 숨었다 해요.
+<b>Team row</b>: each tap shows or hides that team's pins.
+<b>团队行</b>：每点一次，该团队的图钉就显示或隐藏。
+
+<b>전체 · 조치 전 · 조치 후 · 기록</b> 가운데 하나를 고르면 그 핀만 도면에 보여요.
+Pick one of <b>All · Before · After · Record</b> and only those pins appear on the drawing.
+在<b>全部 · 整改前 · 整改后 · 记录</b>中选一个，图纸上就只显示这些图钉。
+
+다시 눌러 <b>전체</b>를 고르면 모두 보여요.
+Tap it again and choose <b>All</b> to show everything.
+再点一次并选<b>全部</b>，就会全部显示。
+
+조치완료 핀은 흐리게 ✓ 로, 기록만 핀은 속이 빈 모양으로 보여요.
+Done pins look faded with a ✓, and record-only pins look hollow.
+已整改的图钉显示为浅色并带 ✓，仅记录的图钉显示为空心。
+
+7{0}핀 찍기 (점·도형·자유·구름)
+7{0}Placing pins (point, shape, freehand, cloud)
+7{0}打图钉（点·图形·自由·云线）
+
+도형과 구름 테두리
+Shape with cloud border
+图形与云线边框
+
+③ 원형 + 구름 테두리
+③ Circle + cloud border
+③ 圆形 + 云线边框
+
+가운데 빨간 <b>핀 버튼</b>을 누르면 핀 찍기가 시작되고, 아래에 <b>● 점 · ◇ 도형 · ✎ 자유</b>가 나와요. 보통은 <b>점</b>이면 돼요.
+Tap the red <b>pin button</b> in the middle to start. <b>● Point · ◇ Shape · ✎ Freehand</b> appear at the bottom. Usually <b>Point</b> is all you need.
+点中间的红色<b>图钉按钮</b>就开始打图钉，下方出现<b>● 点 · ◇ 图形 · ✎ 自由</b>。一般用<b>点</b>就可以。
+
+구역으로 찍기
+Marking an area
+标出区域
+
+<b>도형</b>을 고르면 아래 줄에서 <b>사각형 · 원형 · 다각형</b>을 골라요. 사각형·원형은 끌어서 그리고, 모서리 손잡이로 크기를 맞춰요. 다각형은 꼭짓점을 차례로 누르고 핀 버튼으로 고정해요.
+Choose <b>Shape</b>, then <b>Rectangle · Circle · Polygon</b> in the row below. Drag to draw a rectangle or circle and adjust it with the corner handles. For a polygon, tap each corner and fix it with the pin button.
+选<b>图形</b>后，在下一行选择<b>矩形 · 圆形 · 多边形</b>。矩形·圆形用拖动来画，用角上的手柄调整大小。多边形依次点各个角，再用图钉按钮固定。
+
+<b>자유</b>는 한 손가락으로 그려요(두 손가락은 확대·이동). 여러 번 나눠 그려도 되고 <b>되돌리기</b>가 있어요.
+Draw <b>Freehand</b> with one finger (two fingers zoom and pan). You can draw in several strokes and use <b>Undo</b>.
+<b>自由</b>用一根手指画（两根手指是缩放·移动）。可以分几次画，也有<b>撤销</b>。
+
+<b>구름 테두리</b> 스위치를 켜면 도형이 도면 수정 구름처럼 그려져요. 자유 그리기는 한 바퀴 돌려 <b>처음 자리 근처에서 닫으면</b> 구름이 되고, 닫지 않은 선은 그냥 선으로 남아요. 스위치는 다음에도 켜진 채로 기억돼요.
+Turn on the <b>Cloud border</b> switch to draw shapes like a revision cloud. A freehand line becomes a cloud if you go around and <b>close it near the start</b>; otherwise it stays a line. The switch stays the way you left it.
+打开<b>云线边框</b>开关，图形会像图纸修改云线一样画出来。自由画线时绕一圈并<b>在起点附近闭合</b>就会变成云线，不闭合的线仍是普通的线。开关状态下次也会保留。
+
+8{0}길이·면적 재기
+8{0}Measuring length and area
+8{0}测量长度·面积
+
+도면 화면 위쪽 <b>자 모양 버튼</b>을 누르면 보던 도면·쪽이 측정 화면으로 열려요. 재는 동안 도면과 핀은 바뀌지 않아요.
+Tap the <b>ruler button</b> at the top of the drawing view to open the same drawing and page in the measuring screen. The drawing and pins don't change while you measure.
+点图纸画面上方的<b>尺子按钮</b>，正在看的图纸和页面会在测量画面中打开。测量时图纸和图钉不会改变。
+
+측정 화면
+Measuring screen
+测量画面
+
+측정 화면 (거리·면적)
+Measuring screen (distance, area)
+测量画面（距离·面积）
+
+잰 치수 표시
+Measurements shown on the drawing
+显示测量尺寸
+
+핀 화면에 보이는 잰 치수
+Measurements on the drawing view
+图纸画面上显示的测量尺寸
+
+처음 한 번 위쪽 <b>눈금</b> 칩을 눌러 눈금을 맞춰요. 치수선 양 끝처럼 <b>길이를 아는 두 점</b>을 찍고 실제 치수(mm)를 넣는 게 가장 정확해요. 축척(1/50 등)으로 맞출 수도 있고, 소수점 셋째 자리까지 넣을 수 있어요.
+The first time, tap the <b>Scale</b> chip at the top to set the scale. The most accurate way is to tap <b>two points whose distance you know</b>, such as the ends of a dimension line, and enter the real length (mm). You can also enter a ratio (such as 1/50), with up to three decimal places.
+第一次先点上方的<b>比例</b>按钮设置比例。最准确的方法是点<b>两个已知距离的点</b>（例如尺寸线两端），再输入实际尺寸（mm）。也可以按比例尺（1/50 等）设置，可输入到小数点后三位。
+
+아래 도구에서 고르세요. <b>거리</b>는 두 점을 차례로, <b>선 간격</b>은 첫 선을 찍은 뒤 다음 선을 찍으면 수직 간격이, <b>면적</b>은 모서리를 차례로 찍고 첫 점을 다시 찍거나 빨간 <b>✓</b>를 누르면 m²와 둘레가 나와요.
+Choose a tool at the bottom. <b>Distance</b>: tap two points. <b>Line spacing</b>: tap one line, then the next, for the perpendicular gap. <b>Area</b>: tap the corners in order, then the first point again or the red <b>✓</b>, for m² and the perimeter.
+在下方选择工具。<b>距离</b>：依次点两个点。<b>线间距</b>：点第一条线，再点下一条线，得到垂直间距。<b>面积</b>：依次点各个角，再点一次第一个点或红色 <b>✓</b>，得到 m² 和周长。
+
+잰 값(빨간 글자)을 누르면 <b>점 옮기기 · 삭제 · 메모</b>를 할 수 있어요. 거리는 <b>길이 숫자를 넣어</b> 바로 바꿀 수 있고(A점·B점·가운데 중 어디를 고정할지 고름), 점을 옮길 때는 원래 선 방향으로 점선 스냅이 잡혀요. 첫 점은 <b>A</b>, 나중 점은 <b>B</b>로 표시돼요. 면적은 <b>깊이(mm)</b>를 넣으면 부피(m³)도 나와요.
+Tap a measured value (red label) to <b>move points, delete it or add a memo</b>. For a distance you can <b>type a new length</b> to change it (choosing whether point A, point B or the middle stays fixed), and while you move a point a dotted guide snaps to the original direction. The first point is marked <b>A</b> and the second <b>B</b>. For an area, enter a <b>depth (mm)</b> to get the volume (m³).
+点测量值（红色文字）可以<b>移动点 · 删除 · 写备注</b>。距离可以<b>直接输入长度数字</b>来修改（可选固定 A 点·B 点·中间），移动点时会沿原来的线方向用虚线捕捉。第一个点标为 <b>A</b>，后一个点标为 <b>B</b>。面积输入<b>深度(mm)</b> 后还会算出体积（m³）。
+
+캐드에서 뽑은 PDF는 선 끝·교차점·선 위에 <b>스냅</b>이 붙어요(위쪽 스냅 칩으로 켜고 끔). 찍을 때는 손가락 위 십자선과 돋보기를 보고 맞추세요. ↶ ↷ 로 되돌리기·다시 하기, 다 쓰면 <b>닫기</b>.
+With PDFs exported from CAD, points <b>snap</b> to line ends, intersections and lines (turn it on or off with the Snap chip at the top). Use the crosshair and magnifier above your finger to aim. ↶ ↷ undo and redo; tap <b>Close</b> when finished.
+由 CAD 导出的 PDF，会<b>捕捉</b>线端·交点·线上的点（用上方的捕捉按钮开关）。点位置时，请看手指上方的十字线和放大镜对准。用 ↶ ↷ 撤销·重做，用完点<b>关闭</b>。
+
+잰 치수와 눈금은 도면·쪽마다 저장돼요. 핀 화면 위쪽 <b>치수</b> 스위치로 도면 위에 보이거나 숨길 수 있어요.
+Measurements and scale are saved for each drawing and page. The <b>Dimensions</b> switch at the top of the drawing view shows or hides them.
+测量的尺寸和比例按图纸·页面保存。用图纸画面上方的<b>尺寸</b>开关可以在图纸上显示或隐藏。
+
+9{0}핀 내용과 사진
+9{0}Pin details and photos
+9{0}图钉内容与照片
+
+핀 창은 위에 도면, 아래에 내용이 보여요. 손잡이를 올리면 크게, 내리면 닫혀요. <b>적는 즉시 저장</b>되고, 창 위 ‹ › 로 다음 핀으로 넘어가요.
+The pin window shows the drawing on top and the details below. Pull the handle up to enlarge it or down to close it. <b>Everything is saved as you type</b>, and ‹ › at the top moves to the next pin.
+图钉窗口上面是图纸，下面是内容。把手柄向上拉会变大，向下拉会关闭。<b>输入后立即保存</b>，用窗口上方的 ‹ › 切换到下一个图钉。
+
+<b>조치 전·후 관리 / 기록만(메모·사진)</b>: 조치가 필요 없는 확인 내용·전달사항은 <b>기록만</b>으로 남겨요.
+<b>Before/after action / Record only (memo·photo)</b>: use <b>Record only</b> for checks and messages that need no action.
+<b>整改前后管理 / 仅记录 (备注·照片)</b>：不需要整改的确认内容·通知事项用<b>仅记录</b>。
+
+<b>상태</b>: 처음엔 미조치예요. 조치가 끝나면 조치완료(10번).
+<b>Status</b>: starts as Open. Set it to Done when the work is finished (section 10).
+<b>状态</b>：一开始是未整改。整改结束后改为已整改（第 10 节）。
+
+<b>팀</b>: 담당 팀을 고르면 핀 색과 번호가 그 팀 것으로 바뀌어요. <b>품질팀</b>은 업체·공종 대신 <b>종류(균열 등)</b>를 골라요(13번).
+<b>Team</b>: choosing the team in charge changes the pin's color and number to that team's. For the <b>Quality team</b> you choose a <b>type (crack, etc.)</b> instead of contractor and trade (section 13).
+<b>团队</b>：选择负责团队后，图钉的颜色和编号会变成该团队的。<b>质量团队</b>不选分包商·工种，而是选<b>类型（裂缝等）</b>（第 13 节）。
+
+<b>업체</b>: 목록에서 고르거나 <b>직접 입력</b>. 목록은 <b>⚙ 목록 편집</b>에서 고쳐요. 체험판에는 예시 업체(네모창호·세모방수·동글골조)가 들어 있어요.
+<b>Contractor</b>: choose from the list or <b>Enter manually</b>. Edit the list with <b>⚙ Edit list</b>. The trial comes with sample contractors (Square Windows, Triangle Waterproof, Circle Frame).
+<b>分包商</b>：从列表中选择或<b>直接输入</b>。列表在 <b>⚙ 编辑列表</b>中修改。体验版里有示例分包商（方形门窗·三角防水·圆形结构）。
+
+<b>공종</b>: 고른 업체의 공종만 나와요. 공종이 하나뿐이면 저절로 골라지고, 목록에 없으면 직접 적어요.
+<b>Trade</b>: only the selected contractor's trades. If there is just one it is chosen for you; if yours isn't listed, type it in.
+<b>工种</b>：只显示所选分包商的工种。只有一个工种时会自动选中，列表里没有时可以直接填写。
+
+<b>내용과 사진</b>: 사진은 <b>촬영</b> 또는 <b>앨범</b>으로 여러 장 넣어요. 컴퓨터에서는 끌어다 놓거나 붙여넣기 해도 돼요.
+<b>Description and photos</b>, just below this screen: add several photos with <b>Camera</b> or <b>Album</b>. On a computer you can also drag them in or paste them.
+<b>内容和照片</b>：用<b>拍摄</b>或<b>相册</b>可以放多张照片（稍微往下滑）。在电脑上也可以拖进来或粘贴。
+
+<b>사진 크게 보기</b>: 두 손가락으로 벌리거나 두 번 누르면 확대, 옆으로 밀면 다음 사진이에요. <b>↻ 회전</b>, <b>☆ 대표 사진</b>(사진대지에 들어갈 사진), <b>사진 삭제</b>가 있어요.
+<b>Photo enlarged</b>: spread two fingers or double-tap to zoom, swipe sideways for the next photo. You also have <b>↻ Rotate</b>, <b>☆ Main photo</b> (the one used in the photo sheet) and <b>Delete photo</b>.
+<b>放大查看照片</b>：双指张开或点两下放大，左右滑动看下一张。还有 <b>↻ 旋转</b>、<b>☆ 代表照片</b>（放进照片页的照片）、<b>删除照片</b>。
+
+핀 창 맨 아래 <b>위치 옮기기</b>로 핀 자리를 바꾸고, 찍은 날짜도 고칠 수 있어요. 날짜를 고치면 그 팀 핀 번호가 날짜 순서대로 다시 매겨져요.
+Use <b>Move position</b> at the bottom of the pin window to move the pin. You can also change the date taken there; that team's pins are then renumbered in date order.
+用图钉窗口最下方的<b>移动位置</b>改变图钉位置，也可以修改拍摄日期。修改日期后，该团队的图钉会按日期顺序重新编号。
+
+10{0}조치완료
+10{0}Marking a pin Done
+10{0}标记为已整改
+
+조치 후 사진
+Photo after the work
+整改后照片
+
+조치 후 사진과 코멘트
+Completion photo and comment
+完成照片与整改后备注
+
+<b>조치완료</b>를 누르면 시각이 기록되고 핀이 ✓ 로 바뀌어요.
+Tap <b>Done</b> to record the time. The pin gets a ✓.
+点<b>已整改</b>会记录时间，图钉会带上 ✓。
+
+<b>조치 후 사진</b>과 <b>조치 후 코멘트</b> 칸이 생겨요. 조치 후 사진을 넣으면 사진대지에 조치 전·후가 나란히 들어가요.
+<b>Completion photo</b> and <b>Comment after action</b> fields appear. Add a photo taken after the work and the photo sheet shows before and after side by side.
+会出现<b>完成照片</b>和<b>整改后备注</b>栏。放入整改后的照片，照片页里就会并排显示整改前后。
+
+<b>팀</b>으로 거르고(여러 팀 가능), <b>내용 검색</b>으로 내용·업체·공종을 찾아요.
+Filter by <b>team</b> (several allowed) and use <b>Search</b> to find descriptions, contractors and trades.
+按<b>团队</b>筛选（可多选），用<b>内容搜索</b>查找内容·分包商·工种。
+
+<b>전체 · 미조치 · 조치완료 · 기록</b>으로 나눠 봐요.
+Switch between <b>All · Open · Done · Record</b>.
+按<b>全部 · 未整改 · 已整改 · 记录</b>分开查看。
+
+사진, 내용, 조치 코멘트, 업체, 날짜가 보여요. 누르면 도면에서 그 핀으로 이동해요.
+Shows photo, description, action comment, contractor and date. Tap to go to that pin on the drawing.
+显示照片、内容、整改备注、分包商、日期。点一下就在图纸上移到该图钉。
+
+<b>선택</b>: 여러 핀을 골라 날짜·팀·업체·공종을 한꺼번에 바꾸거나, 고른 핀만 사진대지로 만들거나, 지울 수 있어요. 쪽이 여러 개인 도면은 <b>⇄ 다른 쪽으로 옮기기</b>도 있어요.
+<b>Select</b>: choose several pins to change their date, team, contractor or trade together, make a photo sheet of just those pins, or delete them. Multi-page drawings also have <b>⇄ Move to another page</b>.
+<b>选择</b>：选多个图钉，一次修改日期·团队·分包商·工种，或只用所选图钉做照片页，或删除。多页图纸还有 <b>⇄ 移到其他页</b>。
+
+<b>부분 캡처</b>: 끌어서 고른 부분을 그림으로 만들어요(펜으로 표시 가능).
+<b>Partial capture</b>: drag over an area to save it as an image (you can mark it with a pen).
+<b>局部截图</b>：把拖动选中的部分做成图片（可以用笔标记）。
+
+<b>사진대지 양식</b>: <b>내부 관리 현황</b>(현황표와 핀 목록), <b>하자조치요청서</b>(공사팀, 업체별로 묶음), <b>균열관리사진대지</b>(품질팀).
+<b>Photo sheet form</b>: <b>Internal status</b> (status table and pin list), <b>Defect action request</b> (Construction team, grouped by contractor), <b>Crack control photo sheet</b> (Quality team).
+<b>照片页模板</b>：<b>内部管理现况</b>（现况表和图钉列表）、<b>缺陷整改申请书</b>（施工团队，按分包商汇总）、<b>裂缝管理照片页</b>（质量团队）。
+
+넣을 <b>팀 · 업체 · 공종</b>, 넣을 핀(전체·미조치만·조치완료만), 기간을 고르고 <b>미리보기</b>로 확인한 뒤 <b>PDF 만들기</b> → <b>보내기</b>로 메일·메신저 등에 보내거나 파일에 저장해요.
+Choose the <b>teams · contractors · trades</b>, the pins to include (All, Open only, Done only) and the period, check with <b>Preview</b>, then <b>Create PDF</b> → <b>Send</b> by mail or messenger, or save it to your files.
+选择要放入的<b>团队 · 分包商 · 工种</b>、图钉（全部·仅未整改·仅已整改）和期间，用<b>预览</b>确认后，点<b>生成 PDF</b> → <b>发送</b>，用邮件·聊天软件等发出，或保存到文件。
+
+<b>넣을 핀</b>: 전체 · 조치 전 · 조치 후 · 기록에서 골라요.
+<b>Pins to include</b>: choose from All · Before · After · Record.
+<b>放入的图钉</b>：从全部 · 整改前 · 整改后 · 记录中选择。
+
+<b>팀 · 업체 · 공종</b>: 넣고 싶은 것만 골라요.
+<b>Teams · contractors · trades</b>: choose only what you want.
+<b>团队 · 分包商 · 工种</b>：只选想放入的。
+
+현황표와 핀 목록
+Status table and pin list
+现况表和图钉列表
+
+사진대지 (조치 전·후)
+Photo sheet (before and after)
+照片页（整改前后）
+
+13{0}균열 관리 (엑셀)
+13{0}Crack control (Excel)
+13{0}裂缝管理（Excel）
+
+품질팀이 콘크리트 균열을 핀으로 찍어 두면, <b>「콘크리트 구조물 균열관리 현황」 엑셀 양식</b>을 채운 파일이 한 번에 나와요.
+When the Quality team pins concrete cracks, PinTalk fills in a <b>concrete crack control Excel form</b> and gives you the finished file.
+质量团队用图钉标出混凝土裂缝后，就能一次生成填好<b>混凝土裂缝管理 Excel 表格</b>的文件。
+
+핀 창에서 팀을 <b>품질팀</b>, 종류를 <b>균열</b>로 고르면 <b>균열 칸</b>이 생겨요. 균열폭(mm)·길이(m)·타설일·타설 온도를 넣고 <b>일반균열 · 관통균열 · 누수관통균열</b> 중 하나를 골라요. 원인·관리 방법·보수 방법도 적어요.
+In the pin window choose the <b>Quality team</b> and the type <b>Crack</b>, and the <b>crack fields</b> appear. Enter crack width (mm), length (m), pour date and pour temperature, and choose <b>General crack · Penetration crack · Leaking penetration crack</b>. You can also enter the cause, monitoring method and repair method.
+在图钉窗口把团队选为<b>质量团队</b>、类型选为<b>裂缝</b>，就会出现<b>裂缝栏</b>。输入裂缝宽度(mm)·长度(m)·浇筑日·浇筑温度，再从<b>普通裂缝 · 贯通裂缝 · 渗漏贯通裂缝</b>中选一个。还可以填写原因·管理方法·修补方法。
+
+사진 위에서 균열을 따라 끌면 빨간 선이 그려져요. <b>되돌리기 · 모두 지우기</b>가 있고 <b>완료</b>를 누르면 저장돼요.
+Drag along the crack on the photo to draw a red line. Use <b>Undo · Clear all</b> if needed, and tap <b>Done</b> to save.
+在照片上沿裂缝拖动，就会画出红线。有<b>撤销 · 全部清除</b>，点<b>完成</b>保存。
+
+<b>내보내기 → PDF 만들기 → 균열관리사진대지</b>를 고르고 파일 형식을 <b>엑셀 (원본 양식)</b>으로 둬요. <b>조사자 · 확인자</b> 이름을 넣고 <b>엑셀 만들기</b>. 파일 형식을 <b>PDF</b>로 바꾸면 같은 양식이 PDF로 나와요.
+Choose <b>Export → Create PDF → Crack control photo sheet</b> and set the file format to <b>Excel (original form)</b>. Enter the <b>Inspector · Checked by</b> names and tap <b>Create Excel</b>. Change the file format to <b>PDF</b> to get the same form as a PDF.
+选择<b>导出 → 生成 PDF → 裂缝管理照片页</b>，文件格式选 <b>Excel (原模板)</b>。输入<b>调查人 · 确认人</b>姓名，点<b>生成 Excel</b>。文件格式改为 <b>PDF</b>，就会以同样的模板输出 PDF。
+
+엑셀에는 <b>균열관리대장 · 평면도 · 사진대지 · 사진장부</b> 시트가 들어가요. 범례는 모두 빨간색으로, 일반균열은 한 줄, 관통균열은 두 줄, 누수관통균열은 두 줄에 빗금이에요.
+The Excel file contains a <b>crack register · plan · photo sheet · photo ledger</b>. In the legend all lines are red: one line for a general crack, two for a penetration crack, two with hatching for a leaking penetration crack.
+Excel 包含<b>裂缝管理台账 · 平面图 · 照片页 · 照片台账</b>工作表。图例全部为红色：普通裂缝一条线，贯通裂缝两条线，渗漏贯通裂缝两条线加斜线。
+
+사진대지 시트
+Photo sheet
+照片页工作表
+
+14{0}설정
+14{0}Settings
+14{0}设置
+
+⚙ 설정
+⚙ Settings
+⚙ 设置
+
+<b>어플 사용법</b>: 연습 도면으로 따라하기, 이 가이드 열기, 앱 버전.
+<b>How to use</b>: practice with a sample drawing, open this guide, app version.
+<b>使用方法</b>：用练习图纸跟着做、打开本指南、应用版本。
+
+<b>내 기본 팀</b>: 새 핀을 찍을 때 먼저 골라지는 팀(마지막에 쓴 팀으로도 둘 수 있어요).
+<b>My default team</b>: the team selected first when you place a new pin (you can also use the last one you used).
+<b>我的默认团队</b>：打新图钉时默认选中的团队（也可以设为上次使用的团队）。
+
+<b>사진 보기 화질</b>: 저화질 약 0.2MB · 보통 약 0.6MB · 고화질 약 2MB. <b>사진 화질 비교하기</b>로 예시 사진을 견줘 볼 수 있어요. 그 아래에서 내보내기 기본 양식과 사진대지에 넣을 사진(대표 사진만 / 사진 전부)을 정해요.
+<b>Photo viewing quality</b>: Low about 0.2MB · Normal about 0.6MB · High about 2MB. Use <b>Compare photo quality</b> to compare them on a sample photo. Below it, set the default export form and which photos go in the photo sheet (main photo only / all photos).
+<b>照片查看画质</b>：低画质约 0.2MB · 普通约 0.6MB · 高画质约 2MB。可以用示例照片比较画质。在它下面设置默认导出模板和照片页中放入的照片（仅代表照片 / 全部照片）。
+
+<b>휴대폰 저장 공간</b> 보기·정리.
+<b>Phone storage</b>: view and clean up.
+查看·清理<b>手机存储空间</b>。
+
+<b>팀·업체·공종 관리</b>: 핀에서 고를 목록을 고쳐요.
+<b>Team·contractor·trade management</b>: edit the lists you choose from on a pin.
+<b>团队·分包商·工种管理</b>：修改图钉上可选的列表。
+
+<b>언어</b>: 한국어 · English · 中文.
+<b>Language</b>: 한국어 · English · 中文.
+<b>语言</b>：한국어 · English · 中文。
+
+<b>팀·업체·공종 관리</b>
+<b>Team·contractor·trade management</b>
+<b>团队·分包商·工种管理</b>
+
+<b>팀 · 업체 · 공종</b> 탭. 팀은 이름·색·핀 글자를 바꾸거나 숨길 수 있어요.
+<b>Team · Contractor · Trade</b> tabs. You can change a team's name, color and pin letter, or hide it.
+<b>团队 · 分包商 · 工种</b>标签。团队可以修改名称·颜色·图钉字母，或隐藏。
+
+업체를 누르면 맡은 공종(여러 개), 나오는 팀, 담당자·연락처를 고쳐요.
+Tap a contractor to edit its trades (several), the teams it is shown for and its contact.
+点分包商可以修改负责工种（可多个）、显示的团队、负责人·联系方式。
+
+<b>＋ 업체 추가</b>.
+<b>＋ Add contractor</b>.
+<b>＋ 添加分包商</b>。
+
+고친 뒤 <b>저장</b>을 눌러야 적용돼요.
+Tap <b>Save</b> after editing to apply it. (The button reads "No changes" until you edit something.)
+修改后要点<b>保存</b>才会生效。（没有修改时，按钮显示为没有更改）
+
+15{0}따라하기로 연습
+15{0}Practice with the tutorial
+15{0}用“跟着做”练习
+
+견본 도면(공동주택 1층 평면도 A-101)을 열고, 테두리가 가리키는 버튼을 직접 눌러 가며 배워요. 25단계로 핀 찍기, 업체·공종 고르기, 보일 핀 고르기부터 목록·내보내기·도면 관리·설정까지 다뤄요.
+The tutorial opens the sample drawing (apartment 1F plan A-101), and you learn by tapping the highlighted buttons yourself. Its 25 steps cover placing pins, choosing contractor and trade, choosing which pins to show, the list, export, drawing management and settings.
+打开样例图纸（公寓 1 层平面图 A-101），亲手点边框指示的按钮来学习。共 25 步，从打图钉、选择分包商·工种、选择要显示的图钉，到列表·导出·图纸管理·设置。
+
+16{0}자주 묻는 질문
+16{0}FAQ
+16{0}常见问题
+
+체험판 기록은 어디에 저장되나요? 지워지기도 하나요?
+Where are trial records stored? Can they be deleted?
+体验版的记录保存在哪里？会被删除吗？
+
+도면·핀·사진은 <b>이 휴대폰에만</b> 저장돼요. 앱을 지우거나 방문 기록·사이트 데이터를 지우면 함께 지워지고 되살릴 수 없어요. 아이폰은 사파리로만 열면 7일 넘게 안 쓸 때 지워질 수 있으니 <b>홈 화면 아이콘</b>으로 열어 쓰세요(2번).
+Drawings, pins and photos are stored <b>only on this phone</b>. If you delete the app or clear browsing history or site data, they are deleted too and can't be recovered. On iPhone, if you only use Safari they may be cleared after 7 days without use, so open the trial from the <b>home screen icon</b> (section 2).
+图纸·图钉·照片<b>仅保存在本手机</b>。删除应用，或清除浏览记录·网站数据时，会一起被删除且无法恢复。iPhone 如果只用 Safari 打开，超过 7 天不用时可能会被清除，所以请从<b>主屏幕图标</b>打开使用（第 2 节）。
+
+다른 사람과 같이 볼 수 있나요?
+Can I view it together with others?
+可以和别人一起看吗？
+
+체험판은 다른 사람과 공유되지 않고 개인 도면으로만 써요. 결과를 전하고 싶으면 <b>내보내기</b>로 PDF·엑셀을 만들어 보내세요.
+The trial isn't shared with anyone and has personal drawings only. To pass on results, use <b>Export</b> to make a PDF or Excel file and send it.
+体验版不与他人共享，只能使用个人图纸。想把结果发给别人时，请用<b>导出</b>生成 PDF·Excel 后发送。
+
+신호가 안 터지는 곳에서도 되나요?
+Does it work where there is no signal?
+没有信号的地方也能用吗？
+
+네. 한 번 열어 둔 체험판은 인터넷이 끊겨도 열리고, 핀과 사진도 휴대폰에 바로 저장돼요.
+Yes. Once you have opened the trial it also opens without internet, and pins and photos are saved right on the phone.
+可以。打开过一次的体验版，断网也能打开，图钉和照片会直接保存在手机里。
+
+사진을 넣다가 도면 목록으로 돌아갔어요.
+I was adding a photo and got sent back to the drawing list.
+添加照片时，回到了图纸列表。
+
+핀이 아주 많은 큰 도면에서는 휴대폰 메모리가 모자라 핀톡이 다시 시작될 수 있어요. 10분 안이면 보던 도면과 핀이 다시 열리니 사진만 한 번 더 넣어 주세요. 자주 그러면 설정 → 사진 보기 화질을 ‘저화질’로 바꿔 보세요.
+On a large drawing with a lot of pins, the phone can run out of memory and PinTalk may restart. Within 10 minutes the same drawing and pin open again, so just add the photo once more. If it happens often, set Settings → Photo viewing quality to Low.
+在图钉非常多的大图纸上，手机内存不足时 PinTalk 可能会重新启动。10 分钟内会重新打开刚才的图纸和图钉，只需再放一次照片。如果经常发生，请把设置 → 照片查看画质改为“低画质”。
+
+잰 길이가 도면 치수와 조금 달라요.
+A measured length is slightly different from the dimension on the drawing.
+量出的长度与图纸尺寸有点不同。
+
+눈금을 맞출 때 찍은 두 점이 조금만 어긋나도 차이가 생겨요. 되도록 <b>긴 치수선</b>의 양 끝을 확대해서 찍고, 캐드 PDF라면 스냅을 켜 두세요.
+Even a small offset in the two points used to set the scale makes a difference. Use a <b>long dimension line</b>, zoom in on both ends when you tap them, and keep Snap on for CAD PDFs.
+设置比例时点的两个点稍有偏差，结果就会不同。请尽量选<b>较长的尺寸线</b>，放大后点两端；如果是 CAD 导出的 PDF，请开启捕捉。
+
+DWG는 휴대폰 안에서 PDF로 바꿀 때 모든 선을 얇게 그려요. 선 굵기가 중요하면 캐드에서 PDF로 뽑아 불러오세요.
+When a DWG is converted to PDF on the phone, every line is drawn thin. If line weight matters, export a PDF from CAD and import that.
+DWG 在手机里转换成 PDF 时，所有线都画成细线。如果线宽很重要，请在 CAD 中导出 PDF 后再导入。
+
+핀톡 체험판 · 앱 버전 4.87 기준 (2026.12.23)
+PinTalk trial · based on app version 4.87 (2026.12.23)
+PinTalk 体验版 · 以应用版本 4.87 为准 (2026.12.23)

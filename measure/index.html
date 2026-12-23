@@ -423,7 +423,7 @@ const areaLabel=(P,dep)=>{ const A=polyArea(P);
   if(!S.mmPerU) return `종이 ${(A*PT_MM*PT_MM/100).toFixed(1)}cm² · 눈금 없음`;
   const m2=areaM2(P), per=polyLen(P,true)*S.mmPerU/1000;
   if(dep>0) return `${f2(m2)} m² × ${+(dep/1000).toFixed(3)} m = ${f2(m2*dep/1000)} m³`;
-  return f2(m2)+" m² · 둘레 "+per.toFixed(2)+" m"; };
+  return f2(m2)+" m² · "+({en:"Perimeter",zh:"周长"}[window.PT_LANG]||"둘레")+" "+per.toFixed(2)+" m"; };
 function areaDone(){ if(S.poly.length<3) return toast("점을 3개 이상 찍어 주세요"); S.items.push({t:"area",pts:S.poly.map(p=>({x:p.x,y:p.y}))}); S.poly=[]; setMode("view"); }
 const IC_UNDO='<svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>', IC_DEL='<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
 function areaBtn(){ $("#areaOk").hidden=true; $("#ptDel").hidden=true;
