@@ -9,8 +9,11 @@
   "use strict";
   /* 4.73 체험판(/try/)은 앱이 localStorage 이름 앞에 "try:"를 붙이므로(getItem·setItem을 바꿔 씀),
      여기서는 원래 함수로 "try:ptLang"을 직접 읽고 쓴다. 그래서 체험판 언어도 저장되고 진짜 핀톡과 섞이지 않는다 */
-  const KEY=(window.PINTALK_TRY?"try:":"")+"ptLang", GI=Storage.prototype.getItem, SI=Storage.prototype.setItem;
-  let L="ko"; try{ L=GI.call(localStorage,KEY)||"ko"; }catch(e){}
+  let TRYW=window.PINTALK_TRY; try{ if(parent!==window) TRYW=TRYW||parent.PINTALK_TRY; }catch(e){}   // 측정 화면(measure/)은 체험판 안에 끼워 열리므로 부모 창도 본다
+  const KEY=(TRYW?"try:":"")+"ptLang", GI=Storage.prototype.getItem, SI=Storage.prototype.setItem;
+  let L="ko"; try{ L=GI.call(localStorage,KEY)||"";
+    if(!L){ const q=(/[?&]lang=(en|zh)\b/.exec(location.search)||[])[1]; if(q) SI.call(localStorage,KEY,q); L=q||"ko"; }   // 4.87 영어·중국어 가이드에서 넘어왔고 아직 언어를 고른 적이 없으면 그 언어로
+  }catch(e){}
   if(!["ko","en","zh"].includes(L)) L="ko";
   window.PT_LANG=L;
   window.ptSetLang=function(l){ try{ SI.call(localStorage,KEY,l); }catch(e){} location.reload(); };

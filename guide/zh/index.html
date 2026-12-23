@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PinTalk 使用指南</title>
+<meta name="theme-color" content="#8E8E88">
+<link rel="icon" href="../../icon-192.png">
+<style>
+@font-face{font-family:"Pretendard";src:url(../../fonts/PretendardVariable.woff2) format("woff2");font-weight:45 920;font-display:swap}
+:root{--ink:#262624;--sub:#6F6F69;--line:#DCDCD8;--bg:#EDEDEB;--card:#fff;--red:#E31937;--gray:#8E8E88;--mark:#F59E0B;--soft:#F5F5F3}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Pretendard",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC","Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}
+header{background:var(--gray);color:#fff;box-shadow:inset 0 -5px 0 var(--red);padding:calc(env(safe-area-inset-top) + 26px) max(18px,env(safe-area-inset-right)) 30px max(18px,env(safe-area-inset-left))}
+header .in{max-width:780px;margin:0 auto;display:flex;gap:16px;align-items:center}
+header img{width:64px;height:64px;border-radius:16px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.2);flex:none}
+header h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
+header p{margin:4px 0 0;color:rgba(255,255,255,.85);font-size:15px;line-height:1.5}
+main{max-width:780px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 6px}
+.cta a{flex:1 1 200px;text-align:center;text-decoration:none;font-weight:700;padding:14px 12px;border-radius:14px;background:var(--red);color:#fff}
+.cta a.sec{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+nav{background:var(--card);border-radius:16px;padding:14px 18px;margin:14px 0}
+nav b{display:block;margin-bottom:6px}
+nav ol{margin:0;padding-left:22px;columns:2;column-gap:24px}
+nav li{break-inside:avoid;font-size:15px}
+nav a{color:var(--ink)}
+@media (max-width:520px){ nav ol{columns:1} }
+section{background:var(--card);border-radius:18px;padding:20px 18px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+section h2{margin:0 0 8px;font-size:21px;display:flex;align-items:center;gap:10px;letter-spacing:-.02em}
+section h2 .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gray);color:#fff;font-size:15px;display:grid;place-items:center}
+section h3{font-size:16.5px;margin:18px 0 4px}
+section>p{margin:6px 0}
+.shots{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:14px 0 6px}
+figure{margin:0;flex:0 1 250px;text-align:center}
+figure img{width:100%;max-width:250px;border-radius:20px;border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);display:block;margin:0 auto}
+figure.doc{flex-basis:360px}
+figure.doc img{max-width:360px;border-radius:6px}
+figure.docv{flex-basis:250px}
+figure.docv img{border-radius:6px}
+figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+ol.marks{list-style:none;padding:0;margin:10px 0 0}
+ol.marks>li{position:relative;padding-left:34px;margin:8px 0}
+ol.marks>li::before{content:attr(data-n);position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:var(--mark);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.tip{background:#FEF3C7;border-radius:12px;padding:11px 13px;font-size:14.5px;margin-top:12px;line-height:1.6}
+.tip b{color:#92400E}
+.note{background:var(--soft);border-radius:12px;padding:11px 13px;font-size:14.5px;margin-top:12px;line-height:1.6}
+.steps{margin:6px 0 0;padding-left:22px}
+.steps li{margin:5px 0}
+.team{display:inline-flex;align-items:center;gap:4px;margin-right:8px;white-space:nowrap}
+.team i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.cmp{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 6px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.cmp th{background:#F0F0EE}
+.cmp td:first-child{color:var(--sub);white-space:nowrap}
+.tbl{overflow-x:auto}
+ul.plain{padding-left:18px;margin:8px 0}
+ul.plain li{margin:6px 0;line-height:1.6}
+dl.faq dt{font-weight:700;margin-top:14px}
+dl.faq dd{margin:4px 0 0;color:#3d3d3a}
+.addr{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:15px;word-break:break-all}
+.os{display:flex;gap:6px;background:#E4E4E1;border-radius:12px;padding:4px;margin:12px 0 4px}
+.os button{flex:1;border:0;background:none;font:inherit;font-weight:700;color:var(--sub);padding:9px 6px;border-radius:9px;cursor:pointer}
+.os button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.osHint{font-size:13.5px;color:var(--sub);margin:4px 2px 0}
+ol.flow{counter-reset:f;list-style:none;padding:0;margin:12px 0 0}
+ol.flow li{counter-increment:f;position:relative;padding:0 0 14px 40px;line-height:1.6}
+ol.flow li::before{content:counter(f);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+ol.flow li:not(:last-child)::after{content:"";position:absolute;left:13px;top:32px;bottom:2px;width:2px;background:var(--line)}
+ol.flow small{display:block;color:var(--sub);font-size:13.5px;margin-top:2px}
+.gi{width:20px;height:20px;vertical-align:-4px;fill:none;stroke:#2F6FEB;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;background:#EEF3FE;border-radius:6px;padding:2px}
+.gi circle{fill:#2F6FEB;stroke:none}
+.lang{display:inline-flex;gap:4px;margin-top:12px;background:rgba(0,0,0,.18);border-radius:999px;padding:4px}
+.lang a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;line-height:1;padding:9px 14px;border-radius:999px}
+.lang a[aria-current]{background:#fff;color:var(--ink)}
+footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 16px 30px}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <img src="../../icon-192.png" alt="PinTalk">
+  <div><h1>PinTalk 使用指南</h1>
+  <p>把问题、缺陷、通知事项直接钉在图纸上的对应位置。从首次连接到打图钉、评论、照片页 PDF、裂缝管理 Excel，用实际画面一步一步说明。</p>
+  <div class="lang"><a href="../" lang="ko">한국어</a><a href="../en/" lang="en">English</a><a href="./" lang="zh" aria-current="page">中文</a></div></div>
+</div></header>
+<main>
+  <div class="cta">
+    <a href="../../?tour=1&lang=zh">▶ 在应用中跟着做</a> <a class="sec" href="../../?lang=zh">打开 PinTalk</a>
+  </div>
+  <nav>
+    <b>目录</b>
+    <ol>
+      <li><a href="#s1">PinTalk 是什么</a></li>
+      <li><a href="#s2">安装（添加到主屏幕）</a></li>
+      <li><a href="#s3">首次连接与登录</a></li>
+      <li><a href="#s4">图纸列表</a></li>
+      <li><a href="#s5">图纸设置与页面编辑</a></li>
+      <li><a href="#s6">图纸画面与筛选</a></li>
+      <li><a href="#s7">打图钉</a></li>
+      <li><a href="#s8">图钉内容与照片</a></li>
+      <li><a href="#s9">标记为已整改</a></li>
+      <li><a href="#s10">评论</a></li>
+      <li><a href="#s11">图钉列表</a></li>
+      <li><a href="#s12">导出（照片页 PDF）</a></li>
+      <li><a href="#crack">裂缝管理（质量团队 Excel）</a></li>
+      <li><a href="#s13">通知</a></li>
+      <li><a href="#s14">协作使用（共享）</a></li>
+      <li><a href="#s15">设置</a></li>
+      <li><a href="#s16">用“跟着做”练习</a></li>
+      <li><a href="#s17">常见问题</a></li>
+    </ol>
+  </nav>
+
+  <section id="s1">
+    <h2><span class="n">1</span>PinTalk 是什么</h2>
+    <p>在施工图纸（PDF·DWG）上打<b>带编号的图钉</b>，并在该位置留下内容、照片和评论的应用。不仅是缺陷，现场问题、图纸确认请求、给分包商的通知事项，都能连同位置一起记录。</p>
+    <ul class="plain">
+      <li><b>按团队区分颜色的图钉</b>：<span class="team"><i style="background:#2563EB"></i>施工</span><span class="team"><i style="background:#EA580C"></i>安全</span><span class="team"><i style="background:#9333EA"></i>质量</span><span class="team"><i style="background:#CA8A04"></i>电气</span><span class="team"><i style="background:#0D9488"></i>设备</span>。图钉名称 = 团队字母 + 团队内编号。这个字母在任何语言下都显示韩文：공＝施工、안＝安全、품＝质量、전＝电气、설＝设备（例如 공1 是施工团队 1 号图钉）。编号按图纸和团队，依<b>拍摄日期顺序</b>排列。</li>
+      <li><b>协作使用</b>：受邀协作的人之间，协作图纸的图钉、照片、评论几秒内就会互相同步。</li>
+      <li><b>照片页 PDF</b>：一次生成带图钉的图纸、按团队·分包商统计的现况表、整改前后照片页，并可直接发送。</li>
+      <li><b>裂缝管理 Excel</b>：用质量团队的裂缝图钉，自动填好现场使用的混凝土裂缝管理表格（台账、平面图、照片页、照片台账）。</li>
+      <li><b>没有信号也能用</b>：在地下室等没有网络的地方，图钉和照片先保存在手机里，重新联网后自动上传。</li>
+    </ul>
+  </section>
+
+  <section id="s2">
+    <h2><span class="n">2</span>安装（添加到主屏幕）</h2>
+    <p>PinTalk 是通过网址打开的<b>网页应用</b>，不需要应用商店。添加到主屏幕后，就能像普通应用一样点图标打开，没有地址栏，画面更大。</p>
+    <p class="addr">网址：<b>daegeon1208-ui.github.io/pintalk/</b></p>
+    <div class="os" role="tablist">
+      <button type="button" role="tab" data-os="ios">iPhone</button>
+      <button type="button" role="tab" data-os="and">安卓</button>
+    </div>
+    <p class="osHint" id="osHint" hidden></p>
+    <div class="osPane" data-pane="ios">
+      <ol class="flow">
+        <li>用 <b>Safari</b> 打开上面的网址。<small>如果是在其他应用里点链接打开的，请先点右下角或 ⋯ 菜单中的<b>在 Safari 中打开</b>。</small></li>
+        <li>点屏幕下方（或地址栏旁边）的<b>共享按钮</b> <svg class="gi" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>。<small>看不到共享按钮时，点地址栏旁边的 <b>⋯</b>，再点<b>共享</b>。</small></li>
+        <li>把弹出的列表向上滑，点<b>添加到主屏幕</b> <svg class="gi" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>。<small>列表里没有时，可以在最下面的<b>更多</b>或<b>编辑操作</b>中找到。</small></li>
+        <li>确认名称是<b>핀톡</b>（PinTalk 的韩文名），然后点右上角的<b>添加</b>。<small>如果看到<b>作为网页 App 打开</b>开关，请保持开启。</small></li>
+        <li>点主屏幕上新出现的 <b>PinTalk 图标</b>打开。以后都用这个图标打开即可。</li>
+      </ol>
+      <div class="tip"><b>iPhone 建议使用 Safari。</b>在 Chrome 中也可以用共享按钮添加，但用 Safari 添加最稳定。</div>
+    </div>
+    <div class="osPane" data-pane="and">
+      <ol class="flow">
+        <li>用 <b>Chrome</b> 打开上面的网址。<small>如果是在其他应用里打开的，请先点右上角 ⋮ 菜单中的<b>在其他浏览器中打开</b>或<b>在 Chrome 中打开</b>。</small></li>
+        <li>如果屏幕下方出现<b>安装应用</b>提示，直接点<b>安装</b>即可。没有出现就看下一步。</li>
+        <li>点右上角的<b>三点按钮</b> <svg class="gi" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>。</li>
+        <li>点<b>添加到主屏幕</b>，再点<b>安装</b>（或<b>添加</b>）。<small>菜单里也可能显示为<b>安装应用</b>，功能相同。</small></li>
+        <li>点主屏幕（或应用列表）里新出现的 <b>PinTalk 图标</b>打开。</li>
+      </ol>
+      <div class="tip"><b>如果使用三星浏览器</b>，点屏幕下方的 <b>≡</b> → <b>添加页面至</b> → <b>主屏幕</b>。</div>
+    </div>
+    <div class="note"><b>如果图标或名称还是旧的</b>，请从主屏幕删除应用后重新添加。应用内容每次打开都会自动更新。删除后，<b>个人图纸</b>可在登录后重新下载，但尚未上传到服务器的图钉可能会丢失，所以请在联网状态下删除。</div>
+  </section>
+
+  <section id="s3">
+    <h2><span class="n">3</span>首次连接与登录</h2>
+    <p>第一次打开时有两步：<b>① 服务器连接 → ② 登录</b>。如果用管理员发来的<b>自动连接链接</b>打开，服务器连接会自动完成，直接从 ② 登录开始。（链接自发送之日起 7 天内有效）在上方可以选择<b>한국어 · English · 中文</b>。</p>
+    <div class="shots">
+      <figure><img src="../img/zh/01-gate.jpg" alt="服务器连接画面" loading="lazy"><figcaption>① 服务器连接</figcaption></figure>
+      <figure><img src="../img/zh/02-login.jpg" alt="登录画面" loading="lazy"><figcaption>② 登录</figcaption></figure>
+      <figure><img src="../img/zh/02b-join.jpg" alt="注册画面" loading="lazy"><figcaption>第一次使用：注册</figcaption></figure>
+    </div>
+    <p><b>① 服务器连接</b></p>
+    <ol class="marks">
+      <li data-n="1"><b>服务器地址</b>：原样输入管理员给你的地址。</li>
+      <li data-n="2"><b>团队 PIN</b>：管理员给你的号码。</li>
+      <li data-n="3">点<b>下一步</b>进入登录画面。</li>
+    </ol>
+    <p><b>② 登录</b></p>
+    <ol class="marks">
+      <li data-n="1"><b>姓名</b>：请输入真实姓名。图钉和评论上会显示这个名字。</li>
+      <li data-n="2"><b>密码</b>：注册时设置的密码。忘记时请让管理员重置。</li>
+      <li data-n="3">开启<b>保持登录</b>后，下次会直接打开。密码不会保存在手机里。在共用设备上请关闭。</li>
+    </ol>
+    <p><b>注册</b></p>
+    <ol class="marks">
+      <li data-n="1">输入<b>姓名</b>（真实姓名），再输入两次<b>密码</b>（8 位以上）。</li>
+      <li data-n="2"><b>我的团队</b>：打新图钉时默认选中的团队。</li>
+      <li data-n="3">点<b>申请注册</b>后会通知管理员，管理员<b>批准后</b>就可以登录。</li>
+    </ol>
+    <div class="note">没有网络时，点最下面的<b>离线进入</b>，就能直接查看保存在手机里的个人图纸和图钉。手机横过来时，图标·名称和输入框会一起显示在画面中间。</div>
+  </section>
+
+  <section id="s4">
+    <h2><span class="n">4</span>图纸列表</h2>
+    <div class="shots"><figure><img src="../img/zh/03-home.jpg" alt="图纸列表" loading="lazy"><figcaption>登录后的第一个画面</figcaption></figure></div>
+    <ol class="marks">
+      <li data-n="1"><b>搜索</b>：输入图纸名称的一部分就能找到。</li>
+      <li data-n="2">用<b>个人图纸 / 协作图纸</b>标签分开查看（参见第 15 节）。卡片上显示未整改·完成图钉数、页数、上传日期和参与人数。点 <b>☆</b> 可收藏并固定在列表最上方。</li>
+      <li data-n="3"><b>⋯</b>：打开图纸设置（第 5 节）。别人设置了密码的图纸，在输入密码之前 ⋯ 显示为浅色，无法打开。</li>
+      <li data-n="4"><b>连接指示点</b>：绿色表示已连接服务器，红色表示已断开。点它可以发送自动连接链接或退出登录（第 15 节）。</li>
+      <li data-n="5"><b>🔔 通知</b>：红色数字是未读通知数（第 14 节）。</li>
+      <li data-n="6"><b>⚙️ 设置</b>（第 16 节）。</li>
+      <li data-n="7"><b>＋ 导入图纸</b>：选择在邮件·文件应用中收到的 <b>PDF</b> 或 CAD <b>DWG</b>。DWG 会在手机里转换成 PDF。</li>
+    </ol>
+    <p>虚线边框卡片上的<b>下载</b>表示这张协作图纸还不在本手机上。点它就会下载并打开。</p>
+    <div class="note">管理员在最上方会看到<b>管理员</b>按钮。点它会切换到“姓名(测试)”临时账号，可以确认普通用户看到的画面。</div>
+  </section>
+
+  <section id="s5">
+    <h2><span class="n">5</span>图纸设置与页面编辑</h2>
+    <div class="shots">
+      <figure><img src="../img/zh/04-actsheet.jpg" alt="图纸设置" loading="lazy"><figcaption>⋯ 图纸设置</figcaption></figure>
+      <figure><img src="../img/zh/05-pages.jpg" alt="编辑页面" loading="lazy"><figcaption>编辑页面</figcaption></figure>
+      <figure><img src="../img/zh/06-pagebig.jpg" alt="放大查看页面" loading="lazy"><figcaption>点小图放大查看</figcaption></figure>
+    </div>
+    <ol class="marks">
+      <li data-n="1"><b>图纸设置</b>中的功能：
+        <ul class="plain">
+          <li><b>分享</b>：把带图钉的图纸和照片页做成 PDF 发送。</li>
+          <li><b>图纸信息</b>：上传人、各团队图钉数、参与人、最近修改的图钉。</li>
+          <li><b>重命名 · 编辑页面 · 复制图纸</b>（连同图钉·照片，或仅图纸）。协作图纸<b>只有上传人和管理员</b>可以操作。</li>
+          <li><b>改为个人图纸 / 改为协作图纸</b>。改为协作时，先上传图纸文件（MB），然后像<b>“正在上传图钉 42% (32/75个)”</b>这样显示图钉上传进度。照片多时需要几分钟，到 100% 之前请保持 PinTalk 打开。</li>
+          <li><b>团队·分包商·工种列表</b>：整个现场共用的列表（管理员，第 16 节）。</li>
+          <li><b>发送协作请求</b>、<b>设置密码</b>（协作图纸，上传人·管理员）。</li>
+          <li><b>删除</b>：协作图纸会从所有共用的人那里删除，请小心。</li>
+        </ul></li>
+    </ol>
+    <p><b>编辑页面</b></p>
+    <ol class="marks">
+      <li data-n="1"><b>点小图可以放大查看。</b>用两根手指缩放，用 ‹ › 翻看其他页。</li>
+      <li data-n="2">给页面起<b>名称</b>（例如：地下4层），图纸画面和照片页上就会显示这个名称。如果 PDF 里已有页面名称，导入时会自动填好。</li>
+      <li data-n="3">用<b>追加其他 PDF·DWG</b> 合并页面，用 ↑ ↓ 调整顺序，用 ✕ 去掉页面。有图钉的页面不能去掉。</li>
+    </ol>
+  </section>
+
+  <section id="s6">
+    <h2><span class="n">6</span>图纸画面与筛选</h2>
+    <p>点图纸就会打开。<b>双指张开可放大</b>，<b>单指拖动可移动</b>。</p>
+    <div class="shots">
+      <figure><img src="../img/zh/07-viewer.jpg" alt="图纸画面" loading="lazy"><figcaption>图纸画面</figcaption></figure>
+      <figure><img src="../img/zh/08-filter.jpg" alt="筛选" loading="lazy"><figcaption>关闭安全团队·电气团队后的画面</figcaption></figure>
+      <figure><img src="../img/zh/29-cntmenu.jpg" alt="选择要显示的图钉" loading="lazy"><figcaption>点“查看图钉”后的画面</figcaption></figure>
+    </div>
+    <p><b>图纸画面</b></p>
+    <ol class="marks">
+      <li data-n="1"><b>图纸名称（ⓘ）</b>：点它查看图纸信息。</li>
+      <li data-n="2"><b>尺子按钮</b>：测量长度·线间距·面积（第 7 节）。</li>
+      <li data-n="3"><b>▲ 标签</b>：向上滑或点一下，会展开团队·分包商·工种筛选行；把 <b>▼</b> 向下滑或再点一下就收起。</li>
+      <li data-n="4"><b>‹ 页面名称 ›</b>：在多页图纸中翻页。</li>
+      <li data-n="5"><b>查看图钉</b>：当前显示的图钉数（全部 · 本页）。点它可以选择要显示的图钉。</li>
+      <li data-n="6"><b>列表</b>：一览所有图钉和评论（第 11 节）。</li>
+      <li data-n="7"><b>图钉按钮</b>：中间的红色按钮，用来打图钉并固定（第 7 节）。</li>
+      <li data-n="8"><b>导出</b>：照片页 PDF、图纸 PDF、局部截图（第 12 节）。</li>
+    </ol>
+    <p><b>筛选</b></p>
+    <ol class="marks">
+      <li data-n="1"><b>团队行</b>：每点一次，该团队的图钉就显示或隐藏。可以同时查看多个团队。</li>
+      <li data-n="2"><b>分包商行</b>：只列出所选团队图钉中的分包商。点<b>全部</b>解除筛选。</li>
+      <li data-n="3"><b>工种行</b>：只列出所选分包商的工种。</li>
+    </ol>
+    <p><b>选择要显示的图钉</b></p>
+    <ol class="marks">
+      <li data-n="1">在<b>全部 · 整改前 · 整改后 · 记录</b>中选一个，图纸上就只显示这些图钉。右边的数字是图钉数。</li>
+      <li data-n="2">选好后，下方的文字会变成<b>整改前</b>等。再点一次并选<b>全部</b>，就会全部显示。</li>
+    </ol>
+    <div class="note">已整改的图钉显示为浅色并带 ✓，仅记录的图钉显示为空心。缩小到图钉会重叠时，图钉变成小圆点，放大后就能看到编号。</div>
+  </section>
+
+  <section id="s7">
+    <h2><span class="n">7</span>打图钉</h2>
+    <div class="shots">
+      <figure><img src="../img/zh/09-addmode.jpg" alt="开始打图钉" loading="lazy"><figcaption>① 点图钉按钮后</figcaption></figure>
+      <figure><img src="../img/zh/10-temppin.jpg" alt="临时图钉" loading="lazy"><figcaption>② 点位置后</figcaption></figure>
+    </div>
+    <ol class="steps">
+      <li>点中间的<b>图钉按钮</b>就开始打图钉，下方出现图钉类型（<b>点·图形·自由</b>）。选图形时，可在下一行选择<b>矩形·圆形·多边形</b>。一般用<b>点</b>就可以。</li>
+      <li>在图纸上点一下位置，就会放上红色的<b>＋ 临时图钉</b>。点别处会移过去，长按后可以拖动调整。</li>
+      <li><b>再点一次图钉按钮</b>就会固定并打开图钉窗口。不想继续时点<b>取消</b>。</li>
+    </ol>
+    <div class="tip"><b>区域图钉：</b>矩形·圆形用拖动来画；多边形依次点各个角，再用图钉按钮固定。<b>自由</b>用一根手指画（两根手指是缩放·移动）。打开下一行的<b>云线边框</b>，图形会像图纸修改云线一样显示（适合标出要修改·返工的区域）；自由画线时绕一圈并在起点附近闭合，就会变成云线。开关状态下次也会保留。</div>
+    <h3 style="margin-top:18px">测量长度·线间距·面积</h3>
+    <ol class="steps">
+      <li>点图纸画面上方的<b>尺子按钮</b>，正在看的图纸和页面会在测量画面中打开。图纸和图钉不会改变。</li>
+      <li>第一次先点上方的<b>比例</b>按钮设置比例。最准确的方法是点两个已知距离的点（例如尺寸线两端），再输入实际尺寸（mm）。也可以按比例尺（1/50 等）设置。</li>
+      <li><b>距离</b>：依次点两个点。<b>线间距</b>：点第一条线，再点下一条线，就得到垂直间距。</li>
+      <li><b>面积</b>：依次点各个角，再点一次第一个点，或点下方中间的红色 <b>✓ 按钮</b>，就会得到 m² 和周长。</li>
+      <li>用下方的 ↶ ↷ 图标撤销·重做。每测完一项会回到<b>移动</b>。设置比例或测距离时，第二个点也会吸附到与线<b>垂直</b>的位置（显示 ⊥）。上方的<b>列表</b>汇总面积·体积合计和测量值，点一下就跳到该位置。</li>
+      <li>点测量值（红色文字）会打开窗口。用<b>移动点</b>拖动白点（或它的下方）来调整（点会显示在手指上方，数值随之变化），也可以<b>删除</b>。面积输入<b>深度(mm)</b> 后还会算出体积（m³）。移动面积的点时，拖动或点击边中间的 <b>＋</b> 可以加点，选中某个点后用<b>删除点</b>去掉。</li>
+      <li>由 CAD 导出的 PDF，会<b>捕捉</b>线端·交点·线上的点（用上方的捕捉按钮开关）。点测量值可以留<b>备注</b>。点位置时，请看手指上方的十字线和放大镜对准。用完点<b>关闭</b>。</li>
+    </ol>
+    <div class="tip">测量的尺寸和比例按图纸·页面保存在本手机。关闭测量后仍会保留，用图纸画面上方的<b>尺寸</b>开关可以在图纸上显示或隐藏。多页图纸设置比例时会询问是否也用于其他页，也可以每页单独修改。扫描的图纸没有线条信息，只能不用捕捉、手动点选测量。</div>
+  </section>
+
+  <section id="s8">
+    <h2><span class="n">8</span>图钉内容与照片</h2>
+    <p>图钉窗口上半是图纸，下半是内容。把手柄向上拉会变大，向下拉会关闭。<b>输入后立即保存</b>，用窗口上方的 ‹ › 切换到下一个图钉。</p>
+    <div class="shots">
+      <figure><img src="../img/zh/11-pinsheet.jpg" alt="图钉窗口上部" loading="lazy"><figcaption>图钉窗口上部</figcaption></figure>
+      <figure><img src="../img/zh/12-pinsheet2.jpg" alt="图钉窗口下部" loading="lazy"><figcaption>图钉窗口下部</figcaption></figure>
+      <figure><img src="../img/zh/15-photo.jpg" alt="放大查看照片" loading="lazy"><figcaption>点照片放大后的画面</figcaption></figure>
+    </div>
+    <p><b>图钉窗口上部</b></p>
+    <ol class="marks">
+      <li data-n="1"><b>记录方式</b>：需要整改的缺陷·问题选<b>整改前后管理</b>；确认内容·通知事项选<b>仅记录</b>。</li>
+      <li data-n="2"><b>状态</b>：一开始是未整改。整改结束后改为已整改（第 9 节）。</li>
+      <li data-n="3"><b>团队</b>：选择负责团队后，图钉的颜色和编号会变成该团队的。在设置中选好<b>我的默认团队</b>，打开时就已选中。<b>质量团队</b>不选分包商·工种，而是选<b>类型（裂缝等）</b>（第 13 节）。</li>
+      <li data-n="4"><b>分包商</b>：显示所选团队的分包商。</li>
+    </ol>
+    <p><b>图钉窗口下部</b></p>
+    <ol class="marks">
+      <li data-n="1"><b>分包商</b>：从列表中选择或<b>直接输入</b>。不清楚时选<b>未分类</b>。列表由整个现场共用，管理员可在 <b>⚙ 编辑列表</b>或设置 › <b>团队·分包商·工种管理</b>中修改（第 16 节）。</li>
+      <li data-n="2"><b>工种</b>：只显示所选分包商的工种。列表里没有时，直接写在下面的框里。</li>
+      <li data-n="3"><b>内容</b>：填写问题·缺陷·通知事项。</li>
+      <li data-n="4"><b>照片（整改前）</b>（稍微往下滑）：点<b>拍摄</b>或<b>相册</b>添加。可以放多张，按拍摄日期分组显示。在电脑上也可以把照片拖进图钉窗口或粘贴（iPhone 的 HEIC 照片也可以）。</li>
+    </ol>
+    <p><b>放大查看照片</b>：双指张开或点两下放大，左右滑动看下一张。</p>
+    <ol class="marks">
+      <li data-n="1"><b>↻ 旋转</b>：每点一次顺时针转 90°。</li>
+      <li data-n="2"><b>☆ 代表照片</b>：有两张以上照片时，决定哪一张放进照片页。</li>
+    </ol>
+    <div class="tip"><b>修改拍摄日期</b>：在图钉窗口下方的日期栏可以修改拍摄日期和时间。修改后，该团队的图钉会按日期顺序重新编号。<br><b>在电脑上</b>，图钉窗口会贴在画面右侧打开，不会挡住图纸。</div>
+    <div class="note">用图钉窗口最下方的<b>移动位置</b>改变图钉位置（已经打好的图钉长按也不会移动）。内容修改·删除·移动只有创建者和管理员可以操作。</div>
+  </section>
+
+  <section id="s9">
+    <h2><span class="n">9</span>标记为已整改</h2>
+    <div class="shots"><figure><img src="../img/zh/14-done.jpg" alt="标记为已整改" loading="lazy"><figcaption>改为已整改的图钉</figcaption></figure></div>
+    <ol class="marks">
+      <li data-n="1">点<b>已整改</b>会记录操作人和时间，并通知图钉的创建者。</li>
+      <li data-n="2">会出现<b>完成照片</b>和<b>整改后备注</b>栏（稍微往下滑）。放入整改后的照片，照片页里就会并排显示整改前后。</li>
+    </ol>
+    <p>别人创建的图钉，协作中的任何人都可以<b>标记已整改、添加完成照片和备注</b>，并会通知图钉的创建者。</p>
+  </section>
+
+  <section id="s10">
+    <h2><span class="n">10</span>评论</h2>
+    <p>协作图纸的图钉可以评论。提问、确认请求、“今天下午之前完成”这样的回复，都能和图钉位置一起留下。</p>
+    <div class="shots">
+      <figure><img src="../img/zh/13-comment.jpg" alt="图钉评论" loading="lazy"><figcaption>图钉窗口中的评论</figcaption></figure>
+      <figure><img src="../img/zh/17-listcm.jpg" alt="评论列表" loading="lazy"><figcaption>列表 › 评论标签</figcaption></figure>
+    </div>
+    <p><b>图钉窗口中的评论</b></p>
+    <ol class="marks">
+      <li data-n="1">评论从旧到新排列。自己的评论可以<b>修改</b>（会显示“已修改”）或<b>删除</b>。</li>
+      <li data-n="2">在评论框里输入后点<b>发布</b>。会通知图钉的创建者和在该图钉上评论过的人。</li>
+      <li data-n="3"><b>📣 呼叫他人查看此图钉</b>：选择姓名，向对方发送查看此图钉的通知（第 15 节）。</li>
+    </ol>
+    <p><b>列表 › 评论标签</b></p>
+    <ol class="marks">
+      <li data-n="1">按最新顺序汇总这张图纸的评论。点一下就直接到该图钉。</li>
+    </ol>
+  </section>
+
+  <section id="s11">
+    <h2><span class="n">11</span>图钉列表</h2>
+    <div class="shots"><figure><img src="../img/zh/16-list.jpg" alt="图钉列表" loading="lazy"><figcaption>点列表后的画面</figcaption></figure></div>
+    <ol class="marks">
+      <li data-n="1"><b>图钉 · 评论</b>标签（协作图纸）。</li>
+      <li data-n="2"><b>选择</b>：选多个图钉，一次修改日期·团队·分包商·工种，或只用所选图钉做照片页，或删除。</li>
+      <li data-n="3">按<b>团队</b>筛选（可多选）。</li>
+      <li data-n="4"><b>内容搜索</b>：在内容·整改备注·分包商·工种·评论中查找。</li>
+      <li data-n="5">按<b>全部 · 未整改 · 已整改 · 记录</b>筛选。</li>
+      <li data-n="6">显示照片、内容、整改备注、分包商、页面、日期、评论数。点一下就在图纸上移到该图钉。</li>
+    </ol>
+    <div class="note">图纸改版后有了新页面时，用列表上方的 <b>⇄ 移到其他页</b>，把部分或全部图钉移到其他页。在列表里，已整改的图钉保持团队颜色并带 ✓ 标记。</div>
+  </section>
+
+  <section id="s12">
+    <h2><span class="n">12</span>导出（照片页 PDF）</h2>
+    <div class="shots">
+      <figure><img src="../img/zh/18-export.jpg" alt="导出" loading="lazy"><figcaption>点导出后的画面</figcaption></figure>
+      <figure><img src="../img/zh/19-export2.jpg" alt="生成 PDF" loading="lazy"><figcaption>生成 PDF</figcaption></figure>
+      <figure><img src="../img/zh/30-plain.jpg" alt="选择放入图纸 PDF 的图钉" loading="lazy"><figcaption>图纸 PDF</figcaption></figure>
+    </div>
+    <p><b>点导出后的画面</b></p>
+    <ol class="marks">
+      <li data-n="1"><b>局部截图</b>：把图纸的一部分做成图片（可以用笔标记）。</li>
+      <li data-n="2"><b>生成 PDF</b>：带图钉的图纸 + 照片页。</li>
+      <li data-n="3"><b>图纸 PDF</b>：没有照片页，只有图纸。可以选择要放入的图钉。</li>
+    </ol>
+    <p><b>生成 PDF</b></p>
+    <ol class="marks">
+      <li data-n="1"><b>照片页模板</b>：<b>内部管理现况</b>（整体现况表和图钉列表）、<b>缺陷整改申请书</b>（施工团队，按分包商汇总）、<b>裂缝管理照片页</b>（质量团队，裂缝管理台账）。只选一个团队时，会自动选中该团队的模板。</li>
+      <li data-n="2">要放入的<b>团队 · 分包商 · 工种</b>，默认与图纸画面上选的一样（只选质量团队时，用<b>类型</b>代替分包商·工种）。<b>放入的图钉</b>可选全部·仅未整改·仅已整改。<b>缺陷整改申请书</b>默认<b>仅未整改</b>，图钉编号不带团队字母，只用 <b>1、2、3</b> 这样的数字。用<b>期间</b>（今天·最近7天·本月·直接输入）可以只放入该期间内创建的图钉，还可以选择放入的照片（仅代表照片 / 全部照片）。</li>
+    </ol>
+    <p>往下滑，先用<b>预览</b>确认，再点<b>生成 PDF</b> → 确认文件名 → <b>发送</b>，直接用邮件·聊天软件等发出，或保存到文件。</p>
+    <p><b>图纸 PDF</b></p>
+    <ol class="marks">
+      <li data-n="1"><b>放入图钉 / 不放图钉</b>：不放图钉时，输出的就是导入时的原图。</li>
+      <li data-n="2"><b>放入的图钉</b>：从全部 · 整改前 · 整改后 · 记录中选择。数字是图钉数。</li>
+      <li data-n="3"><b>团队 · 分包商 · 工种</b>：只选想放入的。默认与图纸画面上看到的一样。</li>
+      <li data-n="4">用<b>预览</b>确认，</li>
+      <li data-n="5">再点<b>生成 PDF</b>（稍微往下滑）。</li>
+    </ol>
+    <p>生成的 PDF 是这个样子（内部管理现况）。导出的 PDF·Excel 是现场提交用的表格，所以始终是韩文。</p>
+    <div class="shots">
+      <figure class="doc"><img src="../img/pdf-1.jpg" alt="带图钉的图纸" loading="lazy"><figcaption>第一页：带图钉的图纸</figcaption></figure>
+      <figure class="docv"><img src="../img/pdf-2.jpg" alt="现况表" loading="lazy"><figcaption>现况表</figcaption></figure>
+      <figure class="docv"><img src="../img/pdf-4.jpg" alt="照片页" loading="lazy"><figcaption>照片页（A4 一页放 2 个图钉）</figcaption></figure>
+    </div>
+  </section>
+
+
+  <section id="crack">
+    <h2><span class="n">13</span>裂缝管理（质量团队 Excel）</h2>
+    <p>质量团队用图钉标出混凝土裂缝后，就能一次生成按现场原有<b>混凝土裂缝管理 Excel 表格</b>填好的文件。</p>
+    <div class="shots">
+      <figure><img src="../img/zh/25-crack.jpg" alt="裂缝栏" loading="lazy"><figcaption>① 图钉窗口的裂缝栏</figcaption></figure>
+      <figure><img src="../img/zh/26-crackphoto.jpg" alt="裂缝线按钮" loading="lazy"><figcaption>② 放大查看照片</figcaption></figure>
+      <figure><img src="../img/zh/27-crackline.jpg" alt="画裂缝线" loading="lazy"><figcaption>③ 画裂缝线</figcaption></figure>
+      <figure><img src="../img/zh/28-crackexport.jpg" alt="导出裂缝 Excel" loading="lazy"><figcaption>④ 生成 Excel</figcaption></figure>
+    </div>
+    <ol class="steps">
+      <li>在图钉窗口把团队选为<b>质量团队</b>、类型选为<b>裂缝</b>，就会出现<b>裂缝栏</b>。输入<b>裂缝宽度(mm) · 长度(m) · 浇筑日 · 浇筑温度</b>，再从<b>普通裂缝 · 贯通裂缝 · 渗漏贯通裂缝</b>中选一个。还可以填写原因（默认为干缩裂缝）、管理方法（例如：裂缝计）、修补方法（已整改时）。</li>
+      <li>放大照片后点 <b>✎ 裂缝线</b>。</li>
+      <li>在照片上用手指沿裂缝拖动，就会画出红色直线。可以画多条，也有<b>撤销 · 全部清除</b>。点<b>完成</b>保存。</li>
+      <li>选择<b>导出 → 生成 PDF → 裂缝管理照片页</b>，文件格式选 <b>Excel (原模板)</b>。不选团队·整改状态，也会放入质量团队的全部裂缝图钉。输入<b>调查人 · 确认人</b>姓名，点<b>生成 Excel</b>。</li>
+    </ol>
+    <p>生成的 Excel 包含以下工作表。</p>
+    <ul class="plain">
+      <li><b>裂缝管理台账</b>（균열관리대장）：每张 25 条。编号·浇筑日·温度·发生情况·第 1 次调查（日期·宽度·长度）·修补（日期·方法）以及调查人·确认人。</li>
+      <li><b>平面图</b>（평면도）：标出裂缝图钉的图纸（每页）。</li>
+      <li><b>照片页</b>（사진대지）：按原模板每张 5 条裂缝。代表照片上带有画好的裂缝线，下面的调查表也会填好。</li>
+      <li><b>照片台账</b>（사진장부）：用同样的照片页模板，放入该裂缝图钉的<b>全部照片</b>（发现时 + 修补后），每张 5 幅。</li>
+    </ul>
+    <p>图例也与原模板一致，全部为红色：<b>普通裂缝一条线</b>，<b>贯通裂缝两条线</b>，<b>渗漏贯通裂缝两条线加斜线</b>。</p>
+    <div class="shots">
+      <figure class="docv" style="flex-basis:100%"><img src="../img/crack-sheet.jpg" alt="裂缝管理照片页" loading="lazy"><figcaption>Excel 照片页工作表（5 条裂缝 · 图例 · 调查表）</figcaption></figure>
+      <figure class="docv" style="flex-basis:100%"><img src="../img/crack-ledger.jpg" alt="裂缝管理台账" loading="lazy"><figcaption>裂缝管理台账工作表</figcaption></figure>
+    </div>
+    <div class="note">把文件格式改为 <b>PDF</b>，就会输出带图钉的图纸 + 裂缝管理照片页 PDF。</div>
+  </section>
+
+  <section id="s13">
+    <h2><span class="n">14</span>通知</h2>
+    <div class="shots"><figure><img src="../img/zh/20-notes.jpg" alt="通知" loading="lazy"><figcaption>🔔 通知</figcaption></figure></div>
+    <ol class="marks">
+      <li data-n="1">以下情况会收到通知：自己的图钉被标记为<b>已整改</b>，或添加了整改后照片·备注；收到<b>协作请求</b>（接受·拒绝）；自己的图钉或评论过的图钉有<b>新评论</b>；有人<b>📣 呼叫</b>你查看图钉；自己的咨询有了<b>回复</b>；自己上传的图纸收到<b>协作建议</b>。管理员还会收到<b>注册申请</b>（点开后批准·拒绝）。点通知就会到该图纸·图钉。用 ✕ 逐条删除，用<b>全部清除</b>一次删除。</li>
+    </ol>
+  </section>
+
+  <section id="s14">
+    <h2><span class="n">15</span>协作使用（共享）</h2>
+    <div class="shots"><figure><img src="../img/zh/21-cloud.jpg" alt="共享连接" loading="lazy"><figcaption>点连接指示点后的画面</figcaption></figure></div>
+    <ol class="marks">
+      <li data-n="1"><b>发送自动连接链接</b>：用短信等方式发送链接。对方打开链接后服务器连接就完成，只需输入姓名和密码。链接<b>7 天内</b>有效，第一次注册的人需要管理员批准才能进入。链接中不包含 PIN。</li>
+      <li data-n="2"><b>退出登录</b>：可以<b>仅退出登录</b>，或<b>删除协作图纸并退出</b>。再次进入时要从服务器连接（PIN）开始。</li>
+    </ol>
+    <div class="tbl"><table class="cmp">
+      <tr><th></th><th>协作图纸</th><th>个人图纸</th></tr>
+      <tr><td>保存位置</td><td>共享服务器 + 我的手机</td><td>我的手机 + 我的账号（服务器）· 删除应用后登录即可重新下载</td></tr>
+      <tr><td>谁能看到</td><td>上传人、接受协作请求的人、打过图钉的人、管理员（设置了密码的图纸，没有受邀时还需要密码）</td><td>只有我</td></tr>
+      <tr><td>图钉·照片·评论</td><td>几秒内互相同步</td><td>只有我能看到，没有评论</td></tr>
+      <tr><td>网络</td><td>需要（断网时先存在手机，联网后发送 · 连接指示点显示“待发送 N”）</td><td>没有也可以（联网后保存到服务器）</td></tr>
+      <tr><td>适合用于</td><td>与团队一起管理问题·缺陷·通知事项</td><td>个人备注、练习、暂时不便共享的图纸</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>协作请求</b>：在图纸 ⋯ → 发送协作请求中搜索并选择姓名，对方在通知中<b>接受后</b>，图纸就会出现在对方的列表里，不用密码即可打开。只有上传人和管理员可以发送。</li>
+      <li><b>参与人</b>：在该图纸上打过图钉或标记过已整改的人，会显示在图纸信息和列表卡片上。</li>
+      <li><b>权限</b>：修改·删除·移动别人的图钉只有管理员可以；标记已整改和添加整改后照片任何人都可以。协作图纸的重命名·编辑页面·复制·删除只有上传人和管理员可以。</li>
+      <li><b>📣 呼叫查看图钉</b>：在图钉窗口评论下方的<b>呼叫他人查看此图钉</b>中选择姓名，发送通知。对方点通知就会直接打开该图钉。如果选了不在该图纸协作中的人，应用会提示，并可发送<b>协作请求</b>（上传人·管理员），或向上传人发送<b>协作建议</b>。</li>
+    </ul>
+  </section>
+
+  <section id="s15">
+    <h2><span class="n">16</span>设置</h2>
+    <div class="shots">
+      <figure><img src="../img/zh/22-settings.jpg" alt="设置" loading="lazy"><figcaption>⚙️ 设置</figcaption></figure>
+      <figure><img src="../img/zh/22b-settings2.jpg" alt="设置下方" loading="lazy"><figcaption>稍微往下滑</figcaption></figure>
+      <figure><img src="../img/zh/23-admin.jpg" alt="管理员设置" loading="lazy"><figcaption>最下面（管理员）</figcaption></figure>
+    </div>
+    <p><b>设置</b></p>
+    <ol class="marks">
+      <li data-n="1"><b>使用方法</b>：用练习图纸跟着做、打开本指南。</li>
+      <li data-n="2"><b>我的默认团队</b>：打新图钉时默认选中的团队。</li>
+      <li data-n="3"><b>照片查看画质</b>：从共享服务器接收照片查看时的画质。每张约为<b>低画质 0.2MB · 普通 0.6MB · 高画质 2MB</b>。上传和照片页始终是高画质。</li>
+      <li data-n="4"><b>默认导出模板</b>，以及下面的<b>照片页中放入的照片</b>（仅代表照片 / 全部照片）。</li>
+    </ol>
+    <p><b>稍微往下滑</b></p>
+    <ol class="marks">
+      <li data-n="1"><b>查看·清理手机存储空间</b>。</li>
+      <li data-n="2"><b>开启手机通知</b>：不打开 PinTalk 也能收到通知。管理员完成通知服务器设置后才能开启。</li>
+      <li data-n="3"><b>团队·分包商·工种管理</b>（管理员）：下面单独说明。</li>
+      <li data-n="4"><b>发送应用咨询·改进建议</b>：咨询·改进请求·错误报告。回复会以通知送达。</li>
+      <li data-n="5"><b>修改密码</b>：确认当前密码后，输入两次新密码（8 位以上）。</li>
+    </ol>
+    <p><b>管理员</b></p>
+    <ol class="marks">
+      <li data-n="1"><b>修改现场名称</b>（照片页最上方）、<b>用户管理</b>（批准注册·指定管理员·重置密码）、<b>更改PIN</b>（6 位以上。已登录的人不受影响，但不能再用旧 PIN 新建连接）、<b>手机通知服务器设置</b>、<b>向所有用户发送“跟着做”通知</b>、<b>创建测试图纸</b>（50 个图钉 · 个人图纸）、<b>显示各画面分类标签</b>（画面角落显示 A1·C2 这样的编号，方便说明要修改哪个画面）·<b>画面分类表</b>、<b>收到的咨询·改进建议</b>（回复后会通知发送人）。</li>
+    </ol>
+    <p>在最下面的<b>语言</b>中选择<b>한국어 · English · 中文</b>。在英文·中文画面中，点<b>显示翻译</b>可以查看图钉内容·整改备注·评论的翻译。导出的 PDF·Excel 仍为韩文。</p>
+    <h3>团队·分包商·工种管理和注册批准（管理员）</h3>
+    <div class="shots">
+      <figure><img src="../img/zh/31-lists.jpg" alt="团队·分包商·工种管理" loading="lazy"><figcaption>团队·分包商·工种管理</figcaption></figure>
+      <figure><img src="../img/zh/32-users.jpg" alt="用户管理" loading="lazy"><figcaption>用户管理</figcaption></figure>
+    </div>
+    <ol class="marks">
+      <li data-n="1"><b>团队 · 分包商 · 工种</b>标签：整个现场共用的列表。团队可以修改名称·颜色·图钉字母，或隐藏。</li>
+      <li data-n="2">点分包商可以修改<b>负责工种</b>（可多个）、<b>显示的团队</b>、<b>负责人·联系方式</b>。工程结束的分包商，关闭<b>现场使用中</b>后就不会出现在新图钉中，以前的图钉保持不变。</li>
+      <li data-n="3"><b>＋ 添加分包商</b>。修改名称后，写有该分包商的图钉也会一起改变。</li>
+      <li data-n="4">修改后要点<b>保存</b>，才会对所有人生效。（没有修改时，按钮显示为没有更改）</li>
+    </ol>
+    <div class="note"><b>批准注册</b>：有新人申请注册时会通知管理员。点通知，或在设置 → 用户管理中点<b>批准</b>或<b>拒绝</b>。</div>
+  </section>
+
+  <section id="s16">
+    <h2><span class="n">17</span>用“跟着做”练习</h2>
+    <p>在应用里打开<b>样例图纸</b>（公寓 1 层平面图 A-101，共 1 页），亲手点边框指示的按钮来学习。共 28 步，从打图钉、选择分包商·工种、选择要显示的图钉，到列表·导出·图纸管理·通知·设置。样例图纸是个人图纸，别人看不到。</p>
+    <div class="shots"><figure><img src="../img/zh/24-tour.jpg" alt="跟着做" loading="lazy"><figcaption>“跟着做”进行中的画面</figcaption></figure></div>
+    <p>随时可以在设置 → <b>▶ 用练习图纸跟着做</b>中重新开始。中途可以用<b>‹ 上一步</b>返回，或用<b>停止</b>结束。</p>
+    <div class="cta"><a href="../../?tour=1&lang=zh">▶ 现在开始跟着做</a></div>
+  </section>
+
+  <section id="s17">
+    <h2><span class="n">18</span>常见问题</h2>
+    <dl class="faq">
+      <dt>在地下室等没有信号的地方也能用吗？</dt>
+      <dd>可以。打开过一次的图纸保存在手机里，所以能打开；当时打的图钉和照片也保存在手机里。上方的圆点会变成红色，有信号后自动上传。在登录画面点<b>离线进入</b>可以直接进入。</dd>
+      <dt>断网时在协作图纸上打的图钉会丢失吗？</dt>
+      <dd>不会。先保存在手机里并标为“待发送”，重新联网后打开该图纸或图纸列表时会自动上传。上传之前如果删除 PinTalk 应用（或 Safari 网站数据），或从手机中删除该图纸，图钉可能会丢失，请注意。</dd>
+      <dt>图钉编号变了。</dt>
+      <dd>图钉编号按图纸·团队，依拍摄日期顺序排列。删除前面的图钉或修改拍摄日期后，后面的编号会随之改变。</dd>
+      <dt>拍照或选照片时，回到了图纸列表。</dt>
+      <dd>在图钉非常多的大图纸上，手机内存不足时 PinTalk 可能会重新启动。10 分钟内会自动重新打开刚才的图纸和图钉，只需再放一次照片。如果经常发生，请把设置 → 照片查看画质改为“低画质”。</dd>
+      <dt>照片很多，担心手机容量不够。</dt>
+      <dd>在设置 → 手机存储空间中，可以把已上传到共享服务器的照片从手机里删除，需要时会重新下载。把照片查看画质设为“低画质”，下载量会减少到约 1/3。</dd>
+      <dt>DWG 图纸的线很细。</dt>
+      <dd>DWG 在手机里转换成 PDF 时，所有线都画成细线。如果线宽很重要，请在 CAD 中导出 PDF 后再上传。</dd>
+      <dt>不能修改别人的图钉。</dt>
+      <dd>内容修改·删除·移动只有创建者和管理员可以操作。可以用评论提出请求；标记已整改和添加整改后照片任何人都可以。</dd>
+      <dt>注册了却不能登录。</dt>
+      <dd>如果显示“正在等待批准”，说明管理员还没有批准，请联系管理员。密码输错 10 次会锁定 10 分钟；忘记密码时请让管理员重置。</dd>
+      <dt>收到的连接链接打不开。</dt>
+      <dd>链接自发送之日起只能使用 7 天。请向管理员或已在使用的人要新的链接。</dd>
+      <dt>协作图纸不在列表里。</dt>
+      <dd>只显示已接受协作请求的图纸。请让图纸的上传人或管理员发送协作请求。</dd>
+      <dt>图钉突然看不见了。</dt>
+      <dd>可能是下方的<b>查看图钉</b>设成了整改前·整改后·记录，或按团队·分包商·工种做了筛选。请把查看图钉和筛选行都改为<b>全部</b>。</dd>
+    </dl>
+  </section>
+</main>
+<footer>PinTalk · 以应用版本 4.87 为准 (2026.12.23)</footer>
+<script>
+/* 열어 본 휴대폰이 아이폰인지 안드로이드인지 보고 맞는 설명을 먼저 보여 준다 */
+(function(){
+  var ua=navigator.userAgent||"", ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1), and=/Android/i.test(ua);
+  var cur=ios?"ios":and?"and":"ios", tabs=document.querySelectorAll("[data-os]"), panes=document.querySelectorAll("[data-pane]");
+  function show(o){ for(var i=0;i<tabs.length;i++) tabs[i].setAttribute("aria-selected",tabs[i].getAttribute("data-os")===o?"true":"false");
+    for(var j=0;j<panes.length;j++) panes[j].hidden=panes[j].getAttribute("data-pane")!==o; }
+  for(var i=0;i<tabs.length;i++) tabs[i].addEventListener("click",function(){ show(this.getAttribute("data-os")); });
+  show(cur);
+  var h=document.getElementById("osHint"), sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;
+  if(sa){ h.textContent="现在是从主屏幕的 PinTalk 图标打开的，已经安装好了。"; h.hidden=false; }
+  else if(ios||and){ h.textContent=ios?"这台手机是 iPhone，先显示 iPhone 的方法。":"这台手机是安卓手机，先显示安卓的方法。"; h.hidden=false; }
+})();
+</script>
+</body>
+</html>
